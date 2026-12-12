@@ -1,0 +1,3359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supervity Homepage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600;700&family=Geologica:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F9FAFC;--navy:#141A42;--black:#04060A;--cta:#4F5FE0;--cta-h:#4352D6;--royal:#2B37B4;--violet:#6450D3;--ice:#EEF2FD;--slate:#848EAA;
+  --mute:#6E7590;--ink2:#4B5163;--line:#E4E6EE;--rule:#D3D6E0;--green:#61C38A;--amber:#FDB13E;--w:min(1240px,calc(100% - 32px));--ease:cubic-bezier(.2,.75,.2,1);--nav-h:126px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip;background:var(--bg);color:var(--navy);font-family:'Geologica','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}img,svg{display:block}
+:focus-visible{outline:2px solid var(--cta);outline-offset:3px}
+.v-w{width:var(--w);margin:0 auto}
+.v-h2{font:500 clamp(26px,2.6vw,36px)/1.15 'Funnel Display',sans-serif;letter-spacing:-.02em;color:var(--navy)}
+.v-h2 em{font-style:normal;color:var(--cta)}
+.v-h2 .g{background:linear-gradient(100deg,#4F5FE0,#6450D3 55%,#E0607A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.v-c{text-align:center}
+.v-lead{margin:12px auto 0;max-width:40em;font-size:15px;line-height:1.6;font-weight:400;color:var(--navy)}
+.v-btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 20px;border-radius:999px;border:0;cursor:pointer;background:var(--cta);color:#fff;
+  font:500 14px 'Funnel Display',sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 10px 24px -12px rgba(79,95,224,.8);transition:background .2s,transform .2s var(--ease)}
+.v-btn:hover{background:var(--cta-h);transform:translateY(-1px)}
+.v-btn.wh{background:#fff;color:var(--navy);box-shadow:none;height:38px;font-size:13.5px;padding:0 16px}
+.v-btn.dk{background:var(--navy)}
+.v-eb{font:500 11.5px 'Geologica',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--slate)}
+.v-chips{display:flex;flex-wrap:wrap;gap:6px}
+.v-chips{justify-content:center}
+.v-chips span{font-size:12px;line-height:1;padding:6px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);color:var(--navy);background:#fff}
+.v-sec{padding:clamp(56px,6vw,88px) 0}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* nav */
+.v-nav{position:sticky;top:12px;z-index:50;width:var(--w);margin:12px auto 0}
+.v-nav-in{display:flex;align-items:center;gap:36px;height:58px;padding:0 6px 0 16px;border-radius:14px;background:rgba(238,242,253,.66);
+  backdrop-filter:blur(16px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 8px 30px rgba(20,26,66,.07)}
+.v-nav-in>img{height:26px;width:auto}
+.v-nav ul{display:flex;gap:28px;list-style:none;margin:0 auto}
+.v-nav ul a{font:400 14.5px 'Funnel Display',sans-serif;text-decoration:none}
+.v-nav ul a:hover{color:var(--cta)}
+.v-nav .v-btn{height:42px;border-radius:10px}
+.v-hero{min-height:440px;height:min(78vh,760px);margin-top:0;display:grid;place-items:center;overflow:hidden;background:#eef0fa}.v-hero img{display:block;width:min(100%,1440px);height:100%;max-height:760px;object-fit:cover;object-position:center; }
+@media(max-width:700px){.v-hero{height:auto;min-height:0;aspect-ratio:1.88}.v-hero img{object-fit:cover}}
+
+/* impact */
+.v-imp{padding-top:clamp(56px,6vw,88px)}
+.v-cols{margin-top:clamp(28px,3vw,40px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.v-cols>div{width:var(--w);margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+.v-cols article{display:flex;flex-direction:column;padding:28px 28px 26px;border-right:1px solid var(--rule)}
+.v-cols article:first-child{border-left:1px solid var(--rule)}
+.v-logo{height:34px;display:flex;align-items:center}
+.v-lg{height:22px;width:auto;filter:grayscale(1) opacity(.45)}
+.v-seal{width:34px;height:34px}
+.v-adani{font:500 28px 'Funnel Display',sans-serif;color:#A7ACBE;letter-spacing:-.01em}
+.v-num{margin-top:28px;font:500 clamp(44px,4.2vw,60px)/1 'Funnel Display',sans-serif;letter-spacing:-.04em;color:var(--royal)}
+.v-cols p{margin-top:10px;font:400 15px/1.45 'Geologica',sans-serif;color:var(--navy);max-width:17em;min-height:2.9em}
+.v-cols a{margin-top:28px;display:flex;justify-content:space-between;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--cta);text-decoration:none}
+.v-cols a span{transition:transform .25s var(--ease)}.v-cols a:hover span{transform:translateX(4px)}
+.v-gart{margin-top:clamp(28px,3vw,40px);border-radius:16px;overflow:hidden;color:#fff;background:url("assets/embedded-01.png") center/cover no-repeat;
+  padding:clamp(28px,3vw,40px) clamp(28px,4vw,72px);min-height:160px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.v-gart b{font:600 15px 'Funnel Display',sans-serif}
+.v-gart h3{font:500 clamp(18px,1.6vw,22px)/1.3 'Funnel Display',sans-serif;max-width:30em}
+.v-gart .v-btn{align-self:flex-start;margin-top:6px}
+/* Extra breathing room after the Gartner card before the next section */
+.v-gart{margin-bottom:clamp(48px,6vw,84px)}
+
+/* enterprise */
+.v-ent{margin-top:clamp(28px,3vw,40px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.v-ent>div{width:var(--w);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.v-ent>div>div{display:flex;flex-direction:column;align-items:center;text-align:center;padding:32px 24px 36px;border-right:1px solid var(--line)}
+.v-ent>div>div:first-child{border-left:1px solid var(--line)}
+.v-ent h3{margin-top:18px;font:500 17px/1.3 'Funnel Display',sans-serif}
+.v-ent p{margin-top:8px;font-size:14px;line-height:1.55;font-weight:300;color:var(--ink2);max-width:24em}
+.v-ent .v-chips,.v-ent .v-badges{margin-top:auto;padding-top:24px;justify-content:center}
+.v-badges{display:flex;gap:12px}
+.v-badges img{width:52px;height:52px;object-fit:contain;border-radius:50%;background:#fff;padding:4px;box-shadow:0 0 0 1px var(--line)}
+
+/* ROI chart */
+.v-chart{margin-top:clamp(28px,3vw,40px);background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 32px 22px;box-shadow:0 24px 50px -40px rgba(20,26,66,.4)}
+.v-leg{display:flex;justify-content:flex-end;gap:20px;font-size:12.5px;color:var(--mute)}
+.v-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.v-plot{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0 0 44px;height:clamp(300px,30vw,380px);border-left:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.v-plot::before{content:"";position:absolute;left:0;right:0;top:calc(36px + (100% - 36px)/2);border-top:1px dashed var(--line)}
+.v-y{position:absolute;left:-44px;font-size:11.5px;color:var(--slate);transform:translateY(-50%)}
+.v-col{position:relative;display:flex;flex-direction:column;border-right:1px solid #fff}
+.v-colh{height:36px;padding:0 0 0 14px;font:500 14px 'Funnel Display',sans-serif;color:var(--navy);display:flex;align-items:center}
+.v-track{position:relative;flex:1;background:#EBEEFB}
+.v-col.last .v-track{outline:1.5px dashed #B9C1F2;outline-offset:-1.5px}
+.v-bar{position:absolute;left:0;right:0;bottom:0;height:0;transition:height 1.4s var(--ease) var(--d);display:flex;flex-direction:column;padding:16px 18px;color:#fff;overflow:hidden}
+.v-col:nth-of-type(1) .v-bar{background:linear-gradient(180deg,#8D99F2,#7381EE)}
+.v-col:nth-of-type(2) .v-bar{background:linear-gradient(180deg,#5B6BE8,#4F5FE0)}
+.v-col:nth-of-type(3) .v-bar{background:linear-gradient(180deg,#3E4CD6,#2B37B4)}
+.v-plot.go .v-bar{height:var(--h)}
+.v-bar::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-100%)}
+.v-plot.go .v-bar::after{animation:sheen 1.4s ease calc(var(--d) + 1.2s) 1}
+@keyframes sheen{to{transform:translateX(100%)}}
+.v-col.last .v-track{animation:none}
+.v-plot.go .v-col.last .v-track{animation:target 2.4s ease-in-out 2.4s infinite}
+@keyframes target{50%{outline-color:#4F5FE0}}
+.v-bar strong{position:relative;z-index:1;font:500 clamp(24px,2.2vw,32px)/1 'Funnel Display',sans-serif;letter-spacing:-.03em;opacity:0;transition:opacity .4s ease var(--d)}
+.v-bar small{margin-top:4px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:opacity .6s ease calc(var(--d) + 1.1s)}
+.v-plot.go .v-bar strong,.v-plot.go .v-bar small{opacity:1}
+.v-x{display:grid;grid-template-columns:repeat(3,1fr);margin-left:44px;padding-top:8px;font-size:11.5px;color:var(--slate)}
+.v-x span:last-child{display:flex;justify-content:space-between}
+.v-note{margin-top:22px;font-size:14px;line-height:1.55;color:var(--navy);max-width:44em}
+.v-roi-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:22px}
+
+/* proven + news */
+.v-prov{background:linear-gradient(180deg,#F9FAFC 0%,#EEF0FB 18%,#E7EAF9 70%,#F9FAFC 100%)}
+.v-case{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,4vw,56px);align-items:start;margin-top:8px}
+.v-case>*{min-width:0}
+.v-nl form>*{min-width:0}
+.v-nl label{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);left:auto!important}
+.v-cl{position:relative;min-height:300px}
+.v-slide{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .7s var(--ease);pointer-events:none}
+.v-slide.on{position:relative;opacity:1;transform:none;pointer-events:auto;transition-delay:.12s}
+.v-clogo{height:34px;width:auto;max-width:100%;object-fit:contain;margin-top:28px}
+.v-clogo--banorte{height:26px}
+.v-cname{display:block;margin-top:24px;font:700 24px 'Funnel Display',sans-serif;letter-spacing:-.01em;color:var(--royal)}
+.v-slide h3{margin-top:18px;font:500 18px/1.3 'Funnel Display',sans-serif}
+.v-slide p{margin-top:10px;font-size:15px;line-height:1.6;font-weight:300;color:var(--ink2);max-width:28em}
+.v-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:22px}
+.v-tags span{font:500 12.5px 'Geologica',sans-serif;padding:8px 12px;border-radius:8px;background:var(--cta);color:#fff}
+.v-tags span:nth-of-type(2){background:#7381EE}.v-tags span:nth-of-type(3){background:#9AA5F3}
+.v-tags i{font-style:normal;color:var(--cta);font-size:13px}
+.v-cr{position:relative}
+.v-img{position:relative;aspect-ratio:16/9.6;border-radius:6px;overflow:hidden;background:#dfe3f3}
+.v-shot{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.04);transition:opacity .8s ease,transform 1.4s var(--ease)}
+.v-shot.on{opacity:1;transform:none}
+.v-arrows{position:absolute;top:0;right:0;display:flex;z-index:2}
+.v-arrows button{width:46px;height:46px;border:0;cursor:pointer;display:grid;place-items:center;font-size:18px;background:#fff;color:var(--navy)}
+.v-arrows button:first-child{background:var(--navy);color:#fff}
+.v-arrows button:hover{background:var(--cta);color:#fff}
+.v-srow{display:flex;align-items:center;gap:24px;margin-top:22px;min-height:96px}
+.v-stats{display:none;gap:0;flex:1}.v-stats.on{display:flex;animation:fadeup .6s var(--ease)}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.v-stats>div{padding:0 22px;border-left:1px solid var(--rule)}
+.v-stats>div:first-child{padding-left:0;border-left:0}
+.v-stats small{display:block;font-size:10.5px;letter-spacing:.12em;color:var(--slate)}
+.v-stats b{display:block;margin-top:4px;font:500 32px/1 'Funnel Display',sans-serif;letter-spacing:-.03em;color:var(--navy)}
+.v-stats span{display:block;margin-top:6px;font-size:12.5px;line-height:1.35;color:var(--ink2);max-width:15em}
+.v-soon span{font-size:14px;color:var(--mute)}
+.v-dots{display:flex;gap:6px;margin-top:18px}
+.v-dots i{height:4px;width:8px;border-radius:2px;background:#C9CFEA;transition:width .4s var(--ease),background .3s}
+.v-dots i.on{width:26px;background:var(--cta)}
+.v-news{margin-top:clamp(56px,6vw,80px)}
+.v-news-h{display:flex;justify-content:space-between;align-items:center;font:500 15px 'Funnel Display',sans-serif}
+.v-news-h span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--navy);margin-right:10px;vertical-align:2px}
+.v-news-h a{font-size:13.5px;text-decoration:none;color:var(--navy)}
+.v-news-h a:hover{color:var(--cta)}
+.v-press{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:18px;padding-top:18px;border-top:1px solid var(--rule)}
+.v-press a{height:64px;display:grid;place-items:center;padding:0 16px;border-radius:10px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px var(--line);transition:background .3s,transform .3s var(--ease)}
+.v-press a:hover{background:#fff;transform:translateY(-2px)}
+.v-press img{max-width:120px;max-height:24px;width:auto;height:auto;filter:grayscale(1) opacity(.7);transition:filter .3s}
+.v-press a:hover img{filter:none}
+
+/* why */
+.v-why .v-btn{margin-top:24px}
+.v-cmp{margin-top:clamp(28px,3vw,40px);display:grid;grid-template-columns:1.05fr 1fr 1fr 1.2fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.v-cmp>div{padding:18px 22px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5;font-weight:300;color:var(--ink2)}
+.v-cmp>div:nth-last-child(-n+4){border-bottom:0}
+.v-cmp .h{font:500 15px 'Funnel Display',sans-serif;color:var(--navy);padding:22px}
+.v-cmp .k{font:500 12px 'Geologica',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--slate);padding-top:20px}
+.v-cmp .sv{position:relative;background:linear-gradient(90deg,#EEF0FD,#EAF6F0);color:var(--navy);font-weight:400;padding-left:48px}
+.v-cmp .sv.h{background:linear-gradient(90deg,#4F5FE0,#5AA9C9 70%,#61C38A);color:#fff;padding-left:22px}
+.v-cmp .sv:not(.h)::before{content:"";position:absolute;left:20px;top:20px;width:17px;height:17px;border-radius:50%;
+  background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.3l2.6 2.6L13 6.6' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%;
+  transform:scale(0);transition:transform .45s var(--ease) var(--d)}
+.v-cmp.in .sv::before{transform:scale(1)}
+.v-foot-note{margin-top:16px;font-size:12.5px;line-height:1.5;color:var(--mute);max-width:52em}
+
+/* newsletter */
+.v-nl{background:linear-gradient(100deg,#F3F4FC 0%,#D9DDF6 45%,#8F98E0 100%)}
+.v-nl>div{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap;padding:clamp(44px,5vw,64px) 0}
+.v-nl h2{font:700 clamp(22px,2vw,28px)/1.2 'Funnel Display',sans-serif;letter-spacing:-.02em}
+.v-nl p{margin-top:6px;font-size:13.5px;color:var(--ink2)}
+.v-nl form{display:flex;gap:6px;width:min(440px,100%)}
+.v-nl input{flex:1;min-width:0;height:44px;border:0;border-radius:8px;padding:0 16px;font:400 14px 'Geologica',sans-serif;background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8)}
+.v-nl .v-btn{height:44px;border-radius:8px;background:var(--navy);box-shadow:none}
+
+/* closing + footer on a faint grid */
+.v-end{background:linear-gradient(rgba(20,26,66,.035) 1px,transparent 1px) 0 0/72px 72px,linear-gradient(90deg,rgba(20,26,66,.035) 1px,transparent 1px) 0 0/72px 72px,var(--bg)}
+.v-close{position:relative;padding:clamp(56px,6vw,88px) 0 clamp(40px,5vw,64px);overflow:hidden}
+.v-ribbon{width:100%;height:auto;transform-origin:left center;transform:scaleX(.2);opacity:0;transition:transform 1.6s var(--ease),opacity .8s ease}
+.v-close.in .v-ribbon{transform:none;opacity:1}
+.v-close h2{position:absolute;right:max(16px,calc((100% - 1240px)/2));top:50%;transform:translateY(-50%);text-align:right;
+  font:600 clamp(13px,1.3vw,18px)/1.3 'Funnel Display',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--navy)}
+.v-close h2 span{display:inline-block;opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .5s var(--ease)}
+.v-close.in h2 span{opacity:1;transform:none}
+.v-foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px;padding:clamp(48px,5vw,72px) 0 56px}
+.v-foot h4{font:600 18px 'Funnel Display',sans-serif}
+.v-foot .ab p{margin-top:16px;font-size:13.5px;line-height:1.6;color:var(--ink2);max-width:22em}
+.v-foot h5{font:500 11.5px 'Geologica',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-bottom:14px}
+.v-foot ul{list-style:none;display:grid;gap:10px}
+.v-foot ul a{font-size:14px;text-decoration:none}.v-foot ul a:hover{color:var(--cta)}
+.v-copy{padding:20px 0 40px;font-size:12.5px;color:var(--slate)}
+
+/* finance */
+.v-fin{position:relative;height:260svh;background:#c9c7c6}
+.v-fin-stage{position:sticky;top:var(--nav-h,126px);height:calc(100vh - var(--nav-h,126px));height:calc(100svh - var(--nav-h,126px));min-height:360px;overflow:hidden}
+.v-fin iframe{display:block;width:100%;height:100%;border:0}
+.fin-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:10;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(20,26,66,.78);color:#fff;font:500 12px/1 'Funnel Display',sans-serif;letter-spacing:.03em;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none;transition:opacity .45s ease,transform .45s ease;white-space:nowrap}
+.fin-hint::before{content:"";width:6px;height:6px;border-radius:50%;background:#f26a1b;animation:finpulse 1.5s ease-in-out infinite}
+.fin-hint.done{opacity:0;transform:translate(-50%,8px)}
+@keyframes finpulse{50%{opacity:.3}}
+@media (max-width:1079px){
+  .v-fin{height:240svh}
+  .v-fin-stage{min-height:340px}
+  .fin-hint{bottom:12px;font-size:11.5px;padding:7px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .v-fin{height:100svh}
+  .v-fin-stage{position:relative;top:0;height:100%;min-height:480px}
+  .fin-hint{display:none}
+}
+
+@media (max-width:980px){
+  .v-nav ul{display:none}.v-nav-in{justify-content:space-between}
+  .v-cols>div,.v-ent>div{grid-template-columns:1fr}
+  .v-cols article,.v-ent>div>div{border-left:1px solid var(--rule)!important;border-bottom:1px solid var(--rule)}
+  .v-case{grid-template-columns:1fr}.v-cl{min-height:0}
+  .v-press{grid-template-columns:repeat(3,1fr)}
+  .v-cmp{grid-template-columns:repeat(4,minmax(170px,1fr));overflow-x:auto}
+  .v-foot{grid-template-columns:1fr 1fr}
+  .v-close{padding:clamp(44px,7vw,64px) 0}
+  .v-ribbon{min-height:92px}
+  .v-close h2{right:16px;left:auto;max-width:min(70%,520px);font-size:clamp(12px,2vw,16px);line-height:1.4;letter-spacing:.16em}
+  .v-chart{padding:20px 16px}.v-plot{margin-left:36px}.v-x{margin-left:36px}.v-y{left:-36px}
+  .v-colh{font-size:13px;padding-left:8px}.v-bar{padding:10px}
+}
+@media (max-width:700px){
+  .v-cmp{display:block;overflow:visible;border:0;background:none;border-radius:0}
+  .v-cmp .h{display:none}
+  .v-cmp>div{border:1px solid var(--line);border-top:0;background:#fff;padding:12px 16px}
+  .v-cmp .k{border-top:1px solid var(--line);border-radius:14px 14px 0 0;margin-top:14px;padding:14px 16px 10px;background:#fff}
+  .v-cmp .k:first-of-type{margin-top:0}
+  .v-cmp [data-l]::after{content:attr(data-l);display:block;order:-1}
+  .v-cmp [data-l]{display:flex;flex-direction:column;gap:4px}
+  .v-cmp [data-l]::after{font:500 11px 'Geologica',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+  .v-cmp .sv{border-radius:0 0 14px 14px;padding-left:44px}
+  .v-cmp .sv::after{color:var(--cta)!important}
+  .v-cmp .sv:not(.h)::before{left:16px;top:auto;bottom:14px}
+  .v-cmp>div:nth-last-child(-n+4){border-bottom:1px solid var(--line)}
+  .v-srow{flex-wrap:wrap;gap:18px}
+  .v-stats{flex:1 1 100%}
+  .v-stats>div{flex:1}
+  .v-srow>.v-btn{width:100%;justify-content:center}
+  .v-close{padding:44px 0}
+  .v-ribbon{height:84px;min-height:84px;object-fit:fill}
+  .v-close h2{right:16px;max-width:68%;font-size:clamp(10.5px,2.7vw,13.5px);line-height:1.45;letter-spacing:.1em}
+  .v-gart{
+    background:url("assets/gartner-bg-mob.png") center/cover no-repeat #23387D;
+    padding:24px 20px;
+    gap:12px;
+    min-height:0;
+    box-shadow:0 20px 44px -26px rgba(20,26,66,.5);
+  }
+  .v-gart b{
+    display:inline-flex;
+    align-self:flex-start;
+    align-items:center;
+    padding:5px 11px;
+    border-radius:999px;
+    font-size:12px;
+    letter-spacing:.04em;
+    background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.22);
+  }
+  .v-gart h3{font-size:20px;line-height:1.35;max-width:none}
+  .v-gart .v-btn{align-self:stretch;justify-content:center;width:100%;height:42px;margin-top:4px}
+  .v-news-h{gap:12px;flex-wrap:wrap}
+  .v-news-h a{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;background:var(--cta);color:#fff;font:500 13.5px 'Funnel Display',sans-serif;box-shadow:0 10px 24px -12px rgba(79,95,224,.8);transition:background .2s,transform .2s var(--ease)}
+  .v-news-h a:hover,.v-news-h a:active{background:var(--cta-h);color:#fff}
+}
+@media (max-width:560px){.v-press{grid-template-columns:1fr 1fr}.v-stats>div{padding:0 12px}.v-stats b{font-size:30px}.v-news-h{flex-direction:column;align-items:stretch;gap:14px}.v-news-h a{width:100%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* ===== differentiators (kept as built) ===== */
+
+  :root { --navy:#141A42; --blue:#5567E5; --violet:#6450D3; --sub:#535EA4; --muted:#848EAA; --grey:#6E6E6E; --line:#E7E8EE; --bg:#F9FAFC; --amber:#FDB13E; --orange:#FF8904; }
+  * { box-sizing:border-box }
+
+  .section { position:relative; padding:clamp(56px, 8vw, 104px) 16px; overflow:hidden;
+    background:radial-gradient(60% 50% at 8% 0%, rgba(202,217,255,.55), transparent 70%),
+               radial-gradient(50% 45% at 100% 100%, rgba(255,228,199,.6), transparent 70%),
+               linear-gradient(rgba(20,26,66,.035) 1px, transparent 1px) 0 0/72px 72px,
+               linear-gradient(90deg, rgba(20,26,66,.035) 1px, transparent 1px) 0 0/72px 72px, var(--bg); }
+  .grid { width:min(1120px, 100%); margin:0 auto; display:grid; grid-template-columns:repeat(3, 1fr);
+           grid-template-areas:"intro c1 c2" "c3 c4 ."; }
+  .intro { grid-area:intro; padding:6px 32px 0 0 }
+  .intro h2 { font-family:'Funnel Display','Helvetica Neue',Arial,sans-serif; font-weight:500; font-size:clamp(26px, 2.6vw, 36px);
+               line-height:1.18; letter-spacing:-.01em; margin:0 0 28px }
+  .intro h2 span { background:linear-gradient(100deg,#5567E5 0%,#6450D3 55%,#FF8904 115%); -webkit-background-clip:text; background-clip:text; color:transparent }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-width:140px; height:46px; padding:0 24px; border-radius:999px;
+          background:#4F5FE0; box-shadow:0 10px 24px -10px rgba(79,95,224,.7); color:#fff; text-decoration:none; font-size:14px; font-weight:500 }
+  .btn:hover { filter:brightness(1.18) }
+  .btn:focus-visible, .link:focus-visible { outline:2px solid var(--blue); outline-offset:3px }
+
+  .card { position:relative; display:flex; perspective:3200px }
+  .card[data-c="1"] { grid-area:c1 } .card[data-c="2"] { grid-area:c2; perspective-origin:left center }
+  .card[data-c="3"] { grid-area:c3; perspective-origin:right center } .card[data-c="4"] { grid-area:c4; perspective-origin:center top }
+  .inner { position:relative; flex:1; display:flex; flex-direction:column; background:#fff; box-shadow:0 0 0 1px var(--line); overflow:hidden; transition:box-shadow .35s ease }
+  .inner::before { content:""; position:absolute; inset:0; padding:1.5px; pointer-events:none; z-index:3; opacity:0; transition:opacity .35s ease;
+    background:linear-gradient(135deg,#5567E5,#6450D3 50%,#FF8904); -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude }
+  .card:hover .inner::before { opacity:1 }
+  .card:hover .inner { box-shadow:0 24px 50px -28px rgba(20,26,66,.35) }
+  .panel { position:relative; margin:10px 10px 0; border-radius:10px; aspect-ratio:460/280; overflow:hidden; isolation:isolate }
+  .panel::after { content:""; position:absolute; inset:0; z-index:2; pointer-events:none; opacity:.22; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") }
+  .panel > * { position:relative; z-index:1 }
+  .art { position:absolute; inset:0; width:100%; height:100%; display:block; font-family:'Geologica','Helvetica Neue',Arial,sans-serif }
+  .globe { position:absolute; inset:0; width:100%; height:100% }
+  .copy { flex:1; display:flex; flex-direction:column; padding:18px 14px 18px }
+  .eyebrow { margin:0; font-size:11px; letter-spacing:.06em; color:var(--muted) }
+  .copy h3 { margin:10px 0 0; font-family:'Funnel Display','Helvetica Neue',Arial,sans-serif; font-weight:500; font-size:clamp(16px, 1.55vw, 19px); line-height:1.25; color:var(--navy) }
+  .body { margin:10px 0 24px; font-size:13.5px; line-height:1.5; font-weight:300; color:#4B5163 }
+  .link { margin-top:auto; align-self:flex-start; display:inline-flex; gap:4px; font-size:13.5px; font-weight:500; color:var(--blue); text-decoration:none }
+  .link span { transition:transform .25s ease } .link:hover { color:var(--violet) } .link:hover span { transform:translateX(3px) }
+  .shade { display:none }
+
+  /* static differentiator cards & diagrams (no 3D flip or continuous loops) */
+  .tick { opacity:1 }
+
+  @media (max-width:900px) {
+    .grid { grid-template-columns:1fr 1fr; grid-template-areas:"intro intro" "c1 c2" "c3 c4" }
+    .intro { padding:0 0 28px }
+  }
+  @media (max-width:600px) {
+    .grid { grid-template-columns:1fr; grid-template-areas:"intro" "c1" "c2" "c3" "c4"; max-width:420px }
+  }
+
+
+/* Reference-site header treatment */
+.site-announce{height:auto;min-height:36px;padding:8px 16px;display:flex;align-items:center;justify-content:center;gap:16px;background:#141A42;color:#fff;font:500 12px/1.3 'Funnel Display',sans-serif;text-align:center}
+.site-announce a{color:inherit;text-decoration:none}.site-announce b{margin-left:12px;color:#cad9ff;white-space:nowrap}.announce-tag{font-weight:700;letter-spacing:.12em;color:#cad9ff}
+.v-nav{top:0;margin-top:0;width:100%;padding:0 max(24px,calc((100% - 1240px)/2));background:#fff;box-shadow:0 2px 12px rgba(20,26,66,.08)}
+.v-nav-in{height:76px;border-radius:0;padding:0;gap:32px;background:#fff;box-shadow:none;backdrop-filter:none}
+.v-nav-in .brand{display:flex;align-items:center;flex:0 0 auto}.v-nav-in> .brand img{height:34px;width:auto;max-width:190px;object-fit:contain}
+.v-nav .main-links{gap:clamp(16px,2.2vw,34px)}.v-nav .main-links a{font:500 14px 'Funnel Display',sans-serif;color:#141414;white-space:nowrap}.v-nav .main-links a span{color:#777;margin-left:3px}
+.v-nav .v-btn{height:44px;border-radius:8px;white-space:nowrap}.nav-toggle{display:none;border:0;background:transparent;color:#141A42;font-size:24px;cursor:pointer}
+.v-seal{object-fit:contain;border-radius:50%}
+@media(max-width:900px){.v-nav{padding:0 20px}.v-nav-in{gap:12px}.v-nav .main-links{gap:13px}.v-nav .main-links a{font-size:13px}}
+@media(max-width:700px){.site-announce{font-size:11px;gap:8px}.site-announce b{margin-left:5px}.v-nav-in{height:64px}.nav-toggle{display:block;order:3}.v-nav .main-links{display:none;position:absolute;top:100%;left:0;right:0;margin:0;padding:12px 20px 20px;background:#fff;box-shadow:0 12px 18px rgba(20,26,66,.1);flex-direction:column;gap:0}.v-nav .main-links.open{display:flex}.v-nav .main-links li{padding:12px 0;border-bottom:1px solid #eee}.v-nav-in>.v-btn{margin-left:auto;height:38px;padding:0 12px;font-size:12px}}
+
+</style>
+<style>
+      html,
+      body {
+        margin: 0;
+        background: #f1ede5;
+      }
+      .site-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 20;
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 0 0 40px;
+        background: rgba(246, 243, 237, 0.88);
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(228, 232, 242, 0.8);
+        font-family: "Geologica", system-ui, sans-serif;
+      }
+      .site-nav img {
+        height: 28px;
+        display: block;
+      }
+      .site-nav ul {
+        display: flex;
+        gap: 40px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .site-nav ul a {
+        color: #1c2240;
+        text-decoration: none;
+        font-size: 15px;
+      }
+      .site-nav ul a:hover {
+        color: #5567e5;
+      }
+      .site-nav .demo {
+        height: 72px;
+        display: flex;
+        align-items: center;
+        padding: 0 40px;
+        background: #141a42;
+        color: #fff;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 500;
+      }
+      .next {
+        background: #fff;
+        padding: 72px 40px 96px;
+        font-family: "Geologica", system-ui, sans-serif;
+        text-align: center;
+        color: #6e6e6e;
+      }
+      .next p {
+        margin: 0 0 28px;
+        font-size: 15px;
+      }
+      .next .slots {
+        display: flex;
+        gap: 28px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .next .slots span {
+        width: 140px;
+        height: 40px;
+        border-radius: 8px;
+        background: #f2f3f7;
+        border: 1px dashed #ccd3e5;
+      }
+      @media (max-width: 820px) {
+        .site-nav ul {
+          display: none;
+        }
+        .site-nav {
+          padding-left: 20px;
+        }
+        .site-nav .demo {
+          padding: 0 20px;
+        }
+      }
+      /* Supervity AI Office hero: scoped styles */
+      .sv-office {
+        --sv-navy: #141a42;
+        --sv-blue: #5567e5;
+        --sv-arch: #344da8;
+        --sv-terra: #be7650;
+        --sv-green: #779d72;
+        --sv-ivory: #f1ede5;
+        --sv-body: #3a4060;
+        position: relative;
+        height: 300vh;
+        background: var(--sv-ivory);
+        font-family: "Geologica", system-ui, sans-serif;
+        color: var(--sv-navy);
+      }
+      .sv-office * {
+        box-sizing: border-box;
+      }
+      .sv-stage {
+        position: sticky;
+        top: var(--nav-h, 126px);
+        height: calc(100vh - var(--nav-h, 126px));
+        height: calc(100svh - var(--nav-h, 126px));
+        overflow: hidden;
+        background: var(--sv-ivory) var(--sv-poster, none) center/cover
+          no-repeat;
+      }
+      .sv-canvas {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 1.2s ease;
+      }
+      .sv-stage:after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 64px;
+        background: linear-gradient(rgba(241, 237, 229, 0), #f1ede5);
+        pointer-events: none;
+        z-index: 2;
+      }
+      .sv-office.sv-ready .sv-canvas {
+        opacity: 1;
+      }
+      .sv-canvas canvas {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+      }
+      .sv-veil {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 50%;
+        pointer-events: none;
+        background: linear-gradient(
+          to bottom,
+          rgba(244, 241, 234, 0.97) 0%,
+          rgba(244, 241, 234, 0.9) 40%,
+          rgba(244, 241, 234, 0.5) 70%,
+          rgba(244, 241, 234, 0) 100%
+        );
+      }
+      .sv-copy {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: clamp(36px, 8vh, 96px);
+        margin: 0 auto;
+        width: min(1100px, calc(100% - 40px));
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        z-index: 3;
+        will-change: transform;
+      }
+      .sv-copy h1,
+      .sv-copy p {
+        transition: color 0.6s ease;
+      }
+      .sv-copy h1 {
+        margin: 0;
+        font-family: "Funnel Display", system-ui, sans-serif;
+        font-weight: 500;
+        font-size: clamp(30px, 4.1vw, 60px);
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        color: var(--sv-navy);
+        white-space: nowrap;
+      }
+      .sv-copy p {
+        margin: 0;
+        max-width: 640px;
+        font-size: clamp(15px, 1.15vw, 17px);
+        line-height: 1.55;
+        color: var(--sv-body);
+        text-wrap: balance;
+      }
+      .sv-ctas {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 6px;
+      }
+      .sv-btn {
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.5s ease,
+          background 0.4s ease,
+          color 0.4s ease,
+          border-color 0.4s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 46px;
+        padding: 0 24px;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 500;
+        text-decoration: none;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          background 0.2s ease;
+      }
+      .sv-btn--primary {
+        background: linear-gradient(90deg, #2b3285 0%, #5567e5 100%);
+        color: #fff;
+        box-shadow: 0 8px 24px rgba(43, 50, 133, 0.25);
+      }
+      .sv-btn--primary.is-lit {
+        box-shadow:
+          0 0 0 4px rgba(85, 103, 229, 0.35),
+          0 0 34px rgba(85, 103, 229, 0.75),
+          0 8px 24px rgba(43, 50, 133, 0.3);
+      }
+      .sv-btn--primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 12px 28px rgba(43, 50, 133, 0.32);
+        color: #fff;
+      }
+      .sv-btn--ghost {
+        background: #fff;
+        color: var(--sv-navy);
+        border: 1px solid #e4e1d8;
+      }
+      .sv-btn--ghost:hover {
+        background: #faf8f3;
+        color: var(--sv-navy);
+      }
+      .sv-btn:focus-visible {
+        outline: 2px solid var(--sv-blue);
+        outline-offset: 3px;
+      }
+      .sv-hint {
+        position: absolute;
+        left: 50%;
+        bottom: 24px;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        color: var(--sv-body);
+        pointer-events: none;
+        z-index: 3;
+      }
+      .sv-hint i {
+        width: 20px;
+        height: 30px;
+        border: 1.5px solid #8a857c;
+        border-radius: 12px;
+        position: relative;
+      }
+      .sv-hint i:after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 6px;
+        width: 3px;
+        height: 6px;
+        margin-left: -1.5px;
+        border-radius: 2px;
+        background: var(--sv-navy);
+        animation: svwheel 1.8s ease-in-out infinite;
+      }
+      @keyframes svwheel {
+        0% {
+          opacity: 0;
+          transform: translateY(-2px);
+        }
+        40% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+      }
+      /* cards, chair tags and approvals that grow out of the AI line */
+      .sv-cards {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 2;
+      }
+      .sv-tethers {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      .sv-tethers line {
+        stroke: var(--sv-blue);
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-dasharray: 1 5;
+        opacity: 0;
+        filter: drop-shadow(0 0 4px rgba(85, 103, 229, 0.7));
+      }
+      .sv-cta-line {
+        fill: none;
+        stroke: #8ea0f5;
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        opacity: 0;
+        filter: drop-shadow(0 0 6px rgba(85, 103, 229, 0.9));
+      }
+      .sv-card,
+      .sv-appr,
+      .sv-tag {
+        position: absolute;
+        left: 0;
+        top: 0;
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+      .sv-card {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 300px;
+        padding: 14px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.86);
+        -webkit-backdrop-filter: blur(14px) saturate(1.2);
+        backdrop-filter: blur(14px) saturate(1.2);
+        border: 1px solid #fff;
+        box-shadow:
+          0 18px 40px rgba(20, 26, 66, 0.16),
+          0 0 0 1px rgba(85, 103, 229, 0.08);
+      }
+      .sv-ch {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .sv-ic {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        color: #fff;
+      }
+      .sv-ic svg {
+        width: 18px;
+        height: 18px;
+      }
+      .sv-ic--blue {
+        background: var(--sv-blue);
+      }
+      .sv-ic--arch {
+        background: var(--sv-arch);
+      }
+      .sv-ct {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+      .sv-ct b {
+        font-family: "Funnel Display", system-ui, sans-serif;
+        font-weight: 600;
+        font-size: 14px;
+        color: var(--sv-navy);
+        line-height: 1.2;
+      }
+      .sv-ct small {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11.5px;
+        color: #5a5f73;
+      }
+      .sv-live {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--sv-blue);
+        box-shadow: 0 0 0 3px rgba(85, 103, 229, 0.2);
+        animation: svpulse 1.6s ease-in-out infinite;
+      }
+      @keyframes svpulse {
+        50% {
+          box-shadow: 0 0 0 6px rgba(85, 103, 229, 0.05);
+        }
+      }
+      .sv-src {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .sv-src span {
+        font-size: 11px;
+        padding: 4px 8px;
+        border-radius: 7px;
+        background: #f1eee7;
+        color: var(--sv-body);
+      }
+      .sv-out {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 10px;
+        border-radius: 10px;
+        background: #eef0fb;
+        color: var(--sv-navy);
+        font:
+          600 12.5px "Funnel Display",
+          system-ui,
+          sans-serif;
+        transition:
+          background 0.5s ease,
+          color 0.5s ease;
+      }
+      .sv-out svg {
+        width: 15px;
+        height: 15px;
+        flex: none;
+        opacity: 0.35;
+      }
+      .sv-card.is-done .sv-out {
+        background: var(--sv-green);
+        color: #fff;
+      }
+      .sv-card.is-done .sv-out svg {
+        opacity: 1;
+      }
+      .sv-b,
+      .sv-ok {
+        display: none;
+      }
+      .is-done .sv-b {
+        display: inline;
+      }
+      .is-done .sv-a {
+        display: none;
+      }
+      .sv-appr.is-done .sv-ok {
+        display: block;
+      }
+      .sv-appr.is-done .sv-p {
+        display: none;
+      }
+      .sv-tag {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 5px 10px 5px 6px;
+        border-radius: 999px;
+        background: rgba(20, 26, 66, 0.92);
+        color: #fff;
+        font-size: 11.5px;
+        white-space: nowrap;
+        box-shadow:
+          0 6px 18px rgba(20, 26, 66, 0.25),
+          0 0 0 3px rgba(85, 103, 229, 0.18);
+      }
+      .sv-tag i {
+        display: grid;
+        place-items: center;
+        width: 19px;
+        height: 19px;
+        border-radius: 50%;
+        background: var(--sv-blue);
+      }
+      .sv-tag i svg {
+        width: 11px;
+        height: 11px;
+      }
+      .sv-tag b {
+        font-weight: 500;
+      }
+      .sv-tag small {
+        opacity: 0.62;
+        font-size: 10.5px;
+      }
+      .sv-tag:after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 100%;
+        width: 1.5px;
+        height: var(--stem, 22px);
+        background: linear-gradient(var(--sv-blue), rgba(85, 103, 229, 0));
+        transform: translateX(-50%);
+      }
+      .sv-appr {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 16px 10px 10px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.9);
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        border: 1px solid #fff;
+        box-shadow:
+          0 16px 36px rgba(20, 26, 66, 0.16),
+          0 0 0 1px rgba(190, 118, 80, 0.18);
+      }
+      .sv-ring {
+        position: relative;
+        flex: none;
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        color: var(--sv-terra);
+      }
+      .sv-ring > svg:first-child {
+        position: absolute;
+        inset: 0;
+        transform: rotate(-90deg);
+      }
+      .sv-ring circle {
+        fill: none;
+        stroke: #efe7df;
+        stroke-width: 3;
+      }
+      .sv-ring .sv-ring-fg {
+        stroke: var(--sv-terra);
+        stroke-linecap: round;
+        stroke-dasharray: 119.4;
+        stroke-dashoffset: calc(119.4 * (1 - var(--k, 0)));
+      }
+      .sv-ring .sv-p,
+      .sv-ring .sv-ok {
+        width: 18px;
+        height: 18px;
+      }
+      .sv-appr.is-done .sv-ring {
+        color: #fff;
+      }
+      .sv-appr.is-done .sv-ring:before {
+        content: "";
+        position: absolute;
+        inset: 5px;
+        border-radius: 50%;
+        background: var(--sv-green);
+      }
+      .sv-appr.is-done .sv-ring .sv-ring-fg {
+        stroke: var(--sv-green);
+      }
+      .sv-appr .sv-ok {
+        position: relative;
+      }
+      .sv-office.sv-nogl .sv-canvas,
+      .sv-office.sv-nogl .sv-cards,
+      .sv-office.sv-nogl .sv-hint {
+        display: none;
+      }
+      .sv-office.sv-nogl {
+        height: 100vh;
+      }
+      @media (max-width: 820px) {
+        .sv-office {
+          height: 260svh;
+        }
+        .sv-copy h1 {
+          white-space: normal;
+          font-size: clamp(26px, 7.4vw, 38px);
+          line-height: 1.08;
+        }
+        .sv-copy {
+          top: clamp(24px, 5vh, 52px);
+          width: calc(100% - 32px);
+          gap: 12px;
+        }
+        .sv-copy p {
+          font-size: 14px;
+          line-height: 1.5;
+          max-width: 34ch;
+        }
+        .sv-veil {
+          height: 52%;
+        }
+        .sv-ctas {
+          width: min(320px, 100%);
+          gap: 8px;
+          margin-top: 2px;
+        }
+        .sv-btn {
+          flex: 1 1 130px;
+          height: 42px;
+          padding: 0 14px;
+          font-size: 14px;
+        }
+        .sv-card {
+          width: min(300px, calc(100vw - 32px));
+          padding: 12px;
+        }
+        .sv-appr {
+          max-width: calc(100vw - 32px);
+          padding: 8px 14px 8px 8px;
+        }
+        .sv-tag {
+          display: none;
+        }
+        .sv-ct b {
+          font-size: 13px;
+        }
+        .sv-hint {
+          bottom: 20px;
+          padding: 8px 14px;
+          border-radius: 999px;
+          background: rgba(244, 241, 234, 0.88);
+          backdrop-filter: blur(8px);
+          -webkit-backdrop-filter: blur(8px);
+          box-shadow: 0 6px 18px rgba(20, 26, 66, 0.1);
+          font-size: 12px;
+          white-space: nowrap;
+        }
+        .sv-hint i {
+          width: 16px;
+          height: 24px;
+        }
+      }
+      @media (max-width: 380px) {
+        .sv-ctas {
+          flex-direction: column;
+        }
+        .sv-btn {
+          flex: none;
+          width: 100%;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .sv-office {
+          height: 100vh;
+        }
+        .sv-hint {
+          display: none;
+        }
+        .sv-live {
+          animation: none;
+        }
+      }
+      .sv-band {
+        position: relative;
+        background: linear-gradient(#f1ede5, #f7f7f5 70%);
+        padding: 30px 0 40px;
+        font-family: "Geologica", system-ui, sans-serif;
+        text-align: center;
+        overflow: hidden;
+      }
+      .sv-band-t {
+        margin: 0 0 18px;
+        font-size: 16px;
+        color: #3a4060;
+      }
+      .sv-band-m {
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(
+          90deg,
+          transparent,
+          #000 10%,
+          #000 90%,
+          transparent
+        );
+        mask-image: linear-gradient(
+          90deg,
+          transparent,
+          #000 10%,
+          #000 90%,
+          transparent
+        );
+      }
+      .sv-band-track {
+        display: flex;
+        width: max-content;
+        animation: svmarquee 45s linear infinite;
+      }
+      .sv-band-track img {
+        display: block;
+        height: 45px;
+        width: auto;
+        padding-right: 72px;
+        opacity: 0.85;
+      }
+      .sv-band:hover .sv-band-track {
+        animation-play-state: paused;
+      }
+      @keyframes svmarquee {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .sv-band-track {
+          animation: none;
+        }
+      }
+    
+/* isolate the imported hero from the rest of the homepage */
+html,body{margin:0;background:#f9fafc}
+.site-nav,.sv-band,.next{display:none!important}
+
+.client-strip{background:#fff;text-align:center;padding:24px 18px 30px;overflow:hidden;border-bottom:1px solid #e7e8ee}.client-strip>p{margin:0 0 18px;color:#687089;font:500 13px/1.4 'Funnel Display',sans-serif;letter-spacing:.04em}.client-viewport{overflow:hidden;max-width:1240px;margin:auto;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}.client-track{display:flex;align-items:center;gap:clamp(38px,6vw,84px);width:max-content;animation:client-scroll 32s linear infinite}.client-track img{display:block;width:auto;max-width:clamp(78px,10vw,132px);height:34px;object-fit:contain;filter:grayscale(1);opacity:.72}.client-track:hover{animation-play-state:paused}@keyframes client-scroll{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.client-track{animation:none}}@media(max-width:700px){.client-strip{padding:18px 12px 22px}.client-track img{height:28px}}
+</style>
+<script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+<style>
+
+  :root {
+    --sv-unq-ink: #141414;
+    --sv-unq-gray: #8f8f94;
+    --sv-unq-line: #e8e8ea;
+    --sv-unq-bg: #ffffff;
+    --sv-unq-hover: #f5f5f6;
+    --sv-unq-brand: #0056ff;
+    --sv-unq-font-display: "Funnel Display", sans-serif;
+    --sv-unq-font-body: "Poppins", sans-serif;
+    --sv-unq-font-mono: "IBM Plex Mono", monospace;
+  }
+
+  /* ---- Scroll Lock Utility ---- */
+  .sv-unq-lock-scroll {
+    overflow: hidden !important;
+  }
+
+  .sv-unq-header-wrapper {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1001;
+  }
+
+  /* ---- Aurora Banner Topbar ---- */
+  .aurora-banner {
+    --navy: #151a46;
+    --electric-blue: #596ce8;
+    --violet: #8f5ee9;
+    --mint: #35dfc1;
+    --lime: #c8ff72;
+
+    position: relative;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    color: #ffffff;
+    background: var(--navy);
+    font-family: var(--sv-unq-font-display), Helvetica, sans-serif;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .aurora-wave {
+    position: absolute;
+    width: 75%;
+    height: 190%;
+    border-radius: 50%;
+    filter: blur(16px);
+    opacity: 0.74;
+    pointer-events: none;
+    animation: auroraFloat 8s ease-in-out infinite alternate;
+  }
+
+  .aurora-wave--blue {
+    top: -110%;
+    left: 16%;
+    background: var(--electric-blue);
+    transform: rotate(-7deg);
+  }
+
+  .aurora-wave--violet {
+    right: -8%;
+    bottom: -125%;
+    background: var(--violet);
+    animation-delay: -3s;
+  }
+
+  .aurora-wave--mint {
+    left: 43%;
+    bottom: -155%;
+    background: var(--mint);
+    opacity: 0.48;
+    animation-delay: -5s;
+  }
+
+  .aurora-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(9, 14, 48, 0.68),
+      transparent 38%,
+      rgba(20, 17, 57, 0.3)
+    );
+    pointer-events: none;
+  }
+
+  @keyframes auroraFloat {
+    to {
+      transform: translate(8%, 11%) rotate(8deg) scale(1.12);
+    }
+  }
+
+  .aurora-content {
+    position: relative;
+    z-index: 2;
+    width: min(100% - 48px, 1180px);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .aurora-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    background: rgba(11, 14, 45, 0.25);
+    backdrop-filter: blur(10px);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .aurora-label-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 10px var(--lime);
+  }
+
+  .aurora-headline {
+    margin: 0;
+    text-align: center;
+    font-size: 14px;
+    color: #fff;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      opacity 220ms ease,
+      transform 220ms ease;
+  }
+
+  .aurora-headline:hover {
+    opacity: 0.85;
+  }
+
+  .mobile-arrow-icon {
+    display: none;
+  }
+
+  .aurora-cta {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    border: 1px solid #a68bf2;
+    border-radius: 999px;
+    color: #e5dfff;
+    background: transparent;
+    text-decoration: none;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: inset 0 0 10px rgba(166, 139, 242, 0.1);
+    transition:
+      transform 180ms ease,
+      background 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .aurora-cta::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.25),
+      transparent
+    );
+    transform: skewX(-20deg);
+    animation: buttonShine 4s infinite;
+  }
+
+  @keyframes buttonShine {
+    0% {
+      left: -100%;
+    }
+    20% {
+      left: 200%;
+    }
+    100% {
+      left: 200%;
+    }
+  }
+
+  .aurora-cta:hover {
+    background: rgba(166, 139, 242, 0.15);
+    border-color: #c0abff;
+    transform: translateY(-1px);
+  }
+
+  .aurora-arrow {
+    display: inline-block;
+    transition: transform 180ms ease;
+  }
+
+  .aurora-cta:hover .aurora-arrow {
+    transform: translateX(4px);
+  }
+
+  .aurora-headline.is-changing {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  /* ---- Main Nav ---- */
+  .sv-unq-nav {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+    height: 74px;
+    padding: 0 0 0 60px;
+    background: var(--sv-unq-bg);
+    border-bottom: 1px solid var(--sv-unq-line);
+    font-family: var(--sv-unq-font-body);
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .sv-unq-nav * {
+    box-sizing: border-box;
+  }
+
+  .sv-unq-logo {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding-right: 32px;
+    border-right: 1px solid var(--sv-unq-line);
+  }
+  .sv-unq-logo img {
+    height: 38px;
+    display: block;
+  }
+
+  ul.sv-unq-links {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    gap: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    flex: 1;
+  }
+
+  .sv-unq-item {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    border-right: 1px solid var(--sv-unq-line);
+  }
+
+  .sv-unq-link {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 9px 22px;
+    color: var(--sv-unq-ink);
+    font-family: var(--sv-unq-font-display);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 0;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.18s ease;
+  }
+  .sv-unq-link:hover,
+  .sv-unq-item.open .sv-unq-link {
+    background: var(--sv-unq-hover);
+  }
+  .sv-unq-caret {
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid var(--sv-unq-gray);
+    border-bottom: 1.5px solid var(--sv-unq-gray);
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+    margin-top: -2px;
+    flex-shrink: 0;
+  }
+  .sv-unq-item.open .sv-unq-caret {
+    transform: rotate(225deg);
+    margin-top: 3px;
+  }
+
+  .sv-unq-cta-wrap {
+    display: flex;
+    align-items: stretch;
+    margin-left: auto;
+    height: 100%;
+  }
+  .sv-unq-btn-dark {
+    padding: 0 28px;
+    font-family: var(--sv-unq-font-body);
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #fff;
+    background-color: rgb(20, 26, 66);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    transition: background 0.18s ease;
+  }
+  .sv-unq-btn-dark:hover {
+    background: #2b2b2b;
+  }
+  .sv-unq-btn-dark .sv-unq-arrow {
+    font-size: 15px;
+  }
+
+  /* ---- Dropdown panel ---- */
+  .sv-unq-panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: var(--sv-unq-bg);
+    border: 1px solid var(--sv-unq-line);
+    border-radius: 14px;
+    box-shadow: 0 20px 45px rgba(20, 20, 20, 0.09);
+    padding: 24px;
+    margin-top: 10px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      visibility 0.2s;
+  }
+  .sv-unq-item.open .sv-unq-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .sv-unq-panel-inner {
+    display: flex;
+    gap: 30px;
+  }
+  .sv-unq-col {
+    min-width: 190px;
+  }
+  .sv-unq-col-title {
+    font-family: var(--sv-unq-font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sv-unq-gray);
+    margin-bottom: 14px;
+  }
+  .sv-unq-divider {
+    width: 1px;
+    background: var(--sv-unq-line);
+    align-self: stretch;
+  }
+
+  .sv-unq-row-icon {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 8px;
+    border-radius: 9px;
+    text-decoration: none;
+    transition: background 0.16s ease;
+  }
+  .sv-unq-row-icon:hover {
+    background: var(--sv-unq-hover);
+  }
+  .sv-unq-row-icon img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    border-radius: 9px;
+    padding: 6px;
+    flex-shrink: 0;
+  }
+  .sv-unq-row-icon .sv-unq-row-txt strong {
+    display: block;
+    font-family: var(--sv-unq-font-body);
+    font-size: 14px;
+    color: var(--sv-unq-ink);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .sv-unq-row-icon .sv-unq-row-txt span {
+    display: block;
+    font-family: var(--sv-unq-font-body);
+    font-size: 12px;
+    color: var(--sv-unq-gray);
+    margin-top: 1px;
+  }
+  .sv-unq-row-chev {
+    margin-left: auto;
+    font-size: 15px;
+    color: var(--sv-unq-gray);
+    opacity: 0;
+    transform: translateX(-3px);
+    transition: all 0.16s ease;
+  }
+  .sv-unq-row-icon:hover .sv-unq-row-chev {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .sv-unq-row-plain {
+    display: block;
+    padding: 7px 8px;
+    border-radius: 8px;
+    font-family: var(--sv-unq-font-body);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--sv-unq-ink);
+    text-decoration: none;
+    transition: background 0.16s ease;
+  }
+  .sv-unq-row-plain:hover {
+    background: var(--sv-unq-hover);
+  }
+  .sv-unq-grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+  }
+
+  .sv-unq-res-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-family: var(--sv-unq-font-body);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--sv-unq-ink);
+    text-decoration: none;
+    transition:
+      background 0.16s ease,
+      transform 0.16s ease;
+    margin-bottom: 4px;
+  }
+  .sv-unq-res-link:hover {
+    background: var(--sv-unq-hover);
+  }
+  .sv-unq-res-link img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    opacity: 0.65;
+  }
+
+  .sv-unq-whats-new-col {
+    min-width: 230px;
+    max-width: 260px;
+    border-left: 1px solid var(--sv-unq-line);
+    padding-left: 30px;
+    display: flex;
+    flex-direction: column;
+  }
+  .sv-unq-wn-simple {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    gap: 10px;
+    transition: transform 0.2s ease;
+  }
+  .sv-unq-wn-simple:hover {
+    transform: translateY(-2px);
+  }
+  .sv-unq-wn-simple img {
+    width: 100%;
+    height: 130px;
+    object-fit: fill;
+    border-radius: 12px;
+    border: 1px solid var(--sv-unq-line);
+    background: #fafafb;
+    margin-bottom: 4px;
+  }
+  .sv-unq-wn-simple strong {
+    font-family: var(--sv-unq-font-display);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--sv-unq-ink);
+    line-height: 1.2;
+    transition: color 0.2s ease;
+  }
+  .sv-unq-wn-simple:hover strong {
+    color: var(--sv-unq-brand);
+  }
+  .sv-unq-wn-simple span {
+    font-family: var(--sv-unq-font-body);
+    font-size: 13px;
+    color: var(--sv-unq-gray);
+    line-height: 1.4;
+  }
+
+  /* ---- Mobile ---- */
+  .sv-unq-burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    background: transparent;
+    -webkit-tap-highlight-color: transparent;
+    border: none;
+    border-radius: 9px;
+    padding: 0;
+    flex-shrink: 0;
+  }
+  .sv-unq-burger span {
+    display: block;
+    height: 2px;
+    width: 22px;
+    background: var(--sv-unq-ink);
+    border-radius: 2px;
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease;
+  }
+  .sv-unq-burger.is-open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .sv-unq-burger.is-open span:nth-child(2) {
+    opacity: 0;
+  }
+  .sv-unq-burger.is-open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .sv-unq-mobile-scrim {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+    z-index: 999;
+  }
+  .sv-unq-mobile-scrim.show {
+    opacity: 1;
+    visibility: visible;
+  }
+  .sv-unq-mob-head {
+    display: none;
+  }
+
+  /* ---- Media Queries ---- */
+  @media (max-width: 1300px) {
+    li.sv-unq-item:nth-of-type(1) .sv-unq-panel {
+      left: 0;
+    }
+    li.sv-unq-item:nth-of-type(2) .sv-unq-panel {
+      left: -180px;
+    }
+    li.sv-unq-item:nth-of-type(3) .sv-unq-panel {
+      left: -120px;
+    }
+    li.sv-unq-item:nth-of-type(4) .sv-unq-panel {
+      left: -60px;
+    }
+    .sv-unq-col-title {
+      margin-bottom: 5px;
+    }
+    .sv-unq-row-icon .sv-unq-row-txt strong {
+      font-weight: 500;
+      font-size: 12px;
+    }
+    .sv-unq-row-icon .sv-unq-row-txt span {
+      font-size: 10px;
+    }
+  }
+
+  @media (max-width: 991px) {
+    :root {
+      --nav-h: 116px;
+    }
+    .sv-unq-nav {
+      height: 64px;
+      padding-left: 24px;
+      padding-right: 18px;
+      align-items: center;
+    }
+    .sv-unq-burger {
+      display: flex;
+      margin-left: auto;
+    }
+    .sv-unq-mob-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--sv-unq-line);
+    }
+    .sv-unq-mob-head-title {
+      font-family: var(--sv-unq-font-display);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--sv-unq-ink);
+    }
+    .sv-unq-mob-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: transparent;
+      -webkit-tap-highlight-color: transparent;
+      border: none;
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .sv-unq-mob-close::before,
+    .sv-unq-mob-close::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 15px;
+      height: 1.5px;
+      background: var(--sv-unq-ink);
+      border-radius: 2px;
+    }
+    .sv-unq-mob-close::before {
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+    .sv-unq-mob-close::after {
+      transform: translate(-50%, -50%) rotate(-45deg);
+    }
+
+    ul.sv-unq-links {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      height: 100dvh;
+      width: 86%;
+      max-width: 380px;
+      background: var(--sv-unq-bg);
+      display: block !important;
+      padding: 20px 18px 80px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: -10px 0 40px rgba(0, 0, 0, 0.15);
+      z-index: 1000;
+      scroll-behavior: smooth;
+    }
+    ul.sv-unq-links.open {
+      transform: translateX(0);
+    }
+
+    .sv-unq-item {
+      height: auto;
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      border-right: none;
+      border-bottom: 1px solid var(--sv-unq-line);
+    }
+    .sv-unq-logo {
+      border-right: none;
+      padding-right: 0;
+      height: auto;
+    }
+    .sv-unq-link {
+      width: 100%;
+      justify-content: space-between;
+      padding: 16px 4px;
+      font-size: 15.5px;
+      border-radius: 0;
+      background: none !important;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .sv-unq-panel {
+      position: static;
+      width: 100%;
+      box-shadow: none;
+      border: none;
+      border-radius: 0;
+      padding: 0 4px;
+      margin-top: 0;
+      background: transparent;
+      opacity: 0;
+      visibility: hidden;
+      max-height: 0;
+      overflow: hidden;
+      transition:
+        max-height 0.35s ease,
+        opacity 0.2s ease,
+        padding 0.35s ease;
+      box-sizing: border-box;
+    }
+    .sv-unq-item.open .sv-unq-panel {
+      max-height: 4000px;
+      padding: 10px 4px 16px;
+      opacity: 1;
+      visibility: visible;
+    }
+    .sv-unq-panel-inner {
+      flex-direction: column;
+      gap: 18px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .sv-unq-divider {
+      display: none;
+    }
+    .sv-unq-col {
+      min-width: 0;
+      width: 100%;
+      background: #fafafb;
+      border-radius: 12px;
+      padding: 12px;
+      box-sizing: border-box;
+    }
+    .sv-unq-grid2 {
+      grid-template-columns: 1fr;
+    }
+    .sv-unq-row-icon img {
+      width: 30px;
+      height: 30px;
+    }
+    .sv-unq-whats-new-col {
+      border-left: none;
+      padding-left: 0;
+      max-width: 100%;
+      background: transparent;
+      padding: 0;
+    }
+
+    .sv-unq-cta-wrap {
+      width: 100%;
+      flex-direction: column;
+      gap: 8px;
+      margin: 16px 0 0;
+      height: auto;
+    }
+    .sv-unq-btn-dark {
+      justify-content: center;
+      border-radius: 8px;
+      padding: 13px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    :root {
+      --nav-h: 114px;
+    }
+    .aurora-banner {
+      height: 50px;
+      min-height: 50px;
+      padding: 0;
+    }
+
+    .aurora-content {
+      width: calc(100% - 32px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .aurora-label,
+    .aurora-cta {
+      display: none;
+    }
+
+    .aurora-headline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+    }
+
+    .mobile-arrow-icon {
+      display: block;
+      color: #a68bf2;
+      flex-shrink: 0;
+      transform: rotate(-35deg) translateY(2px);
+    }
+
+    #banner-headline-text {
+      font-size: 13.5px;
+      line-height: 1.4;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      background: linear-gradient(90deg, #ffffff, #d3cff3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-animated-btn-embed {
+      width: 55%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aurora-wave,
+    .aurora-cta::after {
+      animation: none;
+    }
+    .aurora-headline,
+    .aurora-cta,
+    .aurora-arrow {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    #banner-headline-text {
+      font-size: 12px;
+    }
+  }
+
+</style>
+
+<style>
+/* Make the Gartner-to-next-section separation structural (padding prevents margin collapse). */
+.v-imp{padding-bottom:clamp(72px,9vw,120px)}
+/* Keep the four enterprise feature cards aligned despite different title/body lengths. */
+@media(min-width:701px){
+  .v-ent>div>div{height:100%}
+  .v-ent h3{min-height:2.6em;display:flex;align-items:flex-start;justify-content:center}
+  .v-ent p{min-height:6.2em}
+}
+@media(max-width:700px){
+  .v-ent h3,.v-ent p{min-height:0}
+}
+</style>
+
+<style>
+/* Balance the integration badges into a tidy two-column layout. */
+.v-ent>div>div:last-child .v-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;align-items:stretch;justify-content:initial;gap:8px}
+.v-ent>div>div:last-child .v-chips span{display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;min-height:36px;padding:7px 10px}
+@media(max-width:700px){.v-ent>div>div:last-child .v-chips{max-width:360px}}
+</style>
+
+<style>
+/* Fine-tune badge readability and reduce excess space after Gartner. */
+.v-ent>div>div:last-child .v-chips span{line-height:1.35;min-height:40px}
+.v-gart{margin-bottom:0}
+.v-imp{padding-bottom:clamp(28px,3.5vw,48px)}
+</style>
+</head>
+<body>
+
+<div class="sv-unq-header-wrapper">
+<!-- Aurora Banner Topbar -->
+<section aria-label="Supervity announcements" class="aurora-banner">
+<div class="aurora-wave aurora-wave--blue"></div>
+<div class="aurora-wave aurora-wave--violet"></div>
+<div class="aurora-wave aurora-wave--mint"></div>
+<div class="aurora-overlay"></div>
+<div class="aurora-content">
+<span class="aurora-label">
+<span class="aurora-label-dot"></span>
+<span id="banner-label">AUTOPILOT USA</span>
+</span>
+<a class="aurora-headline" href="https://www.supervity.ai/autopilot-usa-hackathon" id="banner-headline">
+<svg class="mobile-arrow-icon" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg">
+<line x1="5" x2="19" y1="12" y2="12"></line>
+<polyline points="12 5 19 12 12 19"></polyline>
+</svg>
+<span id="banner-headline-text">America’s Largest No-Code AI Employee Hackathon Is Coming</span>
+</a>
+<a class="aurora-cta" href="https://www.supervity.ai/autopilot-usa-hackathon" id="banner-cta">
+<span>Know More</span>
+<span class="aurora-arrow">→</span>
+</a>
+</div>
+</section>
+<!-- Navigation Bar -->
+<nav class="sv-unq-nav">
+<a class="sv-unq-logo" href="/"><img alt="Supervity" src="assets/navbar/683ef5350c2d0c1c11782357_black.webp"/></a>
+<button aria-label="Menu" class="sv-unq-burger" id="svUnqBurger">
+<span></span><span></span><span></span>
+</button>
+<ul class="sv-unq-links" id="svUnqLinks">
+<div class="sv-unq-mob-head">
+<span class="sv-unq-mob-head-title">Menu</span>
+<button aria-label="Close menu" class="sv-unq-mob-close" id="svUnqMobClose"></button>
+</div>
+<!-- PRODUCT -->
+<li class="sv-unq-item">
+<div class="sv-unq-link">
+<span>Product</span><i class="sv-unq-caret"></i>
+</div>
+<div class="sv-unq-panel">
+<div class="sv-unq-panel-inner">
+<div class="sv-unq-col">
+<div class="sv-unq-col-title">Product</div>
+<a class="sv-unq-row-icon" href="/pricing"><img alt="" src="assets/navbar/683ef5350c2d0c1c1178244d_2.webp" style="background: #eaf0ff"/><span class="sv-unq-row-txt"><strong>Pricing</strong><span>Free to enterprise</span></span><span class="sv-unq-row-chev">›</span></a>
+<a class="sv-unq-row-icon" href="/auto-platform"><img alt="" src="assets/navbar/683ef5350c2d0c1c11782445_3.webp" style="background: #eaf0ff"/><span class="sv-unq-row-txt"><strong>Platform</strong><span>Start to finish</span></span><span class="sv-unq-row-chev">›</span></a>
+<a class="sv-unq-row-icon" href="/auto-graph"><img alt="" src="assets/navbar/683ef5350c2d0c1c11782449_1.webp" style="background: #eaf0ff"/><span class="sv-unq-row-txt"><strong>The Auto Graph</strong><span>The learning memory</span></span><span class="sv-unq-row-chev">›</span></a>
+<a class="sv-unq-row-icon" href="/auto-models"><img alt="" src="assets/navbar/683ef5350c2d0c1c1178244a_6.webp" style="background: #eaf0ff"/><span class="sv-unq-row-txt"><strong>Auto Models</strong><span>Token savings</span></span><span class="sv-unq-row-chev">›</span></a>
+<a class="sv-unq-row-icon" href="/governance"><img alt="" src="assets/navbar/683ef5350c2d0c1c1178244d_2.webp" style="background: #eaf0ff"/><span class="sv-unq-row-txt"><strong>Control &amp; Audit</strong><span>Staying in command</span></span><span class="sv-unq-row-chev">›</span></a>
+<a class="sv-unq-row-icon" href="/autonomy-framework"><img alt="" src="assets/navbar/683ef5350c2d0c1c11782446_8.webp" style="background: #eaf0ff"/><span class="sv-unq-row-txt"><strong>Autonomy Levels</strong><span>L0 to L5</span></span><span class="sv-unq-row-chev">›</span></a>
+</div>
+<div class="sv-unq-divider"></div>
+<div class="sv-unq-col">
+<div class="sv-unq-col-title">Multi-Modal Capabilities</div>
+<a class="sv-unq-row-icon" href="/agentic-rag"><img alt="" src="assets/navbar/683ef5350c2d0c1c11782394_6.webp" style="background: #fff1e8"/><span class="sv-unq-row-txt"><strong>Agentic RAG</strong><span>Retrieval-augmented</span></span><span class="sv-unq-row-chev">›</span></a>
+<a class="sv-unq-row-icon" href="/agentic-workflow"><img alt="" src="assets/navbar/683ef5350c2d0c1c11782397_8.webp" style="background: #fff1e8"/><span class="sv-unq-row-txt"><strong>Agentic Workflow</strong><span>Multi-step automation</span></span><span class="sv-unq-row-chev">›</span></a>
+<a class="sv-unq-row-icon" href="/agentic-ocr"><img alt="" src="assets/navbar/683ef5350c2d0c1c11782395_10.webp" style="background: #fff1e8"/><span class="sv-unq-row-txt"><strong>Agentic OCR</strong><span>Document understanding</span></span><span class="sv-unq-row-chev">›</span></a>
+<a class="sv-unq-row-icon" href="/agentic-chat"><img alt="" src="assets/navbar/683ef5350c2d0c1c1178247a_website_icons.webp" style="background: #fff1e8"/><span class="sv-unq-row-txt"><strong>Agentic Chat</strong><span>Conversational AI</span></span><span class="sv-unq-row-chev">›</span></a>
+<a class="sv-unq-row-icon" href="/agentic-voice"><img alt="" src="assets/navbar/683ef5350c2d0c1c11782396_9.webp" style="background: #fff1e8"/><span class="sv-unq-row-txt"><strong>Agentic Voice</strong><span>Voice agents</span></span><span class="sv-unq-row-chev">›</span></a>
+<a class="sv-unq-row-icon" href="/co-browsing-ai-agent"><img alt="" src="assets/navbar/683ef5350c2d0c1c11782393_7.webp" style="background: #fff1e8"/><span class="sv-unq-row-txt"><strong>Co-Browsing AI Agents</strong><span>Guided sessions</span></span><span class="sv-unq-row-chev">›</span></a>
+</div>
+<div class="sv-unq-divider"></div>
+<div class="sv-unq-col">
+<div class="sv-unq-col-title">AI Governance</div>
+<a class="sv-unq-row-icon" href="/hybrid-agent-architecture"><img alt="" src="assets/navbar/683ef5350c2d0c1c11782449_1.webp" style="background: #eaf7ee"/><span class="sv-unq-row-txt"><strong>Hybrid Agent Architecture</strong></span></a>
+<a class="sv-unq-row-icon" href="/agent-security"><img alt="" src="assets/navbar/683ef5350c2d0c1c1178244d_2.webp" style="background: #eaf7ee"/><span class="sv-unq-row-txt"><strong>Agent Security</strong></span></a>
+<a class="sv-unq-row-icon" href="/gensecops"><img alt="" src="assets/navbar/683ef5350c2d0c1c11782444_4.webp" style="background: #eaf7ee"/><span class="sv-unq-row-txt"><strong>GenSecOps</strong></span></a>
+<a class="sv-unq-row-icon" href="/gendevops"><img alt="" src="assets/navbar/683ef5350c2d0c1c1178247b_website_icons_1_.webp" style="background: #eaf7ee"/><span class="sv-unq-row-txt"><strong>GenDevOps</strong></span></a>
+<div class="sv-unq-col-title" style="margin-top: 16px">
+                Agent Lifecycle
+              </div>
+<a class="sv-unq-row-icon" href="/process-discovery"><img alt="" src="assets/navbar/683ef5350c2d0c1c11782445_3.webp" style="background: #eaf7ee"/><span class="sv-unq-row-txt"><strong>Process Discovery</strong></span></a>
+<a class="sv-unq-row-icon" href="/agent-lifecycle-management-alm"><img alt="" src="assets/navbar/683ef5350c2d0c1c1178244a_6.webp" style="background: #eaf7ee"/><span class="sv-unq-row-txt"><strong>Agent Lifecycle Management</strong></span></a>
+<a class="sv-unq-row-icon" href="/ai-agents-command-center-aicc"><img alt="" src="assets/navbar/683ef5350c2d0c1c11782446_8.webp" style="background: #eaf7ee"/><span class="sv-unq-row-txt"><strong>Agent Command Center</strong></span></a>
+</div>
+<div class="sv-unq-whats-new-col">
+<div class="sv-unq-col-title">What's New</div>
+<a class="sv-unq-wn-simple" href="https://www.supervity.ai/gartner-analyst-report/ai-providers-that-automate-business-decisions-control-the-future-of-work">
+<img alt="Feature Graphic" src="assets/navbar/6a2d4fb2368bc94617922daf_NAVBAR_IMAGE.png"/>
+<strong> Discover The Latest Analyst Insights</strong>
+<span>Transform business interactions with intelligent, dynamic
+                  conversational AI capabilities.</span>
+</a>
+</div>
+</div>
+</div>
+</li>
+<!-- SOLUTIONS -->
+<li class="sv-unq-item">
+<div class="sv-unq-link">
+<span>Solutions</span><i class="sv-unq-caret"></i>
+</div>
+<div class="sv-unq-panel">
+<div class="sv-unq-panel-inner">
+<div class="sv-unq-col" style="min-width: 340px">
+<div class="sv-unq-col-title">By Function</div>
+<div class="sv-unq-grid2">
+<a class="sv-unq-row-plain" href="/ai-in-accounts-payable">Auto AP</a>
+<a class="sv-unq-row-plain" href="/ai-in-accounts-receivable">Auto AR</a>
+<a class="sv-unq-row-plain" href="/ai-in-record-to-report">Auto R2R</a>
+<a class="sv-unq-row-plain" href="/ai-in-procurement">Auto Procurement</a>
+<a class="sv-unq-row-plain" href="/ai-in-vendor-management">Auto Vendor Management</a>
+<a class="sv-unq-row-plain" href="/ai-in-itsm">Auto iTSM</a>
+<a class="sv-unq-row-plain" href="/ai-in-it-asset-management">Auto ITAM</a>
+<a class="sv-unq-row-plain" href="/ai-in-network-operations">Auto NOC</a>
+<a class="sv-unq-row-plain" href="/ai-in-security-operations">Auto SOC</a>
+<a class="sv-unq-row-plain" href="/ai-in-recruitment">Auto Recruitment</a>
+<a class="sv-unq-row-plain" href="/ai-in-hr-operations">Auto Hire-to-Retire</a>
+<a class="sv-unq-row-plain" href="/ai-in-marketing-operations">Auto Marketing</a>
+<a class="sv-unq-row-plain" href="/ai-in-customer-service">Auto Customer Service</a>
+<a class="sv-unq-row-plain" href="/ai-in-revenue-operations">Auto CRM</a>
+<a class="sv-unq-row-plain" href="/ai-in-contact-center">Auto Contact Center</a>
+</div>
+</div>
+<div class="sv-unq-divider"></div>
+<div class="sv-unq-col">
+<div class="sv-unq-col-title">By Industry</div>
+<a class="sv-unq-row-plain" href="/ai-in-supply-chain">Manufacturing</a>
+<a class="sv-unq-row-plain" href="/ai-in-banking-operations">Banking</a>
+<a class="sv-unq-row-plain" href="/ai-in-healthcare-revenue-cycle">Healthcare</a>
+<a class="sv-unq-row-plain" href="/ai-in-retail-operations">Retail</a>
+<a class="sv-unq-row-plain" href="/ai-in-e-commerce">E-commerce</a>
+<a class="sv-unq-row-plain" href="/government">Government</a>
+<a class="sv-unq-row-plain" href="/ai-in-permit-licensing">Permit Licensing</a>
+</div>
+</div>
+</div>
+</li>
+<!-- WHY SUPERVITY -->
+<li class="sv-unq-item">
+<div class="sv-unq-link">
+<span>Why Supervity</span><i class="sv-unq-caret"></i>
+</div>
+<div class="sv-unq-panel">
+<div class="sv-unq-panel-inner">
+<div class="sv-unq-col">
+<div class="sv-unq-col-title">Why Supervity</div>
+<a class="sv-unq-row-icon" href="/roi-assurance"><img alt="" src="assets/navbar/683ef5350c2d0c1c1178244a_6.webp" style="background: #eef2ff"/><span class="sv-unq-row-txt"><strong>ROI Assurance</strong><span>Signed AI milestones</span></span><span class="sv-unq-row-chev">›</span></a>
+<a class="sv-unq-row-icon" href="/roi-calculator"><img alt="" src="assets/navbar/683ef5350c2d0c1c11782446_8.webp" style="background: #eef2ff"/><span class="sv-unq-row-txt"><strong>ROI Calculator</strong><span>Estimate savings</span></span><span class="sv-unq-row-chev">›</span></a>
+<a class="sv-unq-row-icon" href="/security-trust"><img alt="" src="assets/navbar/683ef5350c2d0c1c1178244d_2.webp" style="background: #eef2ff"/><span class="sv-unq-row-txt"><strong>Security &amp; Trust</strong><span>Sovereign by default</span></span><span class="sv-unq-row-chev">›</span></a>
+<a class="sv-unq-row-icon" href="/ai-platform-comparison"><img alt="" src="assets/navbar/6890b578a3478de91785d236_website_icons_15_.png" style="background: #eef2ff"/><span class="sv-unq-row-txt"><strong>Compare</strong><span>vs the alternatives</span></span><span class="sv-unq-row-chev">›</span></a>
+<a class="sv-unq-row-icon" href="/sovereign-ai"><img alt="" src="assets/navbar/683ef5350c2d0c1c11782453_18.webp" style="background: #eef2ff"/><span class="sv-unq-row-txt"><strong>Sovereign AI</strong><span>Model independence</span></span><span class="sv-unq-row-chev">›</span></a>
+<a class="sv-unq-row-icon" href="/ai-shore"><img alt="" src="assets/navbar/683ef5350c2d0c1c1178245a_20.webp" style="background: #eef2ff"/><span class="sv-unq-row-txt"><strong>AIshore</strong><span>Replacing outsourcing</span></span><span class="sv-unq-row-chev">›</span></a>
+<a class="sv-unq-row-icon" href="/faq"><img alt="" src="assets/navbar/683ef5350c2d0c1c1178246a_43.webp" style="background: #eef2ff"/><span class="sv-unq-row-txt"><strong>FAQ</strong><span>CTO questions</span></span><span class="sv-unq-row-chev">›</span></a>
+</div>
+<div class="sv-unq-divider"></div>
+<div class="sv-unq-col">
+<div class="sv-unq-col-title">Company</div>
+<a class="sv-unq-row-plain" href="/about-us">About Us</a>
+<a class="sv-unq-row-plain" href="/contact-us">Contact Us</a>
+<a class="sv-unq-row-plain" href="/privacy-policy">Privacy</a>
+<a class="sv-unq-row-plain" href="/terms-of-service">Terms</a>
+</div>
+</div>
+</div>
+</li>
+<!-- RESOURCES -->
+<li class="sv-unq-item">
+<div class="sv-unq-link">
+<span>Resources</span><i class="sv-unq-caret"></i>
+</div>
+<div class="sv-unq-panel">
+<div class="sv-unq-panel-inner">
+<div class="sv-unq-col" style="min-width: 200px">
+<a class="sv-unq-res-link" href="/blogs">
+<img alt="Blogs" src="assets/navbar/file-text.svg"/>Blogs
+              </a>
+<a class="sv-unq-res-link" href="https://out-of-office-supervity.beehiiv.com/" target="_blank">
+<img alt="Newsletter" src="assets/navbar/mail.svg"/>Newsletter
+              </a>
+<a class="sv-unq-res-link" href="/webinars">
+<img alt="Webinars" src="assets/navbar/monitor-play.svg"/>Webinars
+              </a>
+<a class="sv-unq-res-link" href="/events">
+<img alt="Events" src="assets/navbar/calendar.svg"/>Events
+              </a>
+<!-- Hackathon Button Embed -->
+<div class="nav-animated-btn-embed w-embed w-script" style="margin-top: 8px; max-width: 130px">
+<style>
+                  .aph-wrap {
+                    position: relative;
+                    width: 100%;
+                    height: 35px;
+                  }
+                  .aph-glow-ring {
+                    position: absolute;
+                    inset: -2px;
+                    border-radius: 10px;
+                    pointer-events: none;
+                    z-index: 0;
+                    animation: aphBreath 2.4s ease-in-out infinite;
+                  }
+                  @keyframes aphBreath {
+                    0%,
+                    100% {
+                      box-shadow:
+                        0 0 10px 2px rgba(132, 176, 251, 0.35),
+                        0 0 28px 6px rgba(132, 176, 251, 0.12);
+                    }
+                    50% {
+                      box-shadow:
+                        0 0 16px 4px rgba(132, 176, 251, 0.55),
+                        0 0 40px 12px rgba(132, 176, 251, 0.2);
+                    }
+                  }
+                  #aph-canvas {
+                    position: absolute;
+                    top: -60px;
+                    left: 0;
+                    width: 100%;
+                    height: calc(100% + 60px);
+                    pointer-events: none;
+                    z-index: 2;
+                  }
+                  .aph-btn {
+                    position: relative;
+                    width: 100%;
+                    height: 100%;
+                    background: #ffffff;
+                    border-radius: 8px;
+                    border: none;
+                    outline: none;
+                    cursor: pointer;
+                    font-size: 13px;
+                    font-weight: 500;
+                    letter-spacing: 0.025em;
+                    overflow: hidden;
+                    z-index: 1;
+                    display: flex;
+                    text-decoration: none;
+                    box-sizing: border-box;
+                    transition:
+                      transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+                      box-shadow 0.18s ease;
+                    padding-left: 10px;
+                    padding-right: 10px;
+                    font-family: "Funnel Display", sans-serif;
+                    align-items: center;
+                    justify-content: flex-start;
+                    padding-left: 18px;
+                    display: flex;
+                    gap: 8px;
+                  }
+                  .aph-btn-icon {
+                    width: 18px;
+                    height: 18px;
+                    opacity: 0.8;
+                    flex-shrink: 0;
+                  }
+                  .aph-btn::before {
+                    content: "";
+                    position: absolute;
+                    top: 0;
+                    left: -100%;
+                    width: 60%;
+                    height: 100%;
+                    background: linear-gradient(
+                      105deg,
+                      transparent 0%,
+                      rgba(132, 176, 251, 0.06) 30%,
+                      rgba(180, 214, 255, 0.18) 50%,
+                      rgba(132, 176, 251, 0.06) 70%,
+                      transparent 100%
+                    );
+                    animation: aphAurora 2.8s ease-in-out infinite;
+                  }
+                  @keyframes aphAurora {
+                    0% {
+                      left: -100%;
+                    }
+                    100% {
+                      left: 150%;
+                    }
+                  }
+                  .aph-btn:hover {
+                    transform: scale(1.03);
+                    box-shadow:
+                      0 6px 20px rgba(132, 176, 251, 0.35),
+                      0 2px 6px rgba(132, 176, 251, 0.2);
+                  }
+                  .aph-btn:active {
+                    transform: scale(0.97);
+                  }
+                  .aph-btn-text {
+                    position: relative;
+                    z-index: 1;
+                    background: linear-gradient(
+                      90deg,
+                      #0a0a0a 0%,
+                      #3a6fd8 50%,
+                      #0a0a0a 100%
+                    );
+                    background-size: 200% auto;
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    background-clip: text;
+                    animation: aphTextShine 2.8s linear infinite;
+                  }
+                  @keyframes aphTextShine {
+                    0% {
+                      background-position: 200% center;
+                    }
+                    100% {
+                      background-position: -200% center;
+                    }
+                  }
+                  @media (max-width: 992px) {
+                    #aph-canvas {
+                      display: none;
+                    }
+                  }
+                </style>
+<div class="aph-wrap">
+<div class="aph-glow-ring"></div>
+<canvas height="85" id="aph-canvas" width="97"></canvas>
+<a class="aph-btn" href="https://www.supervity.ai/autopilot-asia-hackathon-malaysia" rel="noopener noreferrer" tabindex="0" target="_blank">
+<img alt="Hackathon" class="aph-btn-icon" src="assets/navbar/trophy.svg"/>
+<span class="aph-btn-text">Hackathon</span>
+</a>
+</div>
+</div>
+</div>
+<div class="sv-unq-col" style="min-width: 200px">
+<a class="sv-unq-res-link" href="/news">
+<img alt="News" src="assets/navbar/newspaper.svg"/>News
+              </a>
+<a class="sv-unq-res-link" href="/podcasts">
+<img alt="Podcast" src="assets/navbar/mic.svg"/>Podcast
+              </a>
+<a class="sv-unq-res-link" href="/case-study">
+<img alt="Case Study" src="assets/navbar/search.svg"/>Case Study
+              </a>
+<a class="sv-unq-res-link" href="/whitepaper">
+<img alt="Whitepaper" src="assets/navbar/file.svg"/>Whitepaper
+              </a>
+<a class="sv-unq-res-link" href="/ai-bootcamp-malaysia">
+<img alt="Bootcamp" src="assets/navbar/cpu.svg"/>AI Bootcamp
+              </a>
+</div>
+</div>
+</div>
+</li>
+<div class="sv-unq-cta-wrap">
+<a class="sv-unq-btn-dark" href="/request-a-demo">Book a demo<span class="sv-unq-arrow">›</span></a>
+</div>
+</ul>
+</nav>
+</div>
+
+
+<div class="sv-unq-mobile-scrim" id="svUnqScrim"></div>
+<section aria-label="Supervity AI Office: AI Employees at work in a finance office" class="sv-office" id="sv-office">
+<div class="sv-stage" style="
+          --sv-poster: url(assets/hero-asset-01.jpg);
+        ">
+<div aria-hidden="true" class="sv-canvas" id="sv-canvas"></div>
+<div aria-hidden="true" class="sv-veil"></div>
+<div aria-hidden="true" class="sv-cards">
+<svg class="sv-tethers">
+<line data-sv-tether=""></line>
+<line data-sv-tether=""></line>
+<path class="sv-cta-line" d="M0 0" data-sv-cta-line=""></path>
+</svg>
+<div class="sv-card" data-sv-card="">
+<span class="sv-ch"><span class="sv-ic sv-ic--blue"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path>
+<path d="M14 3v5h5M9 13h6M9 17h4"></path></svg></span>
+<span class="sv-ct"><b>Accounts Payable AI Employee</b><small><i class="sv-live"></i>Working across</small></span></span>
+<span class="sv-src"><span>ERP</span><span>Plant receiving</span><span>Supplier portal</span></span>
+<span class="sv-out"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 24 24">
+<path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span class="sv-a">Matching invoices to PO and receipt</span><span class="sv-b">Invoices matched to PO and receipt</span></span>
+</div>
+<div class="sv-card" data-sv-card="">
+<span class="sv-ch"><span class="sv-ic sv-ic--arch"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"></path></svg></span>
+<span class="sv-ct"><b>Reconciliation AI Employee</b><small><i class="sv-live"></i>Working across</small></span></span>
+<span class="sv-src"><span>Bank feeds</span><span>General ledger</span><span>Plant cost centres</span></span>
+<span class="sv-out"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 24 24">
+<path d="m5 12.5 4.5 4.5L19 7.5"></path></svg><span class="sv-a">Reconciling across entities</span><span class="sv-b">Books reconciled across entities</span></span>
+</div>
+<div class="sv-appr" data-sv-appr="">
+<span class="sv-ring"><svg viewbox="0 0 44 44">
+<circle cx="22" cy="22" r="19"></circle>
+<circle class="sv-ring-fg" cx="22" cy="22" r="19"></circle></svg><svg class="sv-p" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="8" r="4"></circle>
+<path d="M5 21a7 7 0 0 1 14 0"></path></svg><svg class="sv-ok" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 24 24">
+<path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>
+<span class="sv-ct"><b><span class="sv-a">Needs your approval</span><span class="sv-b">Human approved</span></b><small>Steel coil invoice · price above contract</small></span>
+</div>
+<div class="sv-appr" data-sv-appr="">
+<span class="sv-ring"><svg viewbox="0 0 44 44">
+<circle cx="22" cy="22" r="19"></circle>
+<circle class="sv-ring-fg" cx="22" cy="22" r="19"></circle></svg><svg class="sv-p" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="8" r="4"></circle>
+<path d="M5 21a7 7 0 0 1 14 0"></path></svg><svg class="sv-ok" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 24 24">
+<path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>
+<span class="sv-ct"><b><span class="sv-a">Ready for sign-off</span><span class="sv-b">Human approved</span></b><small>Month-end close package</small></span>
+</div>
+</div>
+<div class="sv-copy">
+<h1>AI Employees that mean business</h1>
+<p>
+            Put AI Employees to work across your enterprise, built to understand
+            your business, operate within your rules, and unlock what your
+            people can achieve.
+          </p>
+<div class="sv-ctas">
+<a class="sv-btn sv-btn--primary" href="#">Hire AI Employees</a>
+<a class="sv-btn sv-btn--ghost" href="#">For Enterprise</a>
+</div>
+</div>
+<div aria-hidden="true" class="sv-hint">
+<i></i>Scroll to step inside
+        </div>
+</div>
+</section>
+<section class="client-strip" aria-label="Companies scaling with Supervity"><p>Meet the companies scaling with Supervity</p><div class="client-viewport"><div class="client-track"><img src="assets/clients-banorte.png" alt="Banorte" loading="lazy"><img src="assets/clients-cocacola.png" alt="Coca-Cola" loading="lazy"><img src="assets/clients-gruve.png" alt="Gruve" loading="lazy"><img src="assets/clients-tmobile.png" alt="T-Mobile" loading="lazy"><img src="assets/clients-oversight.png" alt="Oversight" loading="lazy"><img src="assets/clients-indusind.png" alt="IndusInd Bank" loading="lazy"><img src="assets/clients-amd.png" alt="AMD" loading="lazy"><img src="assets/clients-banorte.png" alt="Banorte" loading="lazy"><img src="assets/clients-cocacola.png" alt="Coca-Cola" loading="lazy"><img src="assets/clients-gruve.png" alt="Gruve" loading="lazy"><img src="assets/clients-tmobile.png" alt="T-Mobile" loading="lazy"><img src="assets/clients-oversight.png" alt="Oversight" loading="lazy"><img src="assets/clients-indusind.png" alt="IndusInd Bank" loading="lazy"><img src="assets/clients-amd.png" alt="AMD" loading="lazy"></div></div></section>
+
+<!-- IMPACT -->
+<section class="v-imp" aria-labelledby="imp-h">
+  <h2 class="v-h2 v-c rv" id="imp-h">Empowering 300+ Teams Across Global Enterprises</h2>
+  <div class="v-cols"><div><article class="rv" style="transition-delay:0.0s"><div class="v-logo"><img src="assets/embedded-03.svg" alt="Daikin" class="v-lg"></div><div class="v-num"><span data-count="90">0</span>%</div><p>Shorter invoice cycle times</p><a href="#">Read the case study <span>→</span></a></article><article class="rv" style="transition-delay:0.1s"><div class="v-logo"><img class="v-seal" src="assets/west-virginia-seal.png" alt="West Virginia state seal"></div><div class="v-num"><span data-count="85">0</span>%</div><p>AI-first, sovereign Permit Management Auto</p><a href="#">Read the case study <span>→</span></a></article><article class="rv" style="transition-delay:0.2s"><div class="v-logo"><span class="v-adani">adani</span></div><div class="v-num"><span data-count="82">0</span>%</div><p>AI-first in six months, Vendor Management Auto</p><a href="#">Read the case study <span>→</span></a></article></div></div>
+  <div class="v-w"><div class="v-gart rv">
+    <b>Gartner</b>
+    <h3>Supervity Mentioned in Gartner® 2026 Emerging Market Quadrant No-Code Agent Builders, Startup Vendors</h3>
+    <a class="v-btn wh" href="#">Get Complimentary Access →</a>
+  </div></div>
+</section>
+
+<!-- DIFFERENTIATORS -->
+<section class="section" id="diff" aria-labelledby="diff-title">
+  <div class="grid">
+    <div class="intro">
+      <h2 id="diff-title">What Makes Our <span>AI Employees Different</span></h2>
+      <a class="btn" href="#">Know More</a>
+    </div>
+      <article class="card" data-c="1">
+        <div class="inner">
+          <div class="panel" style="background:radial-gradient(70% 90% at 15% 0%,#8AA2DF 0%,rgba(138,162,223,0) 60%),radial-gradient(80% 90% at 100% 100%,#6450D3 0%,rgba(100,80,211,0) 60%),linear-gradient(140deg,#5567E5 0%,#3E4FC9 100%)"><svg viewBox="0 0 460 280" class="art" aria-hidden="true"><g class="spin" style="transform-origin:230px 140px"><circle cx="230" cy="140" r="62" fill="none" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0.01 6"/><circle cx="230" cy="140" r="102" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0.01 6"/><circle cx="230" cy="140" r="142" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0.01 6"/></g><path d="M115 80 C115 104 150 112 160 118" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.2"/><path d="M365 90 C365 108 310 112 300 118" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.2"/><path d="M110 214 C110 190 150 170 160 162" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.2"/><path d="M355 212 C355 190 310 170 300 162" fill="none" stroke="#C3EAD3" stroke-opacity=".8" stroke-width="1.2"/><circle cx="160" cy="118" r="2.6" fill="#FFFFFF"/><circle cx="300" cy="118" r="2.6" fill="#FFFFFF"/><circle cx="160" cy="162" r="2.6" fill="#FFFFFF"/><circle cx="300" cy="162" r="2.6" fill="#FFFFFF"/><rect x="130" y="114" width="200" height="52" rx="10" fill="#FFFFFF" stroke="#CAD9FF" class="beatbox"/><rect x="142" y="126" width="28" height="28" rx="7" fill="#6890EA"/><g transform="translate(148.00 132.00) scale(0.6667)" fill="none" stroke="#FFFFFF" stroke-width="3.000" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></g><text x="180" y="137" text-anchor="start" font-size="12" font-weight="500" fill="#141A42">Approve invoice #4821</text><text x="180" y="152" text-anchor="start" font-size="9" font-weight="400" fill="#6E6E6E">Step 3 of 5 · You are here</text><rect x="40" y="38" width="152" height="42" rx="8" fill="#FFFFFF" stroke="#E6E9F5"/><rect x="49" y="47" width="24" height="24" rx="6" fill="#EEF2FD"/><g transform="translate(54.50 52.50) scale(0.5417)" fill="none" stroke="#535EA4" stroke-width="3.323" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.6-3 7.8-7 9.5-4-1.7-7-4.9-7-9.5V6z"/></g><text x="81" y="56" text-anchor="start" font-size="7.4" font-weight="600" fill="#848EAA" letter-spacing="0.8">POLICY</text><text x="81" y="70" text-anchor="start" font-size="10.5" font-weight="500" fill="#141A42">Limit ₹5,00,000</text><rect x="288" y="48" width="152" height="42" rx="8" fill="#FFFFFF" stroke="#E6E9F5"/><rect x="297" y="57" width="24" height="24" rx="6" fill="#EEF2FD"/><g transform="translate(302.50 62.50) scale(0.5417)" fill="none" stroke="#535EA4" stroke-width="3.323" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g><text x="329" y="66" text-anchor="start" font-size="7.4" font-weight="600" fill="#848EAA" letter-spacing="0.8">PAST DECISION</text><text x="329" y="80" text-anchor="start" font-size="10.5" font-weight="500" fill="#141A42">Approved · Mar 12</text><rect x="36" y="214" width="144" height="42" rx="8" fill="#FFFFFF" stroke="#E6E9F5"/><rect x="45" y="223" width="24" height="24" rx="6" fill="#EEF2FD"/><g transform="translate(50.50 228.50) scale(0.5417)" fill="none" stroke="#535EA4" stroke-width="3.323" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></g><text x="77" y="232" text-anchor="start" font-size="7.4" font-weight="600" fill="#848EAA" letter-spacing="0.8">CONTRACT</text><text x="77" y="246" text-anchor="start" font-size="10.5" font-weight="500" fill="#141A42">Net 45 terms</text><rect x="284" y="212" width="146" height="42" rx="8" fill="#FFFFFF" stroke="#E6E9F5"/><rect x="293" y="221" width="24" height="24" rx="6" fill="#EEF2FD"/><g transform="translate(298.50 226.50) scale(0.5417)" fill="none" stroke="#535EA4" stroke-width="3.323" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1-4.6 13-4.6 14 0"/></g><text x="325" y="230" text-anchor="start" font-size="7.4" font-weight="600" fill="#848EAA" letter-spacing="0.8">VENDOR</text><text x="325" y="244" text-anchor="start" font-size="10.5" font-weight="500" fill="#141A42">Verified · 3 yrs</text></svg></div>
+          <div class="copy">
+            <p class="eyebrow">01 / INTELLIGENT CONTEXT ENGINE</p>
+            <h3>Make Every Decision Context-Aware.</h3>
+            <p class="body">Brings relevant facts, policies, and past decisions into each step so work proceeds with the information it needs.</p>
+            <a class="link" href="#">Learn How Context Works<span aria-hidden="true">→</span></a>
+          </div>
+          <span class="shade" aria-hidden="true"></span>
+        </div>
+      </article>
+      <article class="card" data-c="2">
+        <div class="inner">
+          <div class="panel" style="background:radial-gradient(60% 70% at 70% 40%,#535EA4 0%,rgba(83,94,164,0) 70%),radial-gradient(70% 80% at 0% 100%,#6450D3 0%,rgba(100,80,211,0) 65%),linear-gradient(160deg,#141A42 0%,#20286A 100%)"><canvas class="globe" aria-hidden="true"></canvas><svg viewBox="0 0 460 280" class="art overlay" aria-hidden="true"><path d="M172 80 L324 120" stroke="#CAD9FF" stroke-opacity=".45" stroke-width="1"/><path d="M172 80 L152 168" stroke="#CAD9FF" stroke-opacity=".45" stroke-width="1"/><path d="M152 168 L294 196" stroke="#CAD9FF" stroke-opacity=".45" stroke-width="1"/><path d="M324 120 L294 196" stroke="#CAD9FF" stroke-opacity=".45" stroke-width="1"/><path d="M152 168 L204 250" stroke="#CAD9FF" stroke-opacity=".45" stroke-width="1"/><path d="M294 196 L204 250" stroke="#CAD9FF" stroke-opacity=".45" stroke-width="1"/><path d="M172 80 L294 196" stroke="#CAD9FF" stroke-opacity=".45" stroke-width="1"/><path d="M324 120 L444 168" stroke="#61C38A" stroke-width="1.3" stroke-dasharray="3 3" class="march"/><circle cx="172" cy="80" r="5.5" fill="#FFFFFF" stroke="#141A42" stroke-opacity=".5"/><circle cx="172" cy="80" r="2.6" fill="#141A42"/><circle cx="324" cy="120" r="5.5" fill="#FFFFFF" stroke="#141A42" stroke-opacity=".5"/><circle cx="324" cy="120" r="2.6" fill="#141A42"/><circle cx="152" cy="168" r="5.5" fill="#FFFFFF" stroke="#141A42" stroke-opacity=".5"/><circle cx="152" cy="168" r="2.6" fill="#141A42"/><circle cx="294" cy="196" r="5.5" fill="#FFFFFF" stroke="#141A42" stroke-opacity=".5"/><circle cx="294" cy="196" r="2.6" fill="#141A42"/><circle cx="204" cy="250" r="5.5" fill="#FFFFFF" stroke="#141A42" stroke-opacity=".5"/><circle cx="204" cy="250" r="2.6" fill="#141A42"/><circle cx="444" cy="168" r="5.5" fill="#FFFFFF" stroke="#61C38A" stroke-opacity=".5"/><circle cx="444" cy="168" r="2.6" fill="#61C38A"/><rect x="182" y="64" width="142" height="32" rx="6" fill="#FFFFFF" stroke="#E6E9F5"/><rect x="190" y="75.5" width="9" height="9" rx="2" fill="#61C38A"/><text x="205" y="78" text-anchor="start" font-size="7.4" font-weight="600" fill="#141A42" letter-spacing="0.6">VENDOR</text><text x="205" y="89" text-anchor="start" font-size="6.8" font-weight="400" fill="#848EAA" letter-spacing="0.3">ACME SUPPLY CO.</text><text x="316" y="84" text-anchor="end" font-size="8.4" font-weight="600" fill="#141A42">1,284</text><rect x="334" y="98" width="112" height="32" rx="6" fill="#FFFFFF" stroke="#E6E9F5"/><rect x="342" y="109.5" width="9" height="9" rx="2" fill="#6890EA"/><text x="357" y="112" text-anchor="start" font-size="7.4" font-weight="600" fill="#141A42" letter-spacing="0.6">INVOICE</text><text x="357" y="123" text-anchor="start" font-size="6.8" font-weight="400" fill="#848EAA" letter-spacing="0.3">INV-4821</text><text x="438" y="118" text-anchor="end" font-size="8.4" font-weight="600" fill="#141A42">₹3.2L</text><rect x="162" y="152" width="104" height="32" rx="6" fill="#FFFFFF" stroke="#E6E9F5"/><rect x="170" y="163.5" width="9" height="9" rx="2" fill="#848EAA"/><text x="185" y="166" text-anchor="start" font-size="7.4" font-weight="600" fill="#141A42" letter-spacing="0.6">CONTRACT</text><text x="185" y="177" text-anchor="start" font-size="6.8" font-weight="400" fill="#848EAA" letter-spacing="0.3">MSA · NET 45</text><rect x="304" y="180" width="136" height="32" rx="6" fill="#FFFFFF" stroke="#E6E9F5"/><rect x="312" y="191.5" width="9" height="9" rx="2" fill="#B2BBF4"/><text x="327" y="194" text-anchor="start" font-size="7.4" font-weight="600" fill="#141A42" letter-spacing="0.6">APPROVER</text><text x="327" y="205" text-anchor="start" font-size="6.8" font-weight="400" fill="#848EAA" letter-spacing="0.3">FINANCE LEAD</text><text x="432" y="200" text-anchor="end" font-size="8.4" font-weight="600" fill="#141A42">312</text><rect x="214" y="234" width="150" height="32" rx="6" fill="#FFFFFF" stroke="#E6E9F5"/><rect x="222" y="245.5" width="9" height="9" rx="2" fill="#141A42"/><text x="237" y="248" text-anchor="start" font-size="7.4" font-weight="600" fill="#141A42" letter-spacing="0.6">PAST DECISION</text><text x="237" y="259" text-anchor="start" font-size="6.8" font-weight="400" fill="#848EAA" letter-spacing="0.3">SIMILAR CASE</text><text x="356" y="254" text-anchor="end" font-size="8.4" font-weight="600" fill="#141A42">MAR 12</text><rect x="16" y="16" width="150" height="32" rx="6" fill="#FFFFFF" stroke="#E6E9F5"/><rect x="24" y="22" width="20" height="20" rx="5" fill="#6450D3"/><g transform="translate(28.00 26.00) scale(0.5000)" fill="none" stroke="#FFFFFF" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="2.3"/><circle cx="18" cy="6" r="2.3"/><circle cx="12" cy="18" r="2.3"/><path d="M8.2 7.5l7.5-1.2M7.2 9l3.8 7M16.9 8.1l-3.9 8"/></g><text x="52" y="30" text-anchor="start" font-size="7.6" font-weight="600" fill="#141A42" letter-spacing="0.6">AUTO GRAPH</text><text x="52" y="41" text-anchor="start" font-size="6.8" font-weight="400" fill="#848EAA" letter-spacing="0.3">48,210 LINKS · LIVE</text><rect x="372" y="20" width="72" height="22" rx="11" fill="#C3EAD3"/><text x="408" y="34.5" text-anchor="middle" font-size="7.6" font-weight="600" fill="#3FA971" letter-spacing="0.6">+ NEW LINK</text></svg></div>
+          <div class="copy">
+            <p class="eyebrow">02 / THE AUTO GRAPH</p>
+            <h3>Put Your Company's Knowledge to Work.</h3>
+            <p class="body">Connects operational relationships, historical decisions, and system data into a living graph that grows with your business.</p>
+            <a class="link" href="#">Explore the Auto Graph<span aria-hidden="true">→</span></a>
+          </div>
+          <span class="shade" aria-hidden="true"></span>
+        </div>
+      </article>
+      <article class="card" data-c="3">
+        <div class="inner">
+          <div class="panel" style="background:radial-gradient(70% 90% at 100% 0%,#FF8904 0%,rgba(255,137,4,0) 60%),radial-gradient(80% 90% at 0% 100%,#FFE4C7 0%,rgba(255,228,199,0) 65%),linear-gradient(140deg,#FDB13E 0%,#FFC777 100%)"><svg viewBox="0 0 460 280" class="art" aria-hidden="true"><path d="M113 56 V224" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.4"/><rect x="90" y="38" width="280" height="36" rx="8" fill="#FFFFFF" stroke="#E6E9F5" class="row"/><rect x="98" y="47" width="31" height="18" rx="4" fill="#F1F3F9"/><text x="113.5" y="59.5" text-anchor="middle" font-size="7.2" font-weight="600" fill="#848EAA" letter-spacing="0.6">WHEN</text><text x="140" y="60.5" text-anchor="start" font-size="10.5" font-weight="400" fill="#141A42">A payment is created</text><rect x="90" y="94" width="280" height="36" rx="8" fill="#FFFFFF" stroke="#E6E9F5" class="row"/><rect x="98" y="103" width="31" height="18" rx="4" fill="#F1F3F9"/><text x="113.5" y="115.5" text-anchor="middle" font-size="7.2" font-weight="600" fill="#848EAA" letter-spacing="0.6">IF</text><text x="140" y="116.5" text-anchor="start" font-size="10.5" font-weight="400" fill="#141A42">Amount is over ₹5,00,000</text><rect x="90" y="150" width="280" height="36" rx="8" fill="#FFFFFF" stroke="#E6E9F5" class="row"/><rect x="98" y="159" width="31" height="18" rx="4" fill="#F1F3F9"/><text x="113.5" y="171.5" text-anchor="middle" font-size="7.2" font-weight="600" fill="#848EAA" letter-spacing="0.6">THEN</text><text x="140" y="172.5" text-anchor="start" font-size="10.5" font-weight="500" fill="#141A42">Require approval</text><circle cx="306" cy="168" r="8.5" fill="#535EA4"/><text x="306" y="171" text-anchor="middle" font-size="7" font-weight="600" fill="#FFFFFF">FL</text><text x="319" y="171.5" text-anchor="start" font-size="8.8" font-weight="400" fill="#848EAA">Finance</text><rect x="90" y="206" width="280" height="36" rx="8" fill="#FFFFFF" stroke="#E6E9F5" class="row"/><rect x="98" y="215" width="31" height="18" rx="4" fill="#F1F3F9"/><text x="113.5" y="227.5" text-anchor="middle" font-size="7.2" font-weight="600" fill="#848EAA" letter-spacing="0.6">ELSE</text><text x="140" y="228.5" text-anchor="start" font-size="10.5" font-weight="400" fill="#141A42">Execute and log</text><g class="tick"><circle cx="352" cy="224" r="8" fill="#61C38A" fill-opacity=".18"/><path d="M348.5 224 l2.4 2.4 4.6-4.8" fill="none" stroke="#3FA971" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
+          <div class="copy">
+            <p class="eyebrow">03 / AUTO POLICIES</p>
+            <h3>Keep Every Action Within Your Rules.</h3>
+            <p class="body">Enforces business policies during execution, with defined approval paths and traceable decisions.</p>
+            <a class="link" href="#">Explore Auto Policies<span aria-hidden="true">→</span></a>
+          </div>
+          <span class="shade" aria-hidden="true"></span>
+        </div>
+      </article>
+      <article class="card" data-c="4">
+        <div class="inner">
+          <div class="panel" style="background:radial-gradient(70% 90% at 0% 0%,#B2BBF4 0%,rgba(178,187,244,0) 60%),radial-gradient(80% 90% at 100% 100%,#FFD3A1 0%,rgba(255,211,161,0) 60%),linear-gradient(140deg,#E3E7FB 0%,#F4EEF0 100%)"><svg viewBox="0 0 460 280" class="art" aria-hidden="true"><rect x="90" y="20" width="280" height="28" rx="7" fill="#FFFFFF" stroke="#E6E9F5" class="scan" style="animation-delay:0.0s"/><text x="102" y="38.5" text-anchor="start" font-size="10" font-weight="400" fill="#141A42">Extract fields</text><g class="" style="transform-origin:335.0px 34px"><rect x="308" y="27" width="54" height="14" rx="7" fill="#3FA971" fill-opacity=".14"/><text x="335.0" y="37.2" text-anchor="middle" font-size="7.8" font-weight="500" fill="#3FA971">Efficient</text></g><rect x="90" y="56" width="280" height="28" rx="7" fill="#FFFFFF" stroke="#E6E9F5" class="scan" style="animation-delay:0.8s"/><text x="102" y="74.5" text-anchor="start" font-size="10" font-weight="400" fill="#141A42">Match to PO</text><g class="" style="transform-origin:335.0px 70px"><rect x="308" y="63" width="54" height="14" rx="7" fill="#3FA971" fill-opacity=".14"/><text x="335.0" y="73.2" text-anchor="middle" font-size="7.8" font-weight="500" fill="#3FA971">Efficient</text></g><rect x="90" y="92" width="280" height="28" rx="7" fill="#FFFFFF" stroke="#E6E9F5" class="scan" style="animation-delay:1.6s"/><text x="102" y="110.5" text-anchor="start" font-size="10" font-weight="400" fill="#141A42">Validate tax</text><g class="" style="transform-origin:335.0px 106px"><rect x="308" y="99" width="54" height="14" rx="7" fill="#3FA971" fill-opacity=".14"/><text x="335.0" y="109.2" text-anchor="middle" font-size="7.8" font-weight="500" fill="#3FA971">Efficient</text></g><rect x="90" y="128" width="280" height="28" rx="7" fill="#FFFFFF" stroke="#E6E9F5" class="scan" style="animation-delay:2.4000000000000004s"/><text x="102" y="146.5" text-anchor="start" font-size="10" font-weight="400" fill="#141A42">Resolve dispute</text><g class="adv" style="transform-origin:333.0px 142px"><rect x="304" y="135" width="58" height="14" rx="7" fill="#5567E5" fill-opacity=".14"/><text x="333.0" y="145.2" text-anchor="middle" font-size="7.8" font-weight="500" fill="#5567E5">Advanced</text></g><rect x="90" y="164" width="280" height="28" rx="7" fill="#FFFFFF" stroke="#E6E9F5" class="scan" style="animation-delay:3.2s"/><text x="102" y="182.5" text-anchor="start" font-size="10" font-weight="400" fill="#141A42">Post to ERP</text><g class="" style="transform-origin:335.0px 178px"><rect x="308" y="171" width="54" height="14" rx="7" fill="#3FA971" fill-opacity=".14"/><text x="335.0" y="181.2" text-anchor="middle" font-size="7.8" font-weight="500" fill="#3FA971">Efficient</text></g><rect x="90" y="208" width="280" height="46" rx="9" fill="#FFFFFF" stroke="#E6E9F5"/><text x="102" y="235.5" text-anchor="start" font-size="9.6" font-weight="400" fill="#848EAA">Tokens per process</text><rect x="208" y="228" width="62" height="6" rx="3" fill="#E7E7E7"/><rect x="208" y="228" width="62" height="6" rx="3" fill="#61C38A" class="bar"/><text x="358" y="236.5" text-anchor="end" font-size="12" font-weight="600" fill="#3FA971">~60% fewer</text></svg></div>
+          <div class="copy">
+            <p class="eyebrow">04 / TOKEN COST OPTIMIZATION</p>
+            <h3>Get More Value for Every AI Dollar.</h3>
+            <p class="body">Uses efficient models for routine work and advanced reasoning only when needed to help control processing costs.</p>
+            <a class="link" href="#">Explore Cost Optimization<span aria-hidden="true">→</span></a>
+          </div>
+          <span class="shade" aria-hidden="true"></span>
+        </div>
+      </article>
+  </div>
+</section>
+
+<!-- FINANCE AI OFFICE (your file, loads as it nears view) -->
+<section class="v-fin" id="fin-sec" aria-label="Put AI Employees to Work: Finance AI Office">
+  <div class="v-fin-stage" id="fin-stage">
+  <iframe id="fin" title="Finance AI Office" data-srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Supervity Finance Office&lt;/title&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700;800&amp;family=Geologica:wght@300;400;500&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;style&gt;
+:root{--navy:#141A42;--slate:#848EAA;--peri:#8AA2DF;--pale:#CAD9FF;--blue:#4e66c9;--accent:#f26a1b;--ink:#141A42;--muted:#5a6280;--paper:#f6f7fb;--line:rgba(20,26,66,.12);--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--paper)}
+body{font-family:Geologica,system-ui,sans-serif;color:var(--ink)}
+
+.ofc{position:relative;height:100%;min-height:0;overflow:hidden;background:#c9c7c6}
+.scene{position:absolute;inset:0;overflow:hidden;background:#c9c7c6}
+.scene canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.scene.hot canvas{cursor:pointer}
+.fade{position:absolute;inset:0 0 auto 0;height:8%;pointer-events:none;z-index:2;background:linear-gradient(180deg,var(--paper),rgba(246,247,251,0))}
+.vig{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(120% 90% at 60% 50%,transparent 60%,rgba(20,26,66,.16))}
+
+.ov{position:absolute;inset:0;pointer-events:none;z-index:3}
+.ln{position:absolute;left:0;top:0;height:1.5px;background:rgba(255,255,255,.85);box-shadow:0 0 0 .5px rgba(20,26,66,.25);opacity:0;transition:background .25s,height .25s}
+.ln::before{content:&quot;&quot;;position:absolute;left:-4px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--navy)}
+.ln.hov{background:#fff;height:2px}
+.ln.on{background:var(--accent);height:2px;box-shadow:none}
+.ln.on::before{box-shadow:0 0 0 1.5px var(--accent)}
+.pin{position:absolute;left:0;top:0;opacity:0}
+.pin-i{position:absolute;left:0;bottom:0;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-16px)}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;background:var(--navy);color:#fff;font:600 15px/1 &#x27;Funnel Display&#x27;,sans-serif;letter-spacing:.08em;white-space:nowrap;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 14px 30px rgba(20,26,66,.35)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.stem{width:2px;height:42px;background:var(--navy)}
+.knob{width:10px;height:10px;margin-top:-3px;border-radius:50%;background:var(--navy)}
+
+.tags{position:absolute;inset:0;pointer-events:none;z-index:4}
+.tg{position:absolute;left:0;top:0}
+.tgi{opacity:0;transform:translate(16px,-50%)}
+.tag{pointer-events:auto;display:inline-flex;align-items:center;gap:11px;padding:10px 17px 10px 14px;border-radius:999px;border:0;background:rgba(255,255,255,.95);
+  font:700 12.5px/1 &#x27;Funnel Display&#x27;,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--navy);white-space:nowrap;cursor:pointer;
+  box-shadow:0 8px 22px rgba(20,26,66,.22);transition:background .2s,color .2s,box-shadow .25s,transform .25s var(--ease)}
+.tag b{font-weight:700;color:var(--navy)}
+.tag:hover,.tag.hov{background:#fff;box-shadow:0 12px 28px rgba(20,26,66,.28);transform:translateX(-3px)}
+.tag.on{background:var(--navy);color:#fff;box-shadow:0 12px 30px rgba(20,26,66,.4)}
+.tag.on b{color:var(--accent)}
+.tag:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* card: flush to the section&#x27;s left edge and base; opens upward to ~3/4 of the section; type scales with viewport height so it never scrolls */
+.card{position:absolute;z-index:6;left:0;bottom:0;width:clamp(420px,36vw,560px);max-height:84%;overflow:hidden;
+  background:#fff;border-radius:0 32px 0 0;padding:clamp(24px,4.4vh,52px) clamp(26px,3.2vw,56px) clamp(22px,3.8vh,44px);
+  box-shadow:24px -14px 70px -30px rgba(20,26,66,.45);
+  opacity:0;transform:translateY(28px);transition:padding .5s var(--ease)}
+.card.open{padding-top:clamp(22px,3.6vh,40px);padding-bottom:clamp(20px,3.2vh,36px)}
+.card h2{font:700 clamp(30px,min(2.9vw,5.2vh),46px)/1.06 &#x27;Funnel Display&#x27;,sans-serif;letter-spacing:-.025em;color:var(--navy);transition:font-size .5s var(--ease)}
+.card h2 em{font-style:normal;color:var(--blue);display:block}
+.open h2{font-size:clamp(22px,min(2.1vw,3.6vh),32px);padding-right:44px}
+.open h2 em{display:inline}
+.col{display:grid;transition:grid-template-rows .55s var(--ease)}
+.col&gt;div{overflow:hidden;min-height:0}
+.sub{padding-top:clamp(8px,1.5vh,14px);transition:font-size .4s,padding .4s;font-weight:300;font-size:clamp(14px,min(1.2vw,2.1vh),18px);line-height:1.5;color:var(--muted);max-width:30em}
+.open .sub{padding-top:clamp(4px,.9vh,8px);font-size:clamp(13px,1.8vh,15px)}
+.ft{margin-top:clamp(12px,2.2vh,20px)}
+.open .ft{margin-top:clamp(8px,1.4vh,12px)}
+.lnk{font:600 clamp(14px,2vh,16px) &#x27;Funnel Display&#x27;,sans-serif;color:var(--navy);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.lnk:hover{color:var(--blue)}
+.det{grid-template-rows:0fr}
+.open .det{grid-template-rows:1fr}
+.dx{margin-top:clamp(10px,1.8vh,16px);padding-top:clamp(10px,1.8vh,16px);border-top:1px solid var(--line);opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .45s var(--ease)}
+.open .dx{opacity:1;transform:none;transition-delay:.18s}
+.open .dx.swap{opacity:0;transform:translateY(6px);transition-delay:0s}
+.eb{display:flex;align-items:center;gap:9px;font:600 clamp(10.5px,1.5vh,11.5px)/1.3 &#x27;Funnel Display&#x27;,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+.eb .sq{flex:none;width:11px;height:11px;border-radius:2px;background:var(--accent)}
+.dx h3{margin:clamp(5px,1vh,9px) 0 clamp(4px,.7vh,6px);font:700 clamp(17px,2.5vh,21px)/1.2 &#x27;Funnel Display&#x27;,sans-serif;letter-spacing:-.01em;color:var(--navy)}
+.bd{font-weight:300;font-size:clamp(12.5px,1.8vh,14.5px);line-height:1.5;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:clamp(7px,1.3vh,12px) 0}
+.chips span{padding:clamp(4px,.7vh,6px) 10px;border-radius:7px;background:#eef2fd;color:var(--ink);font-size:clamp(11.5px,1.6vh,12.5px)}
+.dd{font-weight:300;font-size:clamp(12.5px,1.75vh,14px);line-height:1.45;color:var(--muted)}
+.dd+.dd{margin-top:clamp(3px,.6vh,5px)}
+.dd strong{font-weight:500;color:var(--navy)}
+.cta{display:flex;align-items:center;justify-content:space-between;margin-top:clamp(9px,1.7vh,14px);padding:clamp(10px,1.6vh,13px) 18px;border-radius:12px;background:var(--navy);color:#fff;text-decoration:none;font:600 clamp(14px,1.9vh,15px) &#x27;Funnel Display&#x27;,sans-serif;box-shadow:0 10px 24px rgba(20,26,66,.24);transition:transform .2s}
+.cta:hover{transform:translateY(-1px)}
+.cta span{transition:transform .2s}.cta:hover span{transform:translateX(4px)}
+.gov{display:flex;align-items:center;gap:8px;margin-top:clamp(7px,1.3vh,11px);padding-top:clamp(6px,1.1vh,10px);border-top:1px dashed var(--line);font-size:clamp(11px,1.5vh,12px);color:var(--muted)}
+.gov svg{flex:none;width:14px;height:14px}
+.x{position:absolute;top:20px;right:22px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,background .2s;display:grid;place-items:center}
+.x:hover{background:#f1f3fb}
+.open .x{opacity:1;pointer-events:auto}
+
+@media (max-width:1079px){
+  .ofc{display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden;background:var(--paper)}
+  .scene{position:relative;flex:1 1 auto;min-height:220px;height:auto}
+  .ln{display:none}
+  .pin-i{transform-origin:bottom center}
+  .pill{padding:9px 14px;font-size:12px;gap:7px}
+  .stem{height:24px}
+  .tags{position:relative;inset:auto;flex:none;display:flex;gap:8px;overflow-x:auto;touch-action:pan-x pan-y;padding:10px 14px;scrollbar-width:none;background:var(--paper);z-index:5}
+  .tags::-webkit-scrollbar{display:none}
+  .tg{position:relative;flex:none;transform:none!important}
+  .tgi{transform:none}
+  .tag{padding:8px 13px;font-size:11.5px;box-shadow:0 4px 12px rgba(20,26,66,.12)}
+  .card{position:relative;flex:none;left:auto;bottom:auto;width:auto;max-height:66%;overflow-y:auto;-webkit-overflow-scrolling:touch;border-radius:22px 22px 0 0;padding:18px 20px 18px;box-shadow:0 -16px 40px -28px rgba(20,26,66,.3)}
+  .card h2{font-size:24px;line-height:1.1}
+  .card h2 em{display:inline}
+  .sub{padding-top:6px;font-size:13.5px;line-height:1.45}
+  .ft{margin-top:10px}
+  .card.open{padding:16px 20px 18px;max-height:76%}
+  .open h2{font-size:19px;padding-right:36px}
+  .open .sub,.open .ft{display:none}
+  .dx{margin-top:10px;padding-top:10px}
+  .x{top:14px;right:14px;width:30px;height:30px}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;section class=&quot;ofc&quot; id=&quot;ofc&quot; aria-label=&quot;Finance AI Office&quot;&gt;
+  &lt;div class=&quot;scene&quot; id=&quot;scene&quot;&gt;
+    &lt;div class=&quot;vig&quot;&gt;&lt;/div&gt;&lt;div class=&quot;fade&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;ov&quot; id=&quot;ov&quot;&gt;
+      &lt;div class=&quot;pin&quot; id=&quot;pin&quot;&gt;&lt;div class=&quot;pin-i&quot;&gt;&lt;span class=&quot;pill&quot;&gt;&lt;i&gt;&lt;/i&gt;FINANCE AI OFFICE&lt;/span&gt;&lt;span class=&quot;stem&quot;&gt;&lt;/span&gt;&lt;span class=&quot;knob&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;tags&quot; id=&quot;tags&quot; role=&quot;group&quot; aria-label=&quot;Finance AI Office floors&quot;&gt;&lt;/div&gt;
+  &lt;article class=&quot;card&quot; id=&quot;card&quot;&gt;
+    &lt;button class=&quot;x&quot; id=&quot;x&quot; type=&quot;button&quot; aria-label=&quot;Close floor details&quot;&gt;
+      &lt;svg width=&quot;12&quot; height=&quot;12&quot; viewBox=&quot;0 0 12 12&quot;&gt;&lt;path d=&quot;M2 2l8 8M10 2l-8 8&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+    &lt;h2&gt;Put AI Employees &lt;em&gt;to&amp;nbsp;Work&lt;/em&gt;&lt;/h2&gt;
+    &lt;p class=&quot;sub&quot;&gt;Specialized AI Employees built to handle complex operations at enterprise scale.&lt;/p&gt;
+    &lt;div class=&quot;ft&quot;&gt;&lt;a class=&quot;lnk&quot; href=&quot;#&quot;&gt;Explore AI Offices →&lt;/a&gt;&lt;/div&gt;
+    &lt;div class=&quot;col det&quot;&gt;&lt;div&gt;&lt;div class=&quot;dx&quot; id=&quot;dx&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/article&gt;
+&lt;/section&gt;
+
+&lt;script type=&quot;importmap&quot;&gt;
+{&quot;imports&quot;:{&quot;three&quot;:&quot;https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js&quot;,&quot;three/addons/&quot;:&quot;https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/&quot;}}
+&lt;/script&gt;
+&lt;script type=&quot;module&quot;&gt;
+import * as THREE from &#x27;three&#x27;;
+import {mergeGeometries} from &#x27;three/addons/utils/BufferGeometryUtils.js&#x27;;
+import {EffectComposer} from &#x27;three/addons/postprocessing/EffectComposer.js&#x27;;
+import {RenderPass} from &#x27;three/addons/postprocessing/RenderPass.js&#x27;;
+import {UnrealBloomPass} from &#x27;three/addons/postprocessing/UnrealBloomPass.js&#x27;;
+import {OutputPass} from &#x27;three/addons/postprocessing/OutputPass.js&#x27;;
+
+/* ================= content ================= */
+const D=[
+ {n:&#x27;01&#x27;,name:&#x27;Accounts Payable AI Employee&#x27;,h:&#x27;Put Your AP Operations on Autopilot.&#x27;,b:&#x27;Processes invoices, matches contracts and purchasing records, and manages exceptions through policy-governed ERP execution.&#x27;,c:[&#x27;Contract-Aware Matching&#x27;,&#x27;Exception Intelligence&#x27;,&#x27;ERP Posting&#x27;],dl:&#x27;Validated invoices, ERP postings, and evidence-backed exception reviews.&#x27;,dc:&#x27;High-value approvals and payment authorization.&#x27;,cta:&#x27;Explore Accounts Payable&#x27;},
+ {n:&#x27;02&#x27;,name:&#x27;Accounts Receivable AI Employee&#x27;,h:&#x27;Take Charge of the Entire Receivables Lifecycle.&#x27;,b:&#x27;Designed to coordinate cash application, collections, deductions, and disputes under defined approval controls.&#x27;,c:[&#x27;Cash Application&#x27;,&#x27;Collections&#x27;,&#x27;Dispute Management&#x27;],dl:&#x27;Matched payments and disputes organized for resolution.&#x27;,dc:&#x27;Credit exceptions, write-offs, and disputed adjustments.&#x27;,cta:&#x27;Explore Accounts Receivable&#x27;},
+ {n:&#x27;03&#x27;,name:&#x27;Procurement AI Employee&#x27;,h:&#x27;Your Procurement Lifecycle, Taken Care Of.&#x27;,b:&#x27;Coordinates sourcing, purchase requests, supplier information, orders, and approvals within defined business policies.&#x27;,c:[&#x27;Supplier Sourcing&#x27;,&#x27;Purchase Coordination&#x27;,&#x27;Policy-Based Approvals&#x27;],dl:&#x27;Purchasing requests coordinated and ready for approval.&#x27;,dc:&#x27;Purchasing decisions requiring authorization.&#x27;,cta:&#x27;Explore Procurement&#x27;},
+ {n:&#x27;04&#x27;,name:&#x27;Source-to-Contract&#x27;,h:&#x27;From Requirements to Award-Ready Decisions.&#x27;,b:&#x27;Prepares RFPs, evaluates supplier submissions, and delivers evidence-backed recommendations for procurement teams.&#x27;,c:[&#x27;RFP Preparation&#x27;,&#x27;Bid Evaluation&#x27;,&#x27;Contract Intelligence&#x27;],dl:&#x27;Evaluation-ready supplier comparisons.&#x27;,dc:&#x27;Supplier selection and contract awards.&#x27;,cta:&#x27;Explore Source-to-Contract&#x27;},
+ {n:&#x27;05&#x27;,name:&#x27;Financial Reporting &amp;amp; Reconciliation&#x27;,h:&#x27;Every Number, Accounted For.&#x27;,b:&#x27;Brings financial data, reconciliations, and source-traceable reporting together for accurate, reviewable financial records.&#x27;,c:[&#x27;Bank Reconciliation&#x27;,&#x27;Financial Reporting&#x27;,&#x27;Source Traceability&#x27;],dl:&#x27;Reconciliation results and reports linked to source records.&#x27;,dc:&#x27;Financial reviews, exceptions, and final signoffs.&#x27;,cta:&#x27;Explore Financial Reporting&#x27;},
+ {n:&#x27;06&#x27;,name:&#x27;Supplier Audit &amp;amp; Recovery AI Employee&#x27;,h:&#x27;Every Supplier Transaction Under Review.&#x27;,b:&#x27;Checks supplier transactions against contract terms, identifies discrepancies, and prepares evidence-backed findings for recovery review.&#x27;,c:[&#x27;Full-Population Audits&#x27;,&#x27;Contract Compliance&#x27;,&#x27;Recovery Intelligence&#x27;],dl:&#x27;Contract-linked audit findings with supporting evidence.&#x27;,dc:&#x27;Audit sign-off and recovery actions.&#x27;,cta:&#x27;Explore Supplier Audit &amp;amp; Recovery&#x27;}
+];
+const GOV=&#x27;Context-aware decisions. Policy-governed execution.&#x27;;
+
+/* ================= setup ================= */
+const SEC=document.getElementById(&#x27;ofc&#x27;),HOST=document.getElementById(&#x27;scene&#x27;);
+const RM=matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches;
+const mob=()=&gt;innerWidth&lt;1080;
+let seed=21;const rnd=()=&gt;(seed=seed*16807%2147483647)/2147483647;
+const rr=(a,b)=&gt;a+rnd()*(b-a),ri=(a,b)=&gt;Math.floor(rr(a,b+1)),pick=a=&gt;a[Math.floor(rnd()*a.length)];
+
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:&#x27;high-performance&#x27;});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=1;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.VSMShadowMap;
+HOST.prepend(renderer.domElement);
+const ANISO=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+
+const scene=new THREE.Scene();
+const BG=new THREE.Color(&#x27;#c9c7c6&#x27;);scene.background=BG;scene.fog=new THREE.Fog(BG,90,260);
+const camera=new THREE.PerspectiveCamera(30,1,1,900);
+const composer=new EffectComposer(renderer,new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,samples:4}));
+composer.addPass(new RenderPass(scene,camera));composer.addPass(new UnrealBloomPass(new THREE.Vector2(256,256),.3,.6,.86));composer.addPass(new OutputPass());
+scene.add(new THREE.HemisphereLight(&#x27;#eceef7&#x27;,&#x27;#82848f&#x27;,1.3));
+const sun=new THREE.DirectionalLight(&#x27;#ffe9cc&#x27;,2.6);
+sun.position.set(62,78,22);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-85,right:85,top:85,bottom:-85,near:20,far:300});
+sun.shadow.bias=-.0004;sun.shadow.normalBias=.04;sun.shadow.radius=7;sun.shadow.blurSamples=16;scene.add(sun,sun.target);
+const fillL=new THREE.DirectionalLight(&#x27;#d6dcf2&#x27;,.5);fillL.position.set(-60,30,50);scene.add(fillL);
+
+const MUTE={value:0},TIME={value:0};
+const addAO=s=&gt;{s.vertexShader=s.vertexShader.replace(&#x27;#include &lt;common&gt;&#x27;,&#x27;#include &lt;common&gt;\nvarying float vWY;&#x27;).replace(&#x27;#include &lt;begin_vertex&gt;&#x27;,&#x27;#include &lt;begin_vertex&gt;\nvWY=(modelMatrix*vec4(transformed,1.)).y;&#x27;);
+ s.fragmentShader=&#x27;varying float vWY;\n&#x27;+s.fragmentShader.replace(&#x27;#include &lt;dithering_fragment&gt;&#x27;,&#x27;#include &lt;dithering_fragment&gt;\ngl_FragColor.rgb*=mix(.74,1.,smoothstep(.15,2.6,vWY));&#x27;)};
+const mutable=(m,sway,ao)=&gt;{m.onBeforeCompile=s=&gt;{if(ao)addAO(s);s.uniforms.uMute=MUTE;s.uniforms.uTime=TIME;
+ s.fragmentShader=&#x27;uniform float uMute;\n&#x27;+s.fragmentShader.replace(&#x27;#include &lt;dithering_fragment&gt;&#x27;,&#x27;#include &lt;dithering_fragment&gt;\nfloat mL=dot(gl_FragColor.rgb,vec3(.299,.587,.114));\ngl_FragColor.rgb=mix(gl_FragColor.rgb,mix(vec3(mL),vec3(.80,.815,.88),.55),uMute);&#x27;);
+ if(sway)s.vertexShader=&#x27;uniform float uTime;\n&#x27;+s.vertexShader.replace(&#x27;#include &lt;begin_vertex&gt;&#x27;,&#x27;#include &lt;begin_vertex&gt;\nvec3 ip=vec3(instanceMatrix[3][0],0.,instanceMatrix[3][2]);float sw=max(position.y-1.4,0.)*.045;transformed.x+=sin(uTime*1.3+ip.x*.37+ip.z*.21)*sw;transformed.z+=cos(uTime*1.1+ip.z*.29)*sw*.7;&#x27;);
+};m.customProgramCacheKey=()=&gt;&#x27;m&#x27;+(sway?1:0)+(ao?1:0);return m};
+
+/* ================= textures ================= */
+function ctex(w,h,draw,o={}){const c=document.createElement(&#x27;canvas&#x27;);c.width=w;c.height=h;const g=c.getContext(&#x27;2d&#x27;);draw(g,w,h);const t=new THREE.CanvasTexture(c);
+ if(o.srgb!==false)t.colorSpace=THREE.SRGBColorSpace;if(o.repeat!==false)t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=ANISO;return t}
+const lg=(g,x0,y0,x1,y1,s)=&gt;{const r=g.createLinearGradient(x0,y0,x1,y1);s.forEach(([o,c])=&gt;r.addColorStop(o,c));return r};
+const noise=(g,w,h,n,a,b)=&gt;{for(let i=0;i&lt;n;i++){g.fillStyle=rnd()&lt;.5?a:b;g.fillRect(rnd()*w,rnd()*h,1+rnd()*2,1+rnd()*2)}};
+/* a little office interior drawn into a lit window */
+function interior(g,x,y,w,h,dark){
+ g.fillStyle=dark;
+ const dy=y+h*.62;
+ for(let k=0;k&lt;2;k++){if(rnd()&lt;.8){const dx=x+4+k*w/2+rnd()*4,dw=w/2-10;g.fillRect(dx,dy,dw,3);g.fillRect(dx+1,dy+3,2,h*.3);g.fillRect(dx+dw-3,dy+3,2,h*.3);g.fillRect(dx+dw*.3,dy-7,dw*.35,6);g.fillRect(dx+dw*.45,dy-1,2,1)}
+  if(rnd()&lt;.5){g.fillRect(x+6+k*w/2+rnd()*8,dy+5,6,h*.2)}}
+ if(rnd()&lt;.35){g.beginPath();g.arc(x+w-8,dy-4,6,0,7);g.fill();g.fillRect(x+w-10,dy,4,h*.3)}
+}
+const grid=p=&gt;[...Array(16)].map(()=&gt;[...Array(16)].map(()=&gt;rnd()&lt;p));
+
+/* city palette: lively facades around the restrained white/blue office */
+const PAL={
+ terra: {wall:&#x27;#c06f52&#x27;,frame:&#x27;#6f3a2b&#x27;,trim:&#x27;#ecdcc8&#x27;},
+ orange:{wall:&#x27;#d59a60&#x27;,frame:&#x27;#82552f&#x27;,trim:&#x27;#f1e3cf&#x27;},
+ sage:  {wall:&#x27;#9db38e&#x27;,frame:&#x27;#4f6248&#x27;,trim:&#x27;#e8ebdc&#x27;},
+ blue:  {wall:&#x27;#6d86bb&#x27;,frame:&#x27;#2f3d6d&#x27;,trim:&#x27;#cdd7ee&#x27;},
+ cream: {wall:&#x27;#dcd2c0&#x27;,frame:&#x27;#5f5c58&#x27;,trim:&#x27;#f4efe6&#x27;},
+ stone: {wall:&#x27;#c9c6bf&#x27;,frame:&#x27;#4a4f60&#x27;,trim:&#x27;#eceae4&#x27;}
+};
+const VARIANTS={band:[&#x27;terra&#x27;,&#x27;orange&#x27;,&#x27;sage&#x27;,&#x27;blue&#x27;,&#x27;cream&#x27;,&#x27;terra&#x27;],curtain:[&#x27;blue&#x27;,&#x27;sage&#x27;],slit:[&#x27;stone&#x27;,&#x27;cream&#x27;,&#x27;terra&#x27;]};
+const FTEX=512; /* 32px per bay matches on-screen bay size at this camera distance */
+const ctexS=(draw,o)=&gt;ctex(FTEX,FTEX,g=&gt;{g.scale(FTEX/1024,FTEX/1024);draw(g,1024,1024)},o);
+/* city facades: 16 bays x 16 floors; bay 1.6, floor 2.4 world units. One lit-window grid per kind, shared by its colour variants */
+const LGRID={};
+function facadeEmi(kind){const L=LGRID[kind];return ctexS(g=&gt;{g.fillStyle=&#x27;#000&#x27;;g.fillRect(0,0,1024,1024);g.fillStyle=&#x27;#ffc778&#x27;;
+  for(let f=0;f&lt;16;f++)for(let b=0;b&lt;16;b++)if(L[f][b]){const x=b*64,y=f*64;
+   if(kind===&#x27;band&#x27;)g.fillRect(x+2,y+14,60,36);else if(kind===&#x27;curtain&#x27;)g.fillRect(x+3,y+3,58,52);else if(f%2===0)g.fillRect(x+22,y+22,20,92)}})}
+function facade(kind,pal){
+ const L=LGRID[kind]||(LGRID[kind]=grid(kind===&#x27;curtain&#x27;?.3:kind===&#x27;slit&#x27;?.08:.28)),P=PAL[pal];
+ const map=ctexS(g=&gt;{
+  if(kind===&#x27;band&#x27;){
+   g.fillStyle=P.wall;g.fillRect(0,0,1024,1024);noise(g,1024,1024,6000,&#x27;rgba(255,255,255,.18)&#x27;,&#x27;rgba(40,20,10,.08)&#x27;);
+   for(let f=0;f&lt;16;f++){const y=f*64;g.fillStyle=P.frame;g.fillRect(0,y+12,1024,40);g.fillStyle=&#x27;rgba(20,26,66,.15)&#x27;;g.fillRect(0,y+52,1024,3);g.fillStyle=P.trim;g.fillRect(0,y+10,1024,2);
+    for(let b=0;b&lt;16;b++){const x=b*64,l=L[f][b];g.fillStyle=l?lg(g,0,y+14,0,y+50,[[0,&#x27;#ffe9bd&#x27;],[1,&#x27;#f0b768&#x27;]]):lg(g,x,y+14,x+50,y+50,[[0,&#x27;#8a8f9f&#x27;],[.6,&#x27;#666b7d&#x27;],[1,&#x27;#50556a&#x27;]]);g.fillRect(x+2,y+14,60,36);
+     if(l)interior(g,x+2,y+14,60,36,&#x27;rgba(90,60,30,.5)&#x27;);else{g.fillStyle=&#x27;rgba(255,255,255,.12)&#x27;;g.fillRect(x+6,y+14,10,36)}
+     g.fillStyle=P.trim;g.fillRect(x+31,y+14,2,36);g.fillRect(x,y+14,3,36)}}
+  }else if(kind===&#x27;curtain&#x27;){
+   g.fillStyle=P.frame;g.fillRect(0,0,1024,1024);
+   for(let f=0;f&lt;16;f++)for(let b=0;b&lt;16;b++){const x=b*64,y=f*64,l=L[f][b];
+    g.fillStyle=l?lg(g,0,y+3,0,y+56,[[0,&#x27;#ffe9bd&#x27;],[1,&#x27;#efb565&#x27;]]):lg(g,x,y,x+60,y+60,[[0,&#x27;#8c92a4&#x27;],[.5,&#x27;#6a7083&#x27;],[1,&#x27;#52586d&#x27;]]);g.fillRect(x+3,y+3,58,52);
+    if(l)interior(g,x+3,y+3,58,52,&#x27;rgba(90,60,30,.5)&#x27;);else{g.fillStyle=&#x27;rgba(255,255,255,.1)&#x27;;g.beginPath();g.moveTo(x+10,y+3);g.lineTo(x+24,y+3);g.lineTo(x+8,y+55);g.lineTo(x+3,y+55);g.fill()}
+    g.fillStyle=P.wall;g.fillRect(x,y+56,64,8)}
+   g.fillStyle=P.trim;for(let b=0;b&lt;=16;b+=2)g.fillRect(b*64-2,0,4,1024);
+  }else{ // slit: industrial
+   g.fillStyle=P.wall;g.fillRect(0,0,1024,1024);noise(g,1024,1024,6000,&#x27;rgba(255,255,255,.2)&#x27;,&#x27;rgba(40,20,10,.06)&#x27;);
+   g.fillStyle=&#x27;rgba(20,26,66,.06)&#x27;;for(let x=0;x&lt;1024;x+=32)g.fillRect(x,0,1,1024);
+   for(let f=0;f&lt;16;f+=2)for(let b=0;b&lt;16;b++){const x=b*64,y=f*64,l=L[f][b];g.fillStyle=P.frame;g.fillRect(x+20,y+20,24,96);if(l){g.fillStyle=&#x27;#f3c27a&#x27;;g.fillRect(x+22,y+22,20,92)}else{g.fillStyle=lg(g,0,y,0,y+110,[[0,&#x27;#6c7186&#x27;],[1,&#x27;#454a5e&#x27;]]);g.fillRect(x+22,y+22,20,92)}}
+  }
+ });
+ return{map};
+}
+
+/* office storey: 8 bays per texture, bay 2.0 wide, storey 2.4 tall */
+function officeTex(lobby){
+ const W=1024,H=lobby?320:256,bw=128,B=[...Array(8)].map(()=&gt;1+Math.floor(rnd()*2e9));
+ const top=lobby?14:18,bot=lobby?H-14:H-62;
+ const map=ctex(W,H,g=&gt;{
+  g.fillStyle=&#x27;#ecebe6&#x27;;g.fillRect(0,0,W,H);noise(g,W,H,9000,&#x27;rgba(255,255,255,.3)&#x27;,&#x27;rgba(60,50,40,.04)&#x27;);
+  g.fillStyle=&#x27;rgba(20,26,66,.1)&#x27;;for(let y=bot+14;y&lt;H;y+=16)g.fillRect(0,y,W,1);
+  for(let b=0;b&lt;8;b++){const x=b*bw,pier=b%4===0?22:12;
+   g.fillStyle=&#x27;#f7f6f2&#x27;;g.fillRect(x,0,pier,H);g.fillStyle=&#x27;rgba(20,26,66,.12)&#x27;;g.fillRect(x+pier-2,0,2,H);
+   const gx=x+pier,gw=bw-pier-4;
+   g.fillStyle=lobby?lg(g,gx,top,gx+gw,bot,[[0,&#x27;#9a9eab&#x27;],[.55,&#x27;#787c8b&#x27;],[1,&#x27;#5f6372&#x27;]]):lg(g,gx,top,gx+gw,bot,[[0,&#x27;#a7adbd&#x27;],[.55,&#x27;#8d93a6&#x27;],[1,&#x27;#767d92&#x27;]]);g.fillRect(gx,top,gw,bot-top);
+   seed=B[b];g.save();g.globalAlpha=lobby?.35:.16;interior(g,gx,top,gw,bot-top,&#x27;#4d5266&#x27;);g.restore();
+   g.fillStyle=&#x27;rgba(255,255,255,.28)&#x27;;g.beginPath();g.moveTo(gx+8,top);g.lineTo(gx+28,top);g.lineTo(gx+6,bot);g.lineTo(gx,bot);g.lineTo(gx,top+60);g.fill();
+   g.fillStyle=&#x27;#565c74&#x27;;g.fillRect(gx+gw/2-2,top,4,bot-top);if(!lobby)g.fillRect(gx,top+48,gw,3);g.fillRect(gx,top,gw,2);
+   if(lobby&amp;&amp;b%4===2){g.fillStyle=&#x27;#565c74&#x27;;g.fillRect(gx+gw/2-30,top+40,3,bot-top-40);g.fillRect(gx+gw/2+27,top+40,3,bot-top-40)}
+  }
+  g.fillStyle=&#x27;#f2f3f7&#x27;;g.fillRect(0,bot,W,5);g.fillStyle=&#x27;rgba(20,26,66,.16)&#x27;;g.fillRect(0,bot+5,W,2);
+ });
+ const emi=ctex(W,H,g=&gt;{g.fillStyle=&#x27;#000&#x27;;g.fillRect(0,0,W,H);
+  for(let b=0;b&lt;8;b++){const x=b*bw,pier=b%4===0?22:12,gx=x+pier,gw=bw-pier-4;
+   g.fillStyle=lg(g,0,top,0,bot,[[0,&#x27;#fff4da&#x27;],[.15,&#x27;#ffe1a6&#x27;],[1,&#x27;#e9a25a&#x27;]]);g.fillRect(gx,top,gw,bot-top);
+   g.fillStyle=&#x27;#fffbe9&#x27;;for(let k=0;k&lt;3;k++)g.fillRect(gx+10+k*gw/3,top+5,gw/5,3);
+   seed=B[b];interior(g,gx,top,gw,bot-top,&#x27;#3b2612&#x27;);
+   g.fillStyle=&#x27;#000&#x27;;g.fillRect(gx+gw/2-2,top,4,bot-top);if(!lobby)g.fillRect(gx,top+48,gw,3)}
+ });
+ seed=B[0]+101;
+ return{map,emi};
+}
+
+const TX={office:officeTex(false),lobby:officeTex(true),
+ roof:ctex(256,256,g=&gt;{g.fillStyle=&#x27;#d2d1cd&#x27;;g.fillRect(0,0,256,256);noise(g,256,256,4000,&#x27;rgba(255,255,255,.18)&#x27;,&#x27;rgba(20,26,66,.06)&#x27;);g.fillStyle=&#x27;rgba(20,26,66,.07)&#x27;;for(let i=0;i&lt;256;i+=64){g.fillRect(i,0,1,256);g.fillRect(0,i,256,1)}}),
+ plaza:ctex(256,256,g=&gt;{g.fillStyle=&#x27;#d9d5cd&#x27;;g.fillRect(0,0,256,256);noise(g,256,256,5000,&#x27;rgba(255,255,255,.14)&#x27;,&#x27;rgba(20,26,66,.05)&#x27;);g.fillStyle=&#x27;rgba(20,26,66,.08)&#x27;;for(let i=0;i&lt;256;i+=32){g.fillRect(i,0,1,256);g.fillRect(0,i,256,1)}}),
+ lot:ctex(512,256,g=&gt;{g.fillStyle=&#x27;#737786&#x27;;g.fillRect(0,0,512,256);noise(g,512,256,3000,&#x27;rgba(255,255,255,.05)&#x27;,&#x27;rgba(0,0,0,.1)&#x27;);g.fillStyle=&#x27;rgba(240,243,250,.75)&#x27;;
+  for(let x=10;x&lt;=502;x+=70){g.fillRect(x,6,3,86);g.fillRect(x,164,3,86)}},{repeat:false}),
+ grass:ctex(256,256,g=&gt;{g.fillStyle=&#x27;#79a957&#x27;;g.fillRect(0,0,256,256);noise(g,256,256,8000,&#x27;rgba(255,255,255,.07)&#x27;,&#x27;rgba(30,60,30,.12)&#x27;)}),
+ soft:ctex(128,128,g=&gt;{g.filter=&#x27;blur(13px)&#x27;;g.fillStyle=&#x27;#fff&#x27;;g.fillRect(26,26,76,76)},{repeat:false}),
+ tile:ctex(1024,1024,g=&gt;{const S=1024,u=S/32,R=(x,y,w,h)=&gt;{for(const dx of[-S,0,S])for(const dy of[-S,0,S])g.fillRect(x+dx,y+dy,w,h)};
+  g.fillStyle=&#x27;#6e7077&#x27;;g.fillRect(0,0,S,S);noise(g,S,S,20000,&#x27;rgba(255,255,255,.045)&#x27;,&#x27;rgba(0,0,0,.1)&#x27;);
+  g.fillStyle=&#x27;rgba(0,0,0,.08)&#x27;;for(let k=0;k&lt;6;k++)R(rnd()*S,rnd()*S,rnd()*80,2);
+  const ie=4.5*u;g.fillStyle=&#x27;rgba(236,239,248,.8)&#x27;;
+  for(const off of[-2.25,0,2.25]){const o=off*u;for(let y=ie+20;y&lt;S-ie-40;y+=72){R(o-1.5,y,3,38);R(y,o-1.5,38,3)}}
+  g.fillStyle=&#x27;rgba(236,239,248,.85)&#x27;;for(let k=-ie+10;k&lt;ie-10;k+=24){R(k,ie+8,12,46);R(k,S-ie-54,12,46);R(ie+8,k,46,12);R(S-ie-54,k,46,12)}
+ })};
+/* colour variants for the city; drawn with a private seed, then the layout seed is restored so the street plan stays as tuned */
+seed=7;const FAC={};
+for(const kind in VARIANTS){for(const pal of new Set(VARIANTS[kind]))FAC[kind+&#x27;_&#x27;+pal]={...facade(kind,pal),kind}}
+const FEMI={band:facadeEmi(&#x27;band&#x27;),curtain:facadeEmi(&#x27;curtain&#x27;),slit:facadeEmi(&#x27;slit&#x27;)};
+seed=611213662;
+const facKey=(style,x,z)=&gt;{const v=VARIANTS[style],h=Math.abs(Math.sin(x*12.9898+z*78.233)*43758.5453)%1;return style+&#x27;_&#x27;+v[Math.floor(h*v.length)]};
+
+/* ================= materials ================= */
+const std=(o,sway,ao)=&gt;mutable(new THREE.MeshStandardMaterial(Object.assign({roughness:.85,metalness:0},o)),sway,ao);
+const facMat=t=&gt;std({map:t.map,emissiveMap:FEMI[t.kind],emissive:&#x27;#ffffff&#x27;,emissiveIntensity:.6,roughness:.5},false,true);
+const MAT={...Object.fromEntries(Object.entries(FAC).map(([k,t])=&gt;[k,facMat(t)])),
+ roof:std({map:TX.roof}),trim:std({color:&#x27;#dedbd4&#x27;,roughness:.7}),box:std({color:&#x27;#d6d5d1&#x27;}),sky:std({color:&#x27;#33437c&#x27;,roughness:.35}),
+ stair:std({color:&#x27;#cfd3df&#x27;,roughness:.5,metalness:.2}),plaza:std({map:TX.plaza,roughness:.95}),lot:std({map:TX.lot}),grass:std({map:TX.grass}),
+ hedge:std({color:&#x27;#5a8a46&#x27;,flatShading:true}),planter:std({color:&#x27;#a6abc0&#x27;}),
+ shadow:mutable(new THREE.MeshBasicMaterial({map:TX.soft,color:&#x27;#141a42&#x27;,transparent:true,opacity:.45,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}))};
+const G={};Object.keys(MAT).forEach(k=&gt;G[k]=[]);
+
+function wbox(key,w,h,d,x,y,z,su=25.6,sv=38.4,ou=0){
+ const g=new THREE.BoxGeometry(w,h,d);g.translate(x,y+h/2,z);
+ const p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.uv,x0=x-w/2,z0=z-d/2;
+ for(let i=0;i&lt;p.count;i++){const nx=Math.abs(n.getX(i)),ny=Math.abs(n.getY(i));let u,v;
+  if(ny&gt;.5){u=(p.getX(i)-x0)/su;v=(p.getZ(i)-z0)/su}else if(nx&gt;.5){u=(p.getZ(i)-z0)/su+ou;v=(p.getY(i)-y)/sv}else{u=(p.getX(i)-x0)/su+ou;v=(p.getY(i)-y)/sv}
+  uv.setXY(i,u,v)}
+ if(key)G[key].push(g);return g}
+const plane=(key,w,d,x,y,z)=&gt;G[key].push(new THREE.PlaneGeometry(w,d).rotateX(-Math.PI/2).translate(x,y,z));
+
+/* zig-zag fire stair, one storey; built against a facade at z=0 facing +z */
+function stairStorey(H,dir,landTop=true){
+ const P=[],b=(w,h,d,x,y,z,rz=0)=&gt;{const g=new THREE.BoxGeometry(w,h,d);if(rz)g.rotateZ(rz);g.translate(x,y,z);P.push(g)};
+ const run=2.6,a0=-dir*run/2,ang=Math.atan2(H,run)*dir,len=Math.hypot(run,H);
+ b(1.1,.08,1.05,a0-dir*.55,.04,.6);if(landTop)b(1.1,.08,1.05,-a0+dir*.55,H+.04,.6);
+ for(let s=0;s&lt;11;s++)b(.24,.05,.92,a0+dir*(s+.5)*run/11,(s+1)*H/12,.6);
+ b(len,.14,.05,0,H/2,.12,ang);b(len,.14,.05,0,H/2,1.08,ang);b(len,.04,.04,0,H/2+.9,1.1,ang);
+ b(.04,.95,.04,-a0+dir*1.08,H+.5,1.1);b(1.1,.04,.04,-a0+dir*.55,H+.95,1.12);b(.04,.04,1.05,-a0+dir*1.1,H+.95,.6);
+ return mergeGeometries(P)}
+function placeStair(list,geo,face,s,W,D){const g=geo.clone();if(face===&#x27;z&#x27;)g.translate(s,0,D/2);else{g.rotateY(Math.PI/2);g.translate(W/2,0,s)}list.push(g)}
+
+/* ================= city ================= */
+const TREES=[],PARKED=[];
+const CAR_COL=[&#x27;#eef0f6&#x27;,&#x27;#eef0f6&#x27;,&#x27;#b9bfd0&#x27;,&#x27;#8e97b4&#x27;,&#x27;#4f5f93&#x27;,&#x27;#d8b04a&#x27;,&#x27;#97a35c&#x27;,&#x27;#eef0f6&#x27;,&#x27;#6e7894&#x27;];
+const BP=32,N=5,AZ=40*Math.PI/180,FH=2.4;
+const tree=(x,z,s=1)=&gt;TREES.push([x,z,s*rr(.85,1.15),rnd()]);
+function roof(x,top,z,w,d,o={}){
+ wbox(&#x27;roof&#x27;,w,.12,d,x,top,z,8,8);
+ wbox(&#x27;trim&#x27;,w+.2,.55,.3,x,top,z-d/2+.05);wbox(&#x27;trim&#x27;,w+.2,.55,.3,x,top,z+d/2-.05);wbox(&#x27;trim&#x27;,.3,.55,d-.5,x-w/2+.05,top,z);wbox(&#x27;trim&#x27;,.3,.55,d-.5,x+w/2-.05,top,z);
+ if(o.sky){const along=w&gt;=d,len=along?w:d;for(let t=-len/2+2.5;t&lt;len/2-2;t+=3.4){along?wbox(&#x27;sky&#x27;,1.4,.2,1,x+t,top+.12,z+(d&gt;7?-d/4:0)):wbox(&#x27;sky&#x27;,1,.2,1.4,x+(w&gt;7?-w/4:0),top+.12,z+t);if(d&gt;7&amp;&amp;along)wbox(&#x27;sky&#x27;,1.4,.2,1,x+t,top+.12,z+d/4)}}
+ const n=o.sky?ri(0,1):ri(1,2);for(let i=0;i&lt;n;i++){const bw=rr(2,3.4),bd=rr(1.6,2.6);wbox(&#x27;box&#x27;,bw,rr(1,2.2),bd,x+rr(-w/2+bw/2+.8,w/2-bw/2-.8),top+.12,z+rr(-d/2+bd/2+.8,d/2-bd/2-.8))}
+}
+function building(x,z,w,d,floors,style,o={}){
+ floors=Math.min(floors,5);const h=floors*FH+(style===&#x27;slit&#x27;?.0:.3);
+ G.shadow.push(new THREE.PlaneGeometry(w+5,d+5).rotateX(-Math.PI/2).translate(x-.8,.2,z-.4));
+ wbox(facKey(style,x,z),w,h,d,x,.18,z,25.6,38.4,ri(0,15)/16);
+ roof(x,.18+h,z,w,d,o);
+ if(o.stairs){const sg=[];for(let k=0;k&lt;floors-1;k++)sg.push(stairStorey(FH,k%2?1:-1).translate(0,.18+k*FH,0));const m=mergeGeometries(sg);
+  const st=o.stairs===&#x27;z&#x27;?x+w/2-3:z+d/2-3;placeStair(G.stair,m,o.stairs,st,0,0);const gg=G.stair.at(-1);o.stairs===&#x27;z&#x27;?gg.translate(0,0,z+d/2):gg.translate(x+w/2,0,0)}
+}
+function parking(x,z,w,d,rot){plane(&#x27;lot&#x27;,w,d,x,.2,z);
+ for(let r=0;r&lt;2;r++)for(let i=0;i&lt;7;i++)if(rnd()&lt;.75)PARKED.push([x-w/2+1.25+i*(w-1)/7+.55,z+(r?d/2-1.8:-d/2+1.8),Math.PI/2,pick(CAR_COL)])}
+function plinth(cx,cz){wbox(&#x27;plaza&#x27;,23,.18,23,cx,0,cz,8,8)}
+const fixed={&#x27;-1,0&#x27;:&#x27;stepped&#x27;,&#x27;0,-1&#x27;:&#x27;long&#x27;,&#x27;1,-1&#x27;:&#x27;longLow&#x27;,&#x27;-1,-1&#x27;:&#x27;park&#x27;,&#x27;0,1&#x27;:&#x27;tower&#x27;,&#x27;-1,1&#x27;:&#x27;mid&#x27;,&#x27;1,0&#x27;:&#x27;lowStair&#x27;,&#x27;1,1&#x27;:&#x27;lowpark2&#x27;,&#x27;2,0&#x27;:&#x27;low&#x27;,&#x27;0,2&#x27;:&#x27;low&#x27;,&#x27;2,1&#x27;:&#x27;low&#x27;,&#x27;1,2&#x27;:&#x27;lowpark&#x27;,&#x27;2,-1&#x27;:&#x27;mid&#x27;,&#x27;-2,0&#x27;:&#x27;mid&#x27;,&#x27;-2,1&#x27;:&#x27;stepped&#x27;,&#x27;-1,2&#x27;:&#x27;mid&#x27;,&#x27;0,-2&#x27;:&#x27;long&#x27;,&#x27;-2,-1&#x27;:&#x27;park&#x27;};
+function block(i,j){
+ const cx=i*BP,cz=j*BP,dist=Math.max(Math.abs(i),Math.abs(j));plinth(cx,cz);
+ const f=i*Math.sin(AZ)+j*Math.cos(AZ),front=f&gt;.3,back=f&lt;-.3;
+ const type=fixed[`${i},${j}`]||(front&amp;&amp;dist&lt;=3?pick([&#x27;low&#x27;,&#x27;lowpark&#x27;,&#x27;low&#x27;,&#x27;park&#x27;]):back?pick([&#x27;mid&#x27;,&#x27;stepped&#x27;,&#x27;long&#x27;,&#x27;mid&#x27;,&#x27;low&#x27;]):pick([&#x27;mid&#x27;,&#x27;low&#x27;,&#x27;stepped&#x27;]));
+ const tall=1;
+ if(type===&#x27;stepped&#x27;){building(cx-3,cz-3,15,14,4,&#x27;band&#x27;,{stairs:&#x27;z&#x27;});building(cx+5.5,cz+4,9,12,3,&#x27;band&#x27;);building(cx-4,cz+7,12,6,2,&#x27;curtain&#x27;,{sky:true});tree(cx+9.5,cz-9.5)}
+ else if(type===&#x27;mid&#x27;){building(cx,cz-2,18,13,ri(3,4),pick([&#x27;band&#x27;,&#x27;band&#x27;,&#x27;curtain&#x27;]),{stairs:rnd()&lt;.5?&#x27;x&#x27;:0});building(cx-2,cz+7.5,14,5,2,&#x27;band&#x27;,{sky:true})}
+ else if(type===&#x27;long&#x27;){building(cx,cz,21,12,3,&#x27;slit&#x27;);wbox(&#x27;trim&#x27;,21.4,1,12.4,cx,.18+3*FH,cz);building(cx+3,cz+.5,13,7,1,&#x27;slit&#x27;,{})}
+ else if(type===&#x27;tower&#x27;){building(cx-1,cz+1,16,14,5,&#x27;curtain&#x27;,{stairs:&#x27;x&#x27;});building(cx+6,cz-7,8,7,3,&#x27;band&#x27;)}
+ else if(type===&#x27;longLow&#x27;){building(cx,cz-3.5,20,10,2,&#x27;slit&#x27;);building(cx,cz+6,18,6,2,&#x27;band&#x27;,{sky:true})}
+ else if(type===&#x27;lowStair&#x27;){building(cx-1,cz-4,17,10,3,&#x27;band&#x27;,{stairs:&#x27;x&#x27;});building(cx+2,cz+6,14,6,2,&#x27;band&#x27;,{sky:true});tree(cx-8,cz+7,.9)}
+ else if(type===&#x27;low&#x27;){building(cx,cz-5,19,8,ri(2,3),pick([&#x27;band&#x27;,&#x27;curtain&#x27;]),{sky:true});building(cx,cz+5.5,19,7,2,&#x27;band&#x27;,{sky:true})}
+ else if(type===&#x27;lowpark&#x27;){building(cx,cz-5,19,9,3,&#x27;band&#x27;,{sky:true,stairs:rnd()&lt;.5?&#x27;x&#x27;:0});parking(cx,cz+5,18,8)}
+ else if(type===&#x27;lowpark2&#x27;){parking(cx,cz-5,18,8);building(cx,cz+5.5,19,8,2,&#x27;band&#x27;,{sky:true})}
+ else if(type===&#x27;park&#x27;){plane(&#x27;grass&#x27;,20,20,cx,.2,cz);for(let k=0;k&lt;12;k++)tree(cx+rr(-8,8),cz+rr(-8,8),rr(.9,1.25))}
+ if(dist&lt;=3)for(let t=-9;t&lt;=9;t+=4.5){if(rnd()&lt;.55)tree(cx+t,cz+10.8,.85);if(rnd()&lt;.55)tree(cx+10.8,cz+t,.85);if(rnd()&lt;.35)tree(cx+t,cz-10.8,.85);if(rnd()&lt;.35)tree(cx-10.8,cz+t,.85)}
+}
+for(let i=-N;i&lt;=N;i++)for(let j=-N;j&lt;=N;j++){if(!i&amp;&amp;!j){plinth(0,0);continue}block(i,j)}
+
+/* ground */
+{const g=new THREE.PlaneGeometry(900,900);g.rotateX(-Math.PI/2);const p=g.attributes.position,uv=g.attributes.uv;
+ for(let i=0;i&lt;p.count;i++)uv.setXY(i,(p.getX(i)+16)/32,(p.getZ(i)+16)/32);
+ const m=new THREE.Mesh(g,std({map:TX.tile,roughness:.92}));m.receiveShadow=true;scene.add(m)}
+
+/* ================= Finance AI Office (W along x, D along z) ================= */
+const OW=14,OD=20,OX=-2,OZ=0,LH=3.2,Y0=.18+LH;
+const OFF=new THREE.Group();OFF.position.set(OX,0,OZ);scene.add(OFF);
+/* office palette: white and warm grey structure, restrained Supervity blue accents */
+const SV_BLUE=&#x27;#141A42&#x27;;
+const navy=new THREE.MeshStandardMaterial({color:&#x27;#f1f0ec&#x27;,roughness:.55});const accentM=new THREE.MeshStandardMaterial({color:SV_BLUE,roughness:.4,metalness:.1});
+const slabM=new THREE.MeshStandardMaterial({color:&#x27;#e6e4df&#x27;,roughness:.8});
+const finM=new THREE.MeshStandardMaterial({color:SV_BLUE,roughness:.35,metalness:.15,emissive:SV_BLUE,emissiveIntensity:.18});
+/* vertical blue fins: two flank the +x entrance, two on the +z face; each storey carries its own segment so fins travel with a floor when it slides out */
+const FINS=[[&#x27;x&#x27;,-6.7],[&#x27;x&#x27;,-1.3],[&#x27;z&#x27;,-3.2],[&#x27;z&#x27;,2.4]];
+const finGeo=(h,y)=&gt;mergeGeometries(FINS.map(([f,s])=&gt;f===&#x27;x&#x27;?fbox(.3,h,.42,OW/2+.24,y,s):fbox(.42,h,.3,s,y,OD/2+.24)));
+const stairM=new THREE.MeshStandardMaterial({color:&#x27;#d3d7e2&#x27;,roughness:.45,metalness:.25});
+const mesh=(geo,mat,par=OFF)=&gt;{const m=new THREE.Mesh(geo,mat);m.castShadow=m.receiveShadow=true;par.add(m);return m};
+const fbox=(w,h,d,x,y,z,su,sv)=&gt;wbox(null,w,h,d,x,y,z,su,sv);
+const stZ=OW/2-5,stX=OD/2-5.5;
+
+/* plaza details */
+G.shadow.push(new THREE.PlaneGeometry(OW+6,OD+6).rotateX(-Math.PI/2).translate(OX-1,.2,OZ-.6));
+planterRow();
+function planterRow(){}
+const loopPts=[];for(let z=-9;z&lt;=10.5;z+=1.3)loopPts.push([OX+OW/2+5.8,z,Math.PI/2]);for(let x=OX-6;x&lt;OX+OW/2+5;x+=1.3)loopPts.push([x,OZ+OD/2+1.4,0]);
+tree(OX+OW/2+8.8,-9,1);tree(OX+OW/2+8.8,-4,1);tree(OX-6,OZ+OD/2+2.8,.95);tree(OX+OW/2+8.8,8,1);
+
+/* lobby (static) */
+{const lob=new THREE.MeshStandardMaterial({map:TX.lobby.map,emissiveMap:TX.lobby.emi,emissive:&#x27;#ffffff&#x27;,emissiveIntensity:.85,roughness:.3});
+ const sides=fbox(OW-.6,LH,OD-.6,0,.18,0,16,LH);mesh(sides,[lob,lob,slabM,slabM,lob,lob]);
+ const cols=[];for(const[x,z]of[[OW/2-.35,OD/2-.35],[-OW/2+.35,OD/2-.35],[OW/2-.35,-OD/2+.35],[-OW/2+.35,-OD/2+.35]])cols.push(fbox(.7,LH,.7,x,.18,z));
+ for(let k=-1;k&lt;=1;k++)cols.push(fbox(.5,LH,.5,OW/2-.35,.18,k*5.5),fbox(.5,LH,.5,k*4.5,.18,OD/2-.35));
+ mesh(mergeGeometries(cols),navy);
+ /* entrance canopy on the +x face */
+ mesh(new THREE.BoxGeometry(2.2,.28,5.4).translate(OW/2+.9,LH-.1,-4),accentM);
+ mesh(finGeo(LH,.18),finM);
+ const dl=new THREE.Mesh(new THREE.PlaneGeometry(1.6,4.6).rotateX(Math.PI/2).translate(OW/2+.9,LH-.25,-4),new THREE.MeshBasicMaterial({color:&#x27;#ffe2ad&#x27;}));OFF.add(dl);
+ const pot=new THREE.MeshStandardMaterial({color:&#x27;#8a90a8&#x27;,roughness:.7}),shrub=new THREE.MeshStandardMaterial({color:&#x27;#5f7d55&#x27;,flatShading:true});
+ for(const z of[-7.3,-.7]){mesh(new THREE.CylinderGeometry(.45,.38,.8,14).translate(OW/2+.9,.58,z),pot);mesh(new THREE.IcosahedronGeometry(.55,1).scale(1,1.3,1).translate(OW/2+.9,1.55,z),shrub)}
+}
+
+/* six interactive storeys, bottom = 01 Accounts Payable */
+const floors=[],pickables=[];const OUT=new THREE.Vector3(Math.sin(AZ),0,Math.cos(AZ));
+for(let k=0;k&lt;6;k++){
+ const g=new THREE.Group();g.position.y=Y0+k*FH;OFF.add(g);
+ const glass=new THREE.MeshStandardMaterial({map:TX.office.map,emissiveMap:TX.office.emi,emissive:&#x27;#ffffff&#x27;,emissiveIntensity:.32,roughness:.28,metalness:.05});
+ const body=mesh(fbox(OW,FH,OD,0,0,0,16,FH),[glass,glass,slabM,slabM,glass,glass],g);
+ const tr=[fbox(OW+.12,.16,OD+.12,0,0,0),fbox(.42,FH,.42,OW/2-.15,0,OD/2-.15),fbox(.42,FH,.42,-OW/2+.15,0,OD/2-.15),fbox(.42,FH,.42,OW/2-.15,0,-OD/2+.15),fbox(.42,FH,.42,-OW/2+.15,0,-OD/2+.15)];
+ mesh(mergeGeometries(tr),navy,g);
+ mesh(finGeo(FH,0),finM,g);
+ body.userData.f=k;pickables.push(body);
+ const anc=new THREE.Object3D();anc.position.set(OW/2,FH*.55,-OD/2);g.add(anc);
+ floors.push({g,glass,anc,off:0,glow:.32});
+}
+/* roof with parapet + railing + vent */
+const YR=Y0+6*FH;
+{mesh(fbox(OW+.3,.3,OD+.3,0,YR,0),navy);
+ /* blue cornice ring, open in the middle so the roof stays light grey */
+ mesh(mergeGeometries([fbox(OW+.56,.62,.36,0,YR-.12,OD/2+.1),fbox(OW+.56,.62,.36,0,YR-.12,-OD/2-.1),fbox(.36,.62,OD+.2,OW/2+.1,YR-.12,0),fbox(.36,.62,OD+.2,-OW/2-.1,YR-.12,0)]),accentM);
+ mesh(fbox(OW-.4,.06,OD-.4,0,YR+.3,0,8,8),new THREE.MeshStandardMaterial({map:TX.roof,roughness:.9}));
+ const par=[fbox(OW+.3,.6,.4,0,YR+.3,OD/2-.05),fbox(OW+.3,.6,.4,0,YR+.3,-OD/2+.05),fbox(.4,.6,OD-.5,OW/2-.05,YR+.3,0),fbox(.4,.6,OD-.5,-OW/2+.05,YR+.3,0)];
+ mesh(mergeGeometries(par),new THREE.MeshStandardMaterial({color:&#x27;#c9ccd9&#x27;,roughness:.7}));
+ const rl=[],ry=YR+.9,rh=.75;
+ for(let x=-OW/2;x&lt;=OW/2+.01;x+=1.4){rl.push(fbox(.06,rh,.06,x,ry,OD/2),fbox(.06,rh,.06,x,ry,-OD/2))}
+ for(let z=-OD/2;z&lt;=OD/2+.01;z+=1.4){rl.push(fbox(.06,rh,.06,OW/2,ry,z),fbox(.06,rh,.06,-OW/2,ry,z))}
+ rl.push(fbox(OW,.07,.07,0,ry+rh,OD/2),fbox(OW,.07,.07,0,ry+rh,-OD/2),fbox(.07,.07,OD,OW/2,ry+rh,0),fbox(.07,.07,OD,-OW/2,ry+rh,0),fbox(OW,.04,.04,0,ry+rh*.5,OD/2),fbox(.04,.04,OD,OW/2,ry+rh*.5,0));
+ mesh(mergeGeometries(rl),stairM);
+ const vent=new THREE.MeshStandardMaterial({color:&#x27;#c2c6d4&#x27;,roughness:.6});
+ mesh(fbox(1.4,.5,4.8,-1.5,YR+.36,1),vent);mesh(fbox(1.1,.18,4.4,-1.5,YR+.86,1),vent);
+ for(let k=0;k&lt;5;k++)mesh(fbox(1.2,.04,.1,-1.5,YR+1.04,-.8+k*.9),accentM);
+}
+const pinAnc=new THREE.Object3D();pinAnc.position.set(0,YR+1.2,0);OFF.add(pinAnc);
+
+/* merge city geometry */
+for(const k in G){if(!G[k].length)continue;const m=new THREE.Mesh(mergeGeometries(G[k]),MAT[k]);
+ m.receiveShadow=true;m.castShadow=![&#x27;plaza&#x27;,&#x27;lot&#x27;,&#x27;grass&#x27;,&#x27;shadow&#x27;,&#x27;roof&#x27;].includes(k);scene.add(m)}
+
+/* ================= instanced props ================= */
+const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(),_v=new THREE.Vector3(),_s=new THREE.Vector3(),_c=new THREE.Color();
+const TREE_COL=[&#x27;#5f9a45&#x27;,&#x27;#6aa64e&#x27;,&#x27;#558f3f&#x27;,&#x27;#78b05a&#x27;,&#x27;#649d4a&#x27;];
+const crown=mergeGeometries([new THREE.IcosahedronGeometry(1.15,1).translate(0,2.9,0),new THREE.IcosahedronGeometry(.85,1).translate(.55,2.45,.25),new THREE.IcosahedronGeometry(.8,1).translate(-.5,2.55,-.3),new THREE.IcosahedronGeometry(.75,1).translate(.1,3.55,.1)]);
+const trunk=new THREE.CylinderGeometry(.1,.15,2,6).translate(0,1.1,0);
+function inst(geo,mat,list,fn,cast=true){const m=new THREE.InstancedMesh(geo,mat,list.length);list.forEach((a,i)=&gt;fn(m,a,i));m.castShadow=cast;m.receiveShadow=true;scene.add(m);if(m.instanceColor)m.instanceColor.needsUpdate=true;return m}
+const setT=(m,[x,z,s,r],i,col)=&gt;{_m.compose(_v.set(x,.18,z),_q.setFromEuler(_e.set(0,r*6,0)),_s.set(s,s,s));m.setMatrixAt(i,_m);if(col)m.setColorAt(i,_c.set(TREE_COL[Math.floor(r*5)]))};
+inst(crown,std({flatShading:true,roughness:.95},true),TREES,(m,a,i)=&gt;setT(m,a,i,1));
+inst(trunk,std({color:&#x27;#5f5550&#x27;}),TREES,(m,a,i)=&gt;setT(m,a,i));
+/* plaza loop fence */
+inst(new THREE.TorusGeometry(.42,.035,5,12,Math.PI),std({color:&#x27;#e6e8f0&#x27;,roughness:.5}),loopPts,(m,[x,z,r],i)=&gt;{_m.compose(_v.set(x,.18,z),_q.setFromEuler(_e.set(0,r,0)),_s.set(1,1,1));m.setMatrixAt(i,_m)},false);
+
+/* cars */
+const MOV=[],L=BP*N+16;
+for(let k=-3;k&lt;=2;k++){const c=16+BP*k;for(const ax of[&#x27;x&#x27;,&#x27;z&#x27;])for(const lane of[-3.3,-1.1,1.1,3.3]){const n=ri(0,2);for(let q=0;q&lt;n;q++)MOV.push({ax,c:c+lane,dir:lane&gt;0?1:-1,sp:rr(6,11),p:rr(-L,L),col:pick(CAR_COL)})}}
+const NC=PARKED.length+MOV.length;
+const carB=new THREE.InstancedMesh(mergeGeometries([new THREE.BoxGeometry(2.3,.5,1.02).translate(0,.42,0),new THREE.BoxGeometry(2.1,.12,.96).translate(.05,.7,0)]),std({roughness:.35,metalness:.2}),NC);
+const carC=new THREE.InstancedMesh(new THREE.BoxGeometry(1.25,.4,.9).translate(-.1,.95,0),std({color:&#x27;#26304f&#x27;,roughness:.15,metalness:.4}),NC);
+const wg=[];for(const x of[-.72,.72])for(const z of[-.46,.46])wg.push(new THREE.CylinderGeometry(.21,.21,.14,10).rotateX(Math.PI/2).translate(x,.21,z));
+const carW=new THREE.InstancedMesh(mergeGeometries(wg),std({color:&#x27;#1d2133&#x27;}),NC);
+[carB,carC,carW].forEach(m=&gt;{m.castShadow=true;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(m)});
+const setCar=(i,x,z,ry,y=0)=&gt;{_m.compose(_v.set(x,y,z),_q.setFromEuler(_e.set(0,ry,0)),_s.set(1,1,1));carB.setMatrixAt(i,_m);carC.setMatrixAt(i,_m);carW.setMatrixAt(i,_m)};
+PARKED.forEach(([x,z,r,c],i)=&gt;{setCar(i,x,z,r,.2);carB.setColorAt(i,_c.set(c))});
+MOV.forEach((c,k)=&gt;carB.setColorAt(PARKED.length+k,_c.set(c.col)));carB.instanceColor.needsUpdate=true;
+function moveCars(dt){MOV.forEach((c,k)=&gt;{c.p+=c.dir*c.sp*dt;if(c.p&gt;L)c.p=-L;if(c.p&lt;-L)c.p=L;
+ c.ax===&#x27;x&#x27;?setCar(PARKED.length+k,c.p,c.c,c.dir&gt;0?0:Math.PI):setCar(PARKED.length+k,c.c,c.p,c.dir&gt;0?-Math.PI/2:Math.PI/2)});
+ carB.instanceMatrix.needsUpdate=carC.instanceMatrix.needsUpdate=carW.instanceMatrix.needsUpdate=true}
+moveCars(0);
+
+/* ================= overlay + card ================= */
+const TG=document.getElementById(&#x27;tags&#x27;),OV=document.getElementById(&#x27;ov&#x27;),PIN=document.getElementById(&#x27;pin&#x27;);
+const tags=[],lines=[];
+for(let k=5;k&gt;=0;k--){const d=D[k],delay=((5-k)*.07)+&#x27;s&#x27;;
+ const w=document.createElement(&#x27;div&#x27;);w.className=&#x27;tg&#x27;;w.style.setProperty(&#x27;--d&#x27;,delay);
+ w.innerHTML=`&lt;div class=&quot;tgi&quot;&gt;&lt;button class=&quot;tag&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot; data-i=&quot;${k}&quot;&gt;&lt;b&gt;${d.n}&lt;/b&gt;${d.name}&lt;/button&gt;&lt;/div&gt;`;
+ TG.appendChild(w);tags[k]={w,tgi:w.querySelector(&#x27;.tgi&#x27;),btn:w.querySelector(&#x27;.tag&#x27;)};
+ const l=document.createElement(&#x27;div&#x27;);l.className=&#x27;ln&#x27;;l.style.setProperty(&#x27;--d&#x27;,delay);OV.appendChild(l);lines[k]=l}
+const pinInner=PIN.querySelector(&#x27;.pin-i&#x27;);
+const CARD=document.getElementById(&#x27;card&#x27;),DX=document.getElementById(&#x27;dx&#x27;);
+const shield=&#x27;&lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M8 1.5 13.5 3.5v4.2c0 3.3-2.3 5.7-5.5 6.8-3.2-1.1-5.5-3.5-5.5-6.8V3.5L8 1.5Z&quot; stroke=&quot;#141A42&quot; stroke-width=&quot;1.3&quot;/&gt;&lt;path d=&quot;m5.6 8 1.7 1.7 3.2-3.4&quot; stroke=&quot;#f26a1b&quot; stroke-width=&quot;1.4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;&#x27;;
+function fillCard(i){const d=D[i];
+ DX.innerHTML=`&lt;div class=&quot;eb&quot;&gt;&lt;span class=&quot;sq&quot;&gt;&lt;/span&gt;${d.n} / ${d.name}&lt;/div&gt;&lt;h3&gt;${d.h}&lt;/h3&gt;&lt;p class=&quot;bd&quot;&gt;${d.b}&lt;/p&gt;
+  &lt;div class=&quot;chips&quot;&gt;${d.c.map(c=&gt;`&lt;span&gt;${c}&lt;/span&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;
+  &lt;p class=&quot;dd&quot;&gt;&lt;strong&gt;AI Employee delivers:&lt;/strong&gt; ${d.dl}&lt;/p&gt;&lt;p class=&quot;dd&quot;&gt;&lt;strong&gt;Your team decides:&lt;/strong&gt; ${d.dc}&lt;/p&gt;
+  &lt;a class=&quot;cta&quot; href=&quot;#&quot;&gt;${d.cta}&lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;&lt;/a&gt;&lt;div class=&quot;gov&quot;&gt;${shield}${GOV}&lt;/div&gt;`}
+let active=-1,hov3=-1,hovT=-1,hovI=-1,swapT,focused=false,visible=true;
+function syncHover(){const h=hovT&gt;=0?hovT:hov3;if(h===hovI)return;
+ if(hovI&gt;=0){tags[hovI].btn.classList.remove(&#x27;hov&#x27;);lines[hovI].classList.remove(&#x27;hov&#x27;)}
+ hovI=h;if(h&gt;=0){tags[h].btn.classList.add(&#x27;hov&#x27;);lines[h].classList.add(&#x27;hov&#x27;)}HOST.classList.toggle(&#x27;hot&#x27;,hov3&gt;=0)}
+function setActive(i){active=i;tags.forEach((t,k)=&gt;{t.btn.classList.toggle(&#x27;on&#x27;,k===i);t.btn.setAttribute(&#x27;aria-pressed&#x27;,k===i)});lines.forEach((l,k)=&gt;l.classList.toggle(&#x27;on&#x27;,k===i))}
+function openFloor(i){if(i===active){close();return}
+ const was=CARD.classList.contains(&#x27;open&#x27;);setActive(i);
+ if(was&amp;&amp;!RM){DX.classList.add(&#x27;swap&#x27;);clearTimeout(swapT);swapT=setTimeout(()=&gt;{fillCard(i);DX.classList.remove(&#x27;swap&#x27;)},200)}else{fillCard(i);CARD.classList.add(&#x27;open&#x27;)}}
+function close(){setActive(-1);CARD.classList.remove(&#x27;open&#x27;)}
+TG.addEventListener(&#x27;pointerover&#x27;,e=&gt;{const b=e.target.closest(&#x27;.tag&#x27;);hovT=b?+b.dataset.i:-1;syncHover()});
+TG.addEventListener(&#x27;pointerout&#x27;,e=&gt;{if(!e.relatedTarget||!e.relatedTarget.closest||!e.relatedTarget.closest(&#x27;.tag&#x27;)){hovT=-1;syncHover()}});
+TG.addEventListener(&#x27;click&#x27;,e=&gt;{const b=e.target.closest(&#x27;.tag&#x27;);if(b)openFloor(+b.dataset.i)});
+document.getElementById(&#x27;x&#x27;).addEventListener(&#x27;click&#x27;,close);
+addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;Escape&#x27;)close()});
+
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let ptrDirty=false,ptrIn=false,px=0,py=0,cx=0,cy=0;
+const cv=renderer.domElement;
+const setNdc=e=&gt;{const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);return r};
+cv.addEventListener(&#x27;pointermove&#x27;,e=&gt;{const r=setNdc(e);ptrIn=true;ptrDirty=true;if(!mob()&amp;&amp;!RM){px=(e.clientX-r.left)/r.width-.5;py=(e.clientY-r.top)/r.height-.5}});
+cv.addEventListener(&#x27;pointerleave&#x27;,()=&gt;{ptrIn=false;ptrDirty=true;px=py=0});
+const pickAt=()=&gt;{ray.setFromCamera(ndc,camera);const h=ray.intersectObjects(pickables,false)[0];return h?h.object.userData.f:-1};
+cv.addEventListener(&#x27;click&#x27;,e=&gt;{if(!focused)return;setNdc(e);const f=pickAt();if(f&gt;=0)openFloor(f)});
+
+/* ================= camera ================= */
+let W=1,H=1;const cam={D:160,el:36,az:46,ty:5},tgt={...cam},TV=new THREE.Vector3();
+const TAN=Math.tan(15*Math.PI/180)*2;
+function frameFor(){const a=W/H,m=mob();
+ const D=m?Math.max(80,38/(TAN*a)):Math.max(72,72/(TAN*a));
+ Object.assign(tgt,{D,el:26,az:40,ty:m?10:10.6});Object.assign(AER,{D:D*2.3,el:44,az:76,ty:4})}
+/* spatial landing: starts at a raised three-quarter view (not top-down), then glides lower and round onto the office */
+const AER={D:220,el:44,az:76,ty:4};
+let targetP=RM?1:0,finP=RM?1:0;
+const ease=x=&gt;x&lt;.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const smooth=(a,b,v)=&gt;{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)};
+addEventListener(&#x27;message&#x27;,e=&gt;{if(e.data&amp;&amp;e.data.type===&#x27;sv-fin-progress&#x27;){targetP=Math.max(0,Math.min(1,+e.data.p||0))}});
+let tagW=330;const measureTags=()=&gt;{tagW=Math.max(...tags.map(t=&gt;t.btn.offsetWidth||320))};
+function resize(){W=HOST.clientWidth;H=HOST.clientHeight;renderer.setSize(W,H,false);composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(W,H);camera.aspect=W/H;
+ if(mob())camera.clearViewOffset();else camera.setViewOffset(W,H,W*.015,0,W,H);camera.updateProjectionMatrix();frameFor();measureTags()}
+new ResizeObserver(resize).observe(HOST);
+function placeCamera(){const el=(cam.el-cy*2.4)*Math.PI/180,az=(cam.az+cx*4)*Math.PI/180;
+ TV.set(OX,cam.ty,OZ);camera.position.set(TV.x+cam.D*Math.cos(el)*Math.sin(az),TV.y+cam.D*Math.sin(el),TV.z+cam.D*Math.cos(el)*Math.cos(az));camera.lookAt(TV);
+ scene.fog.near=cam.D*1.25;scene.fog.far=cam.D*4.2}
+
+/* ================= loop ================= */
+const clock=new THREE.Clock();let t=0;const P3=new THREE.Vector3();
+const toScreen=o=&gt;{o.getWorldPosition(P3).project(camera);return[(P3.x+1)/2*W,(1-P3.y)/2*H]};
+function overlay(){const p=toScreen(pinAnc);PIN.style.transform=`translate(${p[0]}px,${p[1]}px)`;if(mob())return;
+ const pts=floors.map(f=&gt;toScreen(f.anc));const mx=Math.max(...pts.map(q=&gt;q[0]));let col=Math.max(mx+44,Math.min(mx+76,W-tagW-20));
+ for(let i=0;i&lt;6;i++){const[x,y]=pts[i];tags[i].w.style.transform=`translate(${col}px,${y}px)`;lines[i].style.transform=`translate(${x}px,${y}px)`;lines[i].style.width=Math.max(0,col-x-8)+&#x27;px&#x27;}}
+function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05);if(!visible)return;t+=dt;TIME.value=t;
+ const k2=1-Math.exp(-dt*7);
+ finP=RM?1:finP+(targetP-finP)*(1-Math.exp(-dt*5.2));
+ if(!RM&amp;&amp;Math.abs(targetP-finP)&lt;.0005)finP=targetP;
+ const e=ease(finP);
+ for(const key of[&#x27;D&#x27;,&#x27;el&#x27;,&#x27;az&#x27;,&#x27;ty&#x27;])cam[key]=AER[key]+(tgt[key]-AER[key])*e;
+ focused=finP&gt;.72;
+ if(finP&lt;.3&amp;&amp;active&gt;=0)close();
+ if(finP&lt;.5&amp;&amp;hov3&gt;=0){hov3=-1;syncHover()}
+ const cardP=RM?1:smooth(.10,.36,finP);
+ CARD.style.opacity=cardP.toFixed(3);
+ CARD.style.transform=`translate3d(0,${((1-cardP)*28).toFixed(1)}px,0)`;
+ CARD.style.pointerEvents=cardP&gt;.4?&#x27;auto&#x27;:&#x27;none&#x27;;
+ const pinP=RM?1:smooth(.68,.88,finP);
+ PIN.style.opacity=pinP.toFixed(3);
+ if(pinInner)pinInner.style.transform=`translate(-50%,${((1-pinP)*-16).toFixed(1)}px)`;
+ const isMob=mob();
+ for(let k=0;k&lt;6;k++){
+  const st=(5-k)*.025,tP=RM?1:smooth(.72+st,.86+st,finP),lP=RM?1:smooth(.76+st,.90+st,finP);
+  tags[k].tgi.style.opacity=tP.toFixed(3);
+  tags[k].tgi.style.transform=isMob?&#x27;none&#x27;:`translate(${((1-tP)*16).toFixed(1)}px,-50%)`;
+  tags[k].btn.style.pointerEvents=tP&gt;.5?&#x27;auto&#x27;:&#x27;none&#x27;;
+  lines[k].style.opacity=lP.toFixed(3);
+ }
+ cx+=(px-cx)*k2*.5;cy+=(py-cy)*k2*.5;MUTE.value+=((finP&gt;.82?.1:0)-MUTE.value)*(1-Math.exp(-dt*2.5));placeCamera();
+ if(ptrDirty&amp;&amp;focused){ptrDirty=false;hov3=ptrIn?pickAt():-1;syncHover()}
+ floors.forEach((f,i)=&gt;{const on=i===active,h=i===hovI;
+  const to=on?1.9:h?.5:0;f.off+=(to-f.off)*k2;f.g.position.set(OUT.x*f.off,Y0+i*FH,OUT.z*f.off);
+  const gl=on?1.25+.06*Math.sin(t*2.2):h?.62:.32+.04*Math.sin(t*.6+i);f.glow+=(gl-f.glow)*k2;f.glass.emissiveIntensity=f.glow});
+ for(const k in FAC)MAT[k].emissiveIntensity=.6+.08*Math.sin(t*.35+(FAC[k].kind===&#x27;curtain&#x27;?2:0));
+ sun.position.x=62+4*Math.sin(t*.04);
+ if(!RM)moveCars(dt);
+ composer.render();overlay()}
+resize();Object.assign(cam,AER);placeCamera();loop();
+new IntersectionObserver(es=&gt;{for(const e of es){visible=e.isIntersecting;if(visible)measureTags()}},{threshold:[0]}).observe(SEC);
+parent.postMessage({type:&#x27;sv-fin-ready&#x27;},&#x27;*&#x27;);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+  <div class="fin-hint" id="fin-hint" aria-hidden="true">Scroll to explore the Finance AI Office</div>
+  </div>
+</section>
+
+<!-- ENTERPRISE -->
+<section class="v-sec" aria-labelledby="ent-h">
+  <h2 class="v-h2 v-c rv" id="ent-h">Freedom to Choose. <em>Built for Enterprise.</em></h2>
+  <div class="v-ent"><div><div class="rv" style="transition-delay:0.0s"><span class="v-eb">01 / Deployment</span><h3>Runs in Your Cloud, or Ours.</h3><p>Choose managed SaaS or deploy within your own enterprise infrastructure.</p><div class=v-chips><span>Managed SaaS</span><span>Customer Cloud</span><span>Sovereign Deployment</span></div></div><div class="rv" style="transition-delay:0.08s"><span class="v-eb">02 / Security</span><h3>Enterprise Security, Built In.</h3><p>Protect business data with audited security controls, encryption, and enterprise access management.</p><div class=v-badges><img src="assets/embedded-04.png" alt="SOC 2 Type 2"><img src="assets/embedded-05.png" alt="ISO 27001"><img src="assets/embedded-06.png" alt="HIPAA"><img src="assets/embedded-07.png" alt="FedRAMP"></div></div><div class="rv" style="transition-delay:0.16s"><span class="v-eb">03 / Accountability</span><h3>Every Action on the Record.</h3><p>Trace AI decisions back to their source data, applicable policies, and approvals.</p><div class=v-chips><span>Replayable Audit Trails</span><span>Policy History</span><span>Approval Records</span></div></div><div class="rv" style="transition-delay:0.24s"><span class="v-eb">04 / Enterprise Integration</span><h3>Works With What You Already Own.</h3><p>Connect existing business systems and use supported AI providers through your enterprise agreements.</p><div class=v-chips><span>SAP Clean Core</span><span>APIs &amp; Webhooks</span><span>Multi-Model Support</span><span>Bring Your Own LLM</span></div></div></div></div>
+</section>
+
+<!-- ROI -->
+<section class="v-sec" style="padding-top:0" aria-labelledby="roi-h">
+  <div class="v-w">
+    <h2 class="v-h2 v-c rv" id="roi-h">Results Backed by <em>Our Commitment</em></h2>
+    <p class="v-lead v-c rv">Clear milestones for AI-first operations, backed by our commitment to keep delivering until the agreed goals are met.</p>
+    <div class="v-chart rv">
+      <div class="v-leg"><span><i style="background:#4F5FE0"></i>AI Employees</span><span><i style="background:#EBEEFB;box-shadow:inset 0 0 0 1px #CCD3E5"></i>Human-governed</span></div>
+      <div class="v-plot" id="plot">
+        <span class="v-y" style="top:36px">100%</span><span class="v-y" style="top:calc(36px + (100% - 36px)/2)">50%</span><span class="v-y" style="top:100%">0%</span>
+        <div class="v-col"><b class="v-colh">By month 3</b><div class="v-track"><div class="v-bar" style="--h:30%;--d:0.2s"><strong><span data-to="30" data-d="0.2">0</span>%</strong><small>AI-first</small></div></div></div><div class="v-col"><b class="v-colh">By month 6</b><div class="v-track"><div class="v-bar" style="--h:60%;--d:0.65s"><strong><span data-to="60" data-d="0.65">0</span>%</strong><small>AI-first</small></div></div></div><div class="v-col last"><b class="v-colh">By month 12</b><div class="v-track"><div class="v-bar" style="--h:82%;--d:1.1s"><strong><span data-to="80" data-d="1.1">0</span>%+</strong><small>AI-first</small></div></div></div>
+      </div>
+      <div class="v-x"><span>Start</span><span>3 mo</span><span><b style="font-weight:400">6 mo</b><b style="font-weight:400">12 mo</b></span></div>
+    </div>
+    <div class="v-roi-foot">
+      <p class="v-note" style="margin:0">If we miss an agreed milestone, our Forward Deployed AI Engineers keep delivering at no extra engineering cost, subject to agreed terms.</p>
+      <a class="v-btn" href="#">Explore Our ROI Assurance →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROVEN IN PRACTICE + LATEST -->
+<section class="v-sec v-prov" aria-labelledby="pr-h">
+  <div class="v-w">
+    <div class="v-case" id="cases">
+      <div>
+        <h2 class="v-h2 rv" id="pr-h">Proven in <em>Practice</em></h2>
+        <div class="v-cl"><div class="v-slide on"><img src="assets/embedded-03.svg" alt="Daikin" class="v-clogo"><h3>Bringing Global Accounts Payable Into One Governed Operation.</h3><p>See how Daikin brought AI Employees into its AP operations across four countries, streamlining invoice processing, enforcing business rules, and managing exceptions.</p><div class="v-tags"><span>Global AP Operations</span><i>→</i><span>Policy-Governed Processing</span><i>→</i><span>Exception Management</span></div></div><div class="v-slide"><img src="assets/air-india-logo.svg" alt="Air India" class="v-clogo"><h3>Bringing Airline Operations Into One Governed Operation.</h3><p>See how Air India brought AI Employees into its operations, enforcing business rules and managing exceptions.</p><div class="v-tags"><span>Global Operations</span><i>→</i><span>Policy-Governed Processing</span><i>→</i><span>Exception Management</span></div></div><div class="v-slide"><img src="assets/banorte-logo.svg" alt="Banorte" class="v-clogo v-clogo--banorte"><h3>Resolving Customer Queries Faster With a Gen AI Chatbot.</h3><p>See how Banorte brought a Gen AI chatbot into customer query handling and license card extraction.</p><div class="v-tags"><span>Customer Query Handling</span><i>→</i><span>License Card OCR</span><i>→</i><span>Gen AI Chatbot</span></div></div></div>
+        <div class="v-dots"><i class="on"></i><i></i><i></i></div>
+      </div>
+      <div class="v-cr rv">
+        <div class="v-img"><div class="v-shot on" style="background-image:url(assets/embedded-08.jpg"></div><div class="v-shot" style="background-image:url(assets/embedded-09.jpg"></div><div class="v-shot" style="background-image:url(assets/embedded-10.jpg"></div><div class="v-arrows"><button type="button" data-d="-1" aria-label="Previous case">←</button><button type="button" data-d="1" aria-label="Next case">→</button></div></div>
+        <div class="v-srow"><div class="v-stats on"><div><small>RESULT ↗</small><b>90%</b><span>Reduction in invoice cycle time</span></div><div><small>RESULT ↗</small><b>75%</b><span>Straight-through processing, up from 30% in two months</span></div></div><div class="v-stats"><div class="v-soon"><span>Results for this engagement are being finalised.</span></div></div><div class="v-stats"><div><small>RESULT ↗</small><b>60%</b><span>Reduction in average query resolution time</span></div><div><small>RESULT ↗</small><b>65%</b><span>Improvement in customer satisfaction</span></div></div><a class="v-btn" href="#">Explore AI Employees</a></div>
+      </div>
+    </div>
+    <div class="v-news rv">
+      <div class="v-news-h"><span>Latest from Supervity</span><a href="#">Explore the Newsroom →</a></div>
+      <div class="v-press"><a href="#" aria-label="The Economic Times"><img src="assets/embedded-11.svg" alt="The Economic Times"></a><a href="#" aria-label="The Times of India"><img src="assets/embedded-12.svg" alt="The Times of India"></a><a href="#" aria-label="Fortune India"><img src="assets/embedded-13.png" alt="Fortune India"></a><a href="#" aria-label="Analytics India Magazine"><img src="assets/embedded-14.png" alt="Analytics India Magazine"></a><a href="#" aria-label="BusinessLine"><img src="assets/embedded-15.svg" alt="BusinessLine"></a><a href="#" aria-label="Entrepreneur"><img src="assets/embedded-16.svg" alt="Entrepreneur"></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="v-sec v-why" aria-labelledby="why-h">
+  <div class="v-w v-c">
+    <h2 class="v-h2 rv" id="why-h" >Built for More Than <span class="g">a Prompt</span></h2>
+    <p class="v-lead rv">AI tools help people get things done. Supervity AI Employees execute business operations across systems, with people in control and every action traceable.</p>
+    <a class="v-btn rv" href="#">Explore Why Supervity →</a>
+    <div class="v-cmp rv" id="cmp" style="text-align:left"><div class="h"></div><div class="h">Conversational AI</div><div class="h">AI Frameworks</div><div class="h sv">Supervity AI Employees</div><div class="k">Purpose</div><div data-l="Conversational AI">Answer, analyze, and create</div><div data-l="AI Frameworks">Build and orchestrate AI workflows</div><div class="sv" data-l="Supervity AI Employees" style="--d:0.15s">Execute defined business responsibilities</div><div class="k">How work happens</div><div data-l="Conversational AI">User-directed interactions</div><div data-l="AI Frameworks">Developer-configured workflows</div><div class="sv" data-l="Supervity AI Employees" style="--d:0.27s">AI Employees execute within business policies</div><div class="k">Cost model</div><div data-l="Conversational AI">Subscription and usage-based options</div><div data-l="AI Frameworks">Development, infrastructure, and model costs</div><div class="sv" data-l="Supervity AI Employees" style="--d:0.39s">Usage-based or fixed Enterprise subscriptions; no per-seat pricing</div><div class="k">Governance</div><div data-l="Conversational AI">Platform and workspace controls</div><div data-l="AI Frameworks">Controls configured by developers</div><div class="sv" data-l="Supervity AI Employees" style="--d:0.51s">Auto Policies before every action, with traceable audit records</div><div class="k">Business commitment</div><div data-l="Conversational AI">Product and service commitments</div><div data-l="AI Frameworks">Framework capabilities and support</div><div class="sv" data-l="Supervity AI Employees" style="--d:0.63s">Contracted AI-first milestones with ROI Assurance*</div></div>
+    <p class="v-foot-note" style="text-align:left">*ROI Assurance applies to eligible Auto Enterprise engagements, with milestones defined during the Forward Deployed AI Engineering baseline process.</p>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="v-nl" aria-labelledby="nl-h"><div class="v-w">
+  <div><h2 id="nl-h">Make AI work for you.</h2><p>Join 3,000+ leaders putting AI to work</p></div>
+  <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Subscribed ✓'">
+    <label for="nl-e" style="position:absolute;left:-9999px">Email</label>
+    <input id="nl-e" type="email" placeholder="Enter your email" required><button class="v-btn" type="submit">Subscribe</button>
+  </form>
+</div></section>
+
+<!-- CLOSING + FOOTER -->
+<div class="v-end">
+  <section class="v-close" id="close" aria-labelledby="cl-h">
+    <img class="v-ribbon" src="assets/embedded-17.png" alt="">
+    <h2 id="cl-h"><span>What</span> <span>is</span> <span>the</span> <span>next</span> <span>job</span> <span>you</span> <span>want</span> <span>AI</span> <span>to</span> <span>handle?</span> </h2>
+  </section>
+  <footer class="v-w">
+    <div class="v-foot">
+      <div class="ab"><h4>Supervity Auto</h4><p>The world's first self-correcting Work OS. Deploy AI Employees that execute real enterprise work.</p></div>
+      <div><h5>Product</h5><ul><li><a href="#">How it works</a></li><li><a href="#">Marketplace</a></li><li><a href="#">AI Employees</a></li><li><a href="#">Pricing</a></li></ul></div>
+      <div><h5>Resources</h5><ul><li><a href="#">Documentation</a></li><li><a href="#">Tutorials</a></li><li><a href="#">Release Notes</a></li></ul></div>
+      <div><h5>Company</h5><ul><li><a href="#">Support &amp; Contact</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul></div>
+    </div>
+    <p class="v-copy">© 2026 Supervity. All rights reserved.</p>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const once = (el, fn, opt = { threshold: .25 }) => { if (!el) return; const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { fn(); o.disconnect() } }, opt); o.observe(el) };
+
+  $$('.rv').forEach(el => once(el, () => el.classList.add('in'), { threshold: .15 }));
+
+  /* count-up */
+  $$('[data-count]').forEach(el => once(el, () => {
+    const to = +el.dataset.count, t0 = performance.now(), dur = reduce ? 0 : 1600;
+    const step = t => { const k = dur ? Math.min(1, (t - t0) / dur) : 1; el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step) };
+    requestAnimationFrame(step);
+  }, { threshold: .6 }));
+
+  /* keep --nav-h synced with sticky header height (banner + main nav) */
+  const headerWrap = $('.sv-unq-header-wrapper');
+  const syncNavH = () => {
+    if (headerWrap) document.documentElement.style.setProperty('--nav-h', headerWrap.offsetHeight + 'px');
+  };
+  if (headerWrap) {
+    syncNavH();
+    if (window.ResizeObserver) new ResizeObserver(syncNavH).observe(headerWrap);
+  }
+
+  /* finance office preloads early and syncs scroll progress to its sticky stage */
+  const finSec = $('#fin-sec'), finStage = $('#fin-stage'), fin = $('#fin'), finHint = $('#fin-hint');
+  if (finSec && finStage && fin) {
+    let finLoaded = false, finReady = false, lastFinP = -1;
+    const navEl = headerWrap;
+    const getFinP = () => {
+      if (reduce) return 1;
+      const navH = navEl ? navEl.getBoundingClientRect().height : 0;
+      const span = Math.max(1, finSec.offsetHeight - finStage.offsetHeight);
+      const rect = finSec.getBoundingClientRect();
+      return Math.max(0, Math.min(1, (navH - rect.top) / span));
+    };
+    const sendFinP = (force) => {
+      const p = getFinP();
+      if (finHint) finHint.classList.toggle('done', p >= 0.86);
+      if (!force && Math.abs(p - lastFinP) < 0.0005) return;
+      lastFinP = p;
+      if (fin.contentWindow) {
+        fin.contentWindow.postMessage({ type: 'sv-fin-progress', p }, '*');
+      }
+    };
+    const loadFin = () => {
+      if (finLoaded) return;
+      finLoaded = true;
+      fin.srcdoc = fin.dataset.srcdoc;
+    };
+    once(finSec, loadFin, { rootMargin: '1600px' });
+    fin.addEventListener('load', () => {
+      setTimeout(() => { if (!finReady) sendFinP(true); }, 1200);
+    });
+    window.addEventListener('message', e => {
+      if (e.source === fin.contentWindow && e.data && e.data.type === 'sv-fin-ready') {
+        finReady = true;
+        sendFinP(true);
+      }
+    });
+    let finRaf = 0;
+    const onFinScroll = () => {
+      if (!finLoaded && finSec.getBoundingClientRect().top < innerHeight * 2.5) loadFin();
+      if (finRaf) return;
+      finRaf = requestAnimationFrame(() => { finRaf = 0; sendFinP(false); });
+    };
+    window.addEventListener('scroll', onFinScroll, { passive: true });
+    window.addEventListener('resize', () => sendFinP(true), { passive: true });
+  }
+
+  /* ROI bars grow */
+  const plot = $('#plot');
+  if (plot) new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { plot.classList.add('go');
+      plot.querySelectorAll('[data-to]').forEach(n => { const to = +n.dataset.to, t0 = performance.now() + (+n.dataset.d) * 1000, dur = reduce ? 0 : 1400;
+        const step = t => { const k = dur ? Math.max(0, Math.min(1, (t - t0) / dur)) : 1; n.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step) }; requestAnimationFrame(step) }) }
+    else if (e.boundingClientRect.top > 0) plot.classList.remove('go');
+  }), { threshold: .2 }).observe(plot);
+
+  /* comparison checks pop in */
+  const cmp = $('#cmp'); once(cmp, () => cmp.classList.add('in'), { threshold: .3 });
+
+  /* closing line types in word by word */
+  const cl = $('#close'); once(cl, () => { cl.classList.add('in'); cl.querySelectorAll('h2 span').forEach((s, i) => s.style.transitionDelay = (.6 + i * .08) + 's') }, { threshold: .3 });
+
+  /* case carousel: arrows, auto-advance, pause on hover */
+  const cs = $('#cases'), sl = [...cs.querySelectorAll('.v-slide')], sh = [...cs.querySelectorAll('.v-shot')], st = [...cs.querySelectorAll('.v-stats')], dt = [...cs.querySelectorAll('.v-dots i')];
+  let ci = 0, tm;
+  const show = i => { ci = (i + sl.length) % sl.length; [sl, sh, st, dt].forEach(l => l.forEach((el, k) => el.classList.toggle('on', k === ci))); arm() };
+  const arm = () => { clearTimeout(tm); if (!reduce) tm = setTimeout(() => show(ci + 1), 7000) };
+  cs.querySelectorAll('.v-arrows button').forEach(b => b.addEventListener('click', () => show(ci + (+b.dataset.d))));
+  cs.addEventListener('mouseenter', () => clearTimeout(tm)); cs.addEventListener('mouseleave', arm); arm();
+})();
+
+/* ===== differentiators (static, no animations) ===== */
+
+(() => {
+  const sec = document.getElementById('diff');
+  if (!sec) return;
+  sec.querySelectorAll('.card').forEach(c => c.classList.add('open', 'filled'));
+
+  // ---- static halftone globe ----
+  const cv = sec.querySelector('.globe');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const pts = [];
+  for (let lat = -84; lat <= 84; lat += 3.6) {
+    const n = Math.max(8, Math.round(110 * Math.cos(lat * Math.PI / 180)));
+    for (let k = 0; k < n; k++) {
+      const lon = 360 * k / n, la = lat * Math.PI / 180, lo = lon * Math.PI / 180;
+      const v = Math.sin(lo * 2.0 + 1.1) * Math.cos(la * 2.2) + 0.7 * Math.sin(lo * 3.3 - la * 1.7);
+      if (v > 0.1) pts.push([la, lo, Math.min(1, (v - 0.1) * 1.4)]);
+    }
+  }
+  let W = 0, H = 0, dpr = 1;
+  const tilt = 20 * Math.PI / 180;
+  function draw() {
+    if (!W || !H) return;
+    const s = W / 460, cx = 250 * s, cy = 170 * s, R = 150 * s;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    const g = ctx.createRadialGradient(cx - R * .3, cy - R * .4, R * .1, cx, cy, R);
+    g.addColorStop(0, 'rgba(202,217,255,.28)'); g.addColorStop(.7, 'rgba(138,162,223,.10)'); g.addColorStop(1, 'rgba(138,162,223,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+    const rot = 0.6;
+    for (const [la, lo, w] of pts) {
+      const L = lo + rot;
+      let x = Math.cos(la) * Math.sin(L), y = Math.sin(la), z = Math.cos(la) * Math.cos(L);
+      const y2 = y * Math.cos(tilt) - z * Math.sin(tilt), z2 = y * Math.sin(tilt) + z * Math.cos(tilt);
+      if (z2 <= 0.02) continue;
+      ctx.fillStyle = `rgba(202,217,255,${(0.10 + 0.55 * z2) * (0.5 + 0.5 * w)})`;
+      ctx.beginPath(); ctx.arc(cx + R * x, cy - R * y2, (0.55 + 0.85 * z2) * s * 1.6, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  function size() {
+    dpr = Math.min(2, devicePixelRatio || 1);
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    draw();
+  }
+  new ResizeObserver(size).observe(cv); size();
+})();
+
+</script>
+
+<script type="module" src="assets/hero-animation.js"></script>
+<script>
+
+  (function () {
+    var items = document.querySelectorAll(".sv-unq-item");
+    var links = document.getElementById("svUnqLinks");
+    var burger = document.getElementById("svUnqBurger");
+    var scrim = document.getElementById("svUnqScrim");
+    var mobClose = document.getElementById("svUnqMobClose");
+
+    var isMobile = function () {
+      return window.matchMedia("(max-width: 991px)").matches;
+    };
+
+    items.forEach(function (item) {
+      var link = item.querySelector(".sv-unq-link");
+      var panel = item.querySelector(".sv-unq-panel");
+      if (!panel) return;
+
+      item.addEventListener("mouseenter", function () {
+        if (!isMobile()) item.classList.add("open");
+      });
+      item.addEventListener("mouseleave", function () {
+        if (!isMobile()) item.classList.remove("open");
+      });
+
+      link.addEventListener("click", function (e) {
+        if (isMobile()) {
+          e.preventDefault();
+          var wasOpen = item.classList.contains("open");
+
+          items.forEach(function (i) {
+            i.classList.remove("open");
+          });
+
+          if (!wasOpen) {
+            item.classList.add("open");
+
+            setTimeout(function () {
+              var headerOffset =
+                document.querySelector(".sv-unq-mob-head").offsetHeight || 50;
+              links.scrollTo({
+                top: item.offsetTop - headerOffset,
+                behavior: "smooth",
+              });
+            }, 300);
+          }
+        }
+      });
+    });
+
+    function openMenu() {
+      links.classList.add("open");
+      scrim.classList.add("show");
+      burger.classList.add("is-open");
+
+      document.documentElement.classList.add("sv-unq-lock-scroll");
+      document.body.classList.add("sv-unq-lock-scroll");
+    }
+
+    function closeMenu() {
+      links.classList.remove("open");
+      scrim.classList.remove("show");
+      burger.classList.remove("is-open");
+      items.forEach(function (i) {
+        i.classList.remove("open");
+      });
+
+      document.documentElement.classList.remove("sv-unq-lock-scroll");
+      document.body.classList.remove("sv-unq-lock-scroll");
+    }
+
+    burger.addEventListener("click", function () {
+      links.classList.contains("open") ? closeMenu() : openMenu();
+    });
+
+    mobClose.addEventListener("click", closeMenu);
+    scrim.addEventListener("click", closeMenu);
+
+    scrim.addEventListener(
+      "touchmove",
+      function (e) {
+        e.preventDefault();
+      },
+      { passive: false },
+    );
+
+    window.addEventListener("resize", function () {
+      if (!isMobile()) closeMenu();
+    });
+  })();
+
+</script>
+</body>
+</html>
