@@ -3436,9 +3436,9 @@
           --nav-h: 114px;
         }
         .aurora-banner {
-          height: 50px;
-          min-height: 50px;
-          padding: 0;
+          height: auto;
+          min-height: 56px;
+          padding: 6px 0;
         }
 
         .aurora-content {
@@ -5620,21 +5620,21 @@
         overflow: hidden;
         background:
           radial-gradient(
-            60% 120% at 6% 0%,
-            #e3e9fc 0%,
-            rgba(227, 233, 252, 0) 62%
+            70% 130% at 4% 0%,
+            #e4eafd 0%,
+            rgba(228, 234, 253, 0) 64%
           ),
           radial-gradient(
             70% 130% at 96% 0%,
-            #e7e6f8 0%,
-            rgba(231, 230, 248, 0) 60%
+            #e9e7fa 0%,
+            rgba(233, 231, 250, 0) 62%
           ),
           radial-gradient(
-            90% 120% at 50% 108%,
-            #fbeedc 0%,
-            rgba(251, 238, 220, 0) 62%
+            110% 140% at 50% 106%,
+            rgba(253, 240, 224, 0.55) 0%,
+            rgba(253, 240, 224, 0) 58%
           ),
-          linear-gradient(180deg, #eef1fb 0%, #f4f1f6 52%, #fbf4ec 100%);
+          linear-gradient(180deg, #edf1fc 0%, #f2f3f9 54%, #f9fafc 100%);
       }
       .d2f-in {
         width: min(1240px, calc(100% - 32px));
@@ -5727,10 +5727,17 @@
       .d2f-card h3 {
         margin-top: 12px;
         font:
-          500 19px/1.28 "Funnel Display",
+          500 clamp(17px, 1.32vw, 19px)/1.28 "Funnel Display",
           sans-serif;
         letter-spacing: -0.015em;
         color: #141a42;
+        text-wrap: balance;
+        min-height: 2.56em;
+      }
+      @supports not (text-wrap: balance) {
+        .d2f-card h3 {
+          text-wrap: pretty;
+        }
       }
       .d2f-card p {
         margin-top: 12px;
@@ -6250,8 +6257,8 @@
           animation: none;
         }
       }
-      /* guards: the homepage has generic .card / .card[data-c] rules that collide with these cards */
-      #sv-cap .card {
+      #sv-cap /* guards: the homepage has generic .card / .card[data-c] rules that collide with these cards */
+#sv-cap .card {
         display: block;
         perspective: none;
       }
@@ -6745,6 +6752,7 @@
           display: none;
         }
       }
+
       /* ---- imported: hero (home-page-final) ---- */
       /* Supervity AI Office hero. Scoped to .svh so it can sit inside a Webflow page. */
       .svh {
@@ -7435,104 +7443,442 @@
     </style>
 
     <style>
-      /* ---- nav, matched to the reference: glass bar, no dividers, pill CTA ---- */
+      /* ===================== navbar, matched to the reference ===================== */
+      /* transparent page-bg strip, floating white bar: logo lockup · links · CTA pill */
       .sv-unq-header-wrapper {
-        padding-top: 10px;
-        background: transparent;
+        padding: 10px 0 0;
+        background: #eef2fd;
       }
       .sv-unq-header-wrapper .aurora-banner {
         border-radius: 0;
       }
       .sv-unq-nav {
         height: 66px !important;
-        padding: 0 26px 0 44px !important;
-        background: rgba(255, 255, 255, 0.72) !important;
-        -webkit-backdrop-filter: blur(14px) saturate(1.4);
-        backdrop-filter: blur(14px) saturate(1.4);
-        border-bottom: 1px solid rgba(20, 26, 66, 0.08) !important;
-        box-shadow: 0 6px 24px -18px rgba(20, 26, 66, 0.45);
-        gap: 0;
+        padding: 0 24px 0 28px !important;
+        background: #fff !important;
+        border: 1px solid #e7e9f2 !important;
+        border-radius: 14px !important;
+        gap: 0 !important;
+        width: min(1240px, calc(100% - 32px)) !important;
+        margin: 0 auto !important;
+        box-shadow: 0 10px 30px -22px rgba(20, 26, 66, 0.5);
       }
       .sv-unq-logo {
         padding-right: 0 !important;
         border-right: 0 !important;
-        gap: 10px;
+        gap: 9px;
         text-decoration: none;
+        flex: none;
       }
       .sv-unq-logo .lg-tile {
-        height: 32px;
-        width: 32px;
+        height: 31px;
+        width: 31px;
         border-radius: 9px;
         display: block;
-        box-shadow: 0 6px 14px -8px rgba(20, 22, 28, 0.7);
       }
       .sv-unq-logo .lg-word {
         font:
-          600 19.5px/1 "Funnel Display",
+          500 20px/1 "Funnel Display",
           sans-serif;
-        letter-spacing: -0.025em;
-        color: #141a28;
+        letter-spacing: -0.03em;
+        color: #12161f;
+        white-space: nowrap;
       }
       ul.sv-unq-links {
-        margin-left: clamp(16px, 5vw, 72px) !important;
+        margin: 0 0 0 clamp(14px, 4.4vw, 64px) !important;
         flex: 1 1 auto !important;
+        align-items: center !important;
       }
       .sv-unq-item {
         border-right: 0 !important;
+        height: auto !important;
+        display: flex !important;
+        align-items: center !important;
       }
       .sv-unq-link {
-        padding: 9px 15px !important;
+        padding: 8px 12px !important;
         font:
-          500 14.5px/1 "Funnel Display",
+          500 15px/1.1 "Funnel Display",
           sans-serif !important;
         font-weight: 500 !important;
         color: #1f2547 !important;
         border-radius: 8px;
-        letter-spacing: -0.005em;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
       }
       .sv-unq-link:hover,
       .sv-unq-item.open .sv-unq-link {
-        background: rgba(20, 26, 66, 0.055) !important;
+        background: rgba(20, 26, 66, 0.05) !important;
       }
       .sv-unq-caret {
         width: 6px !important;
         height: 6px !important;
-        border-width: 1.4px !important;
+        border-width: 1.5px !important;
         border-color: #6b7393 !important;
-        margin-top: -3px;
+        margin-top: -4px;
       }
       .sv-unq-cta-wrap {
         margin-left: auto !important;
         align-items: center !important;
+        flex: none !important;
       }
       .sv-unq-nav .sv-unq-btn-dark {
-        border-radius: 999px !important;
-        height: 40px;
+        border-radius: 8px !important;
+        height: 38px;
         padding: 0 22px !important;
         font:
-          600 14px/1 "Funnel Display",
+          600 13.5px/1 "Funnel Display",
           sans-serif !important;
-        letter-spacing: -0.005em;
-        background: #1b2350 !important;
-        box-shadow: 0 10px 22px -14px rgba(20, 26, 66, 0.9);
+        letter-spacing: 0;
+        color: #e8eeff !important;
+        background: linear-gradient(
+          180deg,
+          #39406b 0%,
+          #2a2f58 52%,
+          #1b1f42 100%
+        ) !important;
+        box-shadow:
+          0 8px 18px -14px rgba(20, 22, 40, 0.95),
+          inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
       }
       .sv-unq-nav .sv-unq-btn-dark:hover {
-        background: #2b3468 !important;
+        background: linear-gradient(
+          180deg,
+          #434a78 0%,
+          #333964 52%,
+          #23284e 100%
+        ) !important;
       }
       .sv-unq-nav .sv-unq-btn-dark .sv-unq-arrow {
         display: none;
       }
+
+      /* --- keep every desktop width on the same single line ---------------------- */
+      @media (min-width: 1181px) {
+        .sv-unq-logo .lg-word {
+          display: inline;
+        }
+      }
+      @media (max-width: 1180px) {
+        .sv-unq-nav {
+          padding: 0 18px 0 20px !important;
+        }
+        ul.sv-unq-links {
+          margin-left: clamp(8px, 2.2vw, 26px) !important;
+        }
+        .sv-unq-link {
+          padding: 8px 9px !important;
+          font-size: 14px !important;
+        }
+      }
+      @media (max-width: 1040px) {
+        /* the wordmark folds away so the links always keep one line */
+        .sv-unq-logo .lg-word {
+          display: none;
+        }
+        .sv-unq-logo {
+          padding-right: 2px !important;
+        }
+        ul.sv-unq-links {
+          margin-left: 14px !important;
+          gap: 0;
+        }
+        .sv-unq-link {
+          font-size: 13.5px !important;
+          padding: 8px 8px !important;
+        }
+        .sv-unq-caret {
+          width: 5px !important;
+          height: 5px !important;
+        }
+        .sv-unq-nav .sv-unq-btn-dark {
+          height: 36px;
+          padding: 0 15px !important;
+          font-size: 12.5px !important;
+        }
+      }
       @media (max-width: 900px) {
         .sv-unq-nav {
           height: 60px !important;
-          padding: 0 16px 0 18px !important;
+          padding: 0 14px 0 16px !important;
+          width: calc(100% - 24px) !important;
         }
         .sv-unq-logo .lg-tile {
           height: 28px;
           width: 28px;
         }
         .sv-unq-logo .lg-word {
-          font-size: 17px;
+          font-size: 18px;
+        }
+      }
+
+      /* ================= closing CTA, taken from supervity.ai/autos ================= */
+      .auto-cta {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        min-height: clamp(360px, 46vw, 520px);
+        padding: clamp(56px, 6vw, 96px) 0;
+        background: #eef1fb;
+        font-family: "Funnel Display", sans-serif;
+      }
+      .auto-cta .auto-cta-bg {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        overflow: hidden;
+      }
+      .auto-cta .auto-cta-bg video,
+      .auto-cta .auto-cta-bg img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+      }
+      .auto-cta .auto-cta-bg img {
+        display: none;
+      }
+      .auto-cta.no-video .auto-cta-bg video {
+        display: none;
+      }
+      .auto-cta.no-video .auto-cta-bg img {
+        display: block;
+      }
+      /* the reference sits the gradient under a 30% white wash so the type stays readable */
+      .auto-cta .auto-cta-scrim {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background: linear-gradient(
+          90deg,
+          rgba(251, 252, 255, 0.82) 0%,
+          rgba(248, 250, 255, 0.6) 46%,
+          rgba(244, 247, 255, 0.28) 100%
+        );
+      }
+      .auto-cta .auto-cta-in {
+        width: min(1200px, calc(100% - 48px));
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: clamp(24px, 4vw, 64px);
+      }
+      .auto-cta .auto-cta-left {
+        flex: 1 1 520px;
+        max-width: 600px;
+        min-width: 0;
+      }
+      .auto-cta h2 {
+        margin: 0 0 clamp(14px, 1.6vw, 24px);
+        font:
+          800 clamp(26px, 3.1vw, 42px)/1.16 "Funnel Display",
+          sans-serif;
+        letter-spacing: -0.02em;
+        color: #2b306b;
+        text-wrap: pretty;
+      }
+      .auto-cta p {
+        margin: 0 0 clamp(24px, 3vw, 40px);
+        max-width: 500px;
+        font:
+          500 clamp(14px, 1.15vw, 16px)/1.55 "Funnel Display",
+          sans-serif;
+        color: #3f4477;
+      }
+      .auto-cta .auto-cta-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+      }
+      .auto-cta .auto-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 14px 22px;
+        border-radius: 6px;
+        border: 0;
+        cursor: pointer;
+        white-space: nowrap;
+        text-decoration: none;
+        font:
+          800 12.5px/1 "Funnel Display",
+          sans-serif;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        transition:
+          opacity 0.2s ease,
+          transform 0.1s ease,
+          background 0.2s ease;
+      }
+      .auto-cta .auto-btn:hover {
+        opacity: 0.92;
+      }
+      .auto-cta .auto-btn:active {
+        transform: scale(0.985);
+      }
+      .auto-cta .auto-btn.primary {
+        background: #3a4cca;
+        color: #fff;
+        box-shadow: 0 14px 28px -18px rgba(58, 76, 202, 0.9);
+      }
+      .auto-cta .auto-btn.ghost {
+        background: #fff;
+        color: #3a4cca;
+        text-transform: none;
+        letter-spacing: 0;
+        font-size: 13.5px;
+        box-shadow: 0 10px 24px -20px rgba(43, 48, 107, 0.55);
+      }
+      .auto-cta .auto-cta-right {
+        flex: 0 1 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+        min-width: 0;
+      }
+      .auto-cta .auto-stat {
+        font:
+          800 clamp(64px, 8vw, 124px)/0.92 "Funnel Display",
+          sans-serif;
+        letter-spacing: -0.045em;
+        color: #3a4cca;
+      }
+      .auto-cta .auto-stat small {
+        font-size: 0.55em;
+        letter-spacing: -0.02em;
+      }
+      .auto-cta .auto-stat-t {
+        margin: 0;
+        max-width: 16em;
+        font:
+          600 clamp(13px, 1.05vw, 16px)/1.45 "Funnel Display",
+          sans-serif;
+        color: #3f4477;
+      }
+      .auto-cta .auto-cta-actions.sm {
+        display: none;
+      }
+      @media (max-width: 900px) {
+        .auto-cta .auto-cta-in {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: clamp(20px, 4vw, 32px);
+        }
+        .auto-cta .auto-cta-right {
+          align-items: center;
+          text-align: center;
+          align-self: stretch;
+          order: 2;
+        }
+        .auto-cta .auto-cta-left {
+          order: 1;
+          max-width: none;
+          flex: 0 0 auto;
+        }
+        .auto-cta .auto-cta-right {
+          flex: 0 0 auto;
+          gap: 6px;
+          margin: 4px 0 8px;
+        }
+        .auto-cta .auto-cta-actions.lg {
+          display: none;
+        }
+        .auto-cta .auto-cta-actions.sm {
+          display: flex;
+          order: 3;
+          align-self: stretch;
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .auto-cta .auto-cta-actions.sm .auto-btn {
+          width: 100%;
+        }
+        .auto-cta {
+          min-height: 0;
+          padding: clamp(44px, 8vw, 72px) 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .auto-cta .auto-btn {
+          transition: none;
+        }
+      }
+      /* imported capability cards: keep the card copy inside the card (the homepage's
+   generic .card rules were squeezing the grid track) */
+      #sv-cap .grid3 {
+        grid-auto-flow: row;
+      }
+      #sv-cap .small {
+        min-width: 0;
+        overflow: hidden;
+      }
+      #sv-cap .small .copy {
+        min-width: 0;
+      }
+      #sv-cap .small h3,
+      #sv-cap .small .body {
+        max-width: 100%;
+      }
+      @media (max-width: 720px) {
+        #sv-cap .small {
+          overflow: visible;
+        }
+      }
+
+      /* imported hero: the copy panel tracks the viewport instead of a fixed px width,
+   so headline line-breaks stay identical from 1440 upwards */
+      @media (min-width: 992px) {
+        .svh-copyC h1 {
+          font-size: clamp(34px, 3.15vw, 54px);
+        }
+        .svh-copyC p {
+          max-width: 48em;
+          margin-inline: auto;
+          text-wrap: pretty;
+        }
+        .svh-copyS h1 {
+          text-wrap: pretty;
+        }
+        .svh-copyS p {
+          max-width: 34em;
+          text-wrap: pretty;
+        }
+      }
+    </style>
+
+    <style id="nav-guard">
+      /* one line, always: no link label may ever break into two lines */
+      .sv-unq-nav .sv-unq-link,
+      .sv-unq-nav .sv-unq-link span {
+        white-space: nowrap !important;
+        word-break: keep-all !important;
+        overflow-wrap: normal !important;
+        hyphens: none !important;
+      }
+      .sv-unq-nav ul.sv-unq-links,
+      ul.sv-unq-links {
+        flex-wrap: nowrap !important;
+        white-space: nowrap;
+      }
+      .sv-unq-nav .sv-unq-btn-dark,
+      .sv-unq-nav .sv-unq-logo .lg-word {
+        white-space: nowrap !important;
+      }
+      /* the burger only takes over once the links genuinely cannot fit */
+      @media (min-width: 901px) {
+        .sv-unq-burger {
+          display: none !important;
         }
       }
     </style>
@@ -10989,13 +11335,60 @@
 
     <!-- CLOSING + FOOTER -->
     <div class="v-end">
-      <section class="v-close" id="close" aria-labelledby="cl-h">
-        <img class="v-ribbon" src="assets/embedded-17.png" alt="" />
-        <h2 id="cl-h">
-          <span>What</span> <span>is</span> <span>the</span> <span>next</span>
-          <span>job</span> <span>you</span> <span>want</span> <span>AI</span>
-          <span>to</span> <span>handle?</span>
-        </h2>
+      <!-- ===== CLOSING CTA (background video + copy from supervity.ai/autos) ===== -->
+      <section class="auto-cta" id="hire" aria-labelledby="auto-cta-h">
+        <div class="auto-cta-bg" aria-hidden="true">
+          <video
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="assets/autos-cta-bg.jpg"
+          >
+            <source src="assets/autos-cta-bg.mp4" type="video/mp4" />
+          </video>
+          <img src="assets/autos-cta-bg.jpg" alt="" loading="lazy" />
+        </div>
+        <div class="auto-cta-scrim" aria-hidden="true"></div>
+        <div class="auto-cta-in">
+          <div class="auto-cta-left">
+            <h2 id="auto-cta-h">
+              Describe what needs to happen, your AI Employee handles the rest.
+            </h2>
+            <p>Assign the work. Your AI Employee handles the execution.</p>
+            <div class="auto-cta-actions lg">
+              <a
+                class="auto-btn primary"
+                href="https://auto.supervity.ai/"
+                target="_blank"
+                rel="noopener"
+                >Hire your first AI Employee</a
+              >
+              <a class="auto-btn ghost" href="#sv-cases"
+                >Watch it in action <span aria-hidden="true">&rarr;</span></a
+              >
+            </div>
+          </div>
+          <div class="auto-cta-right">
+            <div class="auto-stat">
+              <span data-cta-count="1500">0</span><small>+</small>
+            </div>
+            <p class="auto-stat-t">People have already started using it.</p>
+          </div>
+          <div class="auto-cta-actions sm">
+            <a
+              class="auto-btn primary"
+              href="https://auto.supervity.ai/"
+              target="_blank"
+              rel="noopener"
+              >Hire your first AI Employee</a
+            >
+            <a class="auto-btn ghost" href="#sv-cases"
+              >Watch it in action <span aria-hidden="true">&rarr;</span></a
+            >
+          </div>
+        </div>
       </section>
       <footer class="v-w">
         <div class="v-foot">
@@ -24262,6 +24655,63 @@
         );
         dispatchEvent(new Event("svh-city-ready"));
       }
+    </script>
+
+    <script>
+      /* closing CTA: poster fallback, lazy playback, count-up */
+      (() => {
+        const sec = document.getElementById("hire");
+        if (!sec) return;
+        const v = sec.querySelector("video");
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (v) {
+          const bad = () => sec.classList.add("no-video");
+          v.addEventListener("error", bad);
+          const src = v.querySelector("source");
+          if (src) src.addEventListener("error", bad);
+          /* only spend bandwidth when the section is near the viewport */
+          if ("IntersectionObserver" in window) {
+            const io = new IntersectionObserver(
+              (es) =>
+                es.forEach((e) => {
+                  if (e.isIntersecting) {
+                    v.playbackRate = 0.85;
+                    if (!reduce) v.play().catch(bad);
+                  } else v.pause();
+                }),
+              { rootMargin: "300px" },
+            );
+            io.observe(sec);
+          }
+        }
+        const n = sec.querySelector("[data-cta-count]");
+        if (n && "IntersectionObserver" in window) {
+          const to = +n.dataset.ctaCount || 1500;
+          const io = new IntersectionObserver(
+            (es) =>
+              es.forEach((e) => {
+                if (!e.isIntersecting) return;
+                io.disconnect();
+                if (reduce) {
+                  n.textContent = to.toLocaleString("en-US");
+                  return;
+                }
+                const t0 = performance.now(),
+                  dur = 1800;
+                const step = (t) => {
+                  const k = Math.min(1, (t - t0) / dur);
+                  n.textContent = Math.round(
+                    to * (1 - Math.pow(1 - k, 3)),
+                  ).toLocaleString("en-US");
+                  if (k < 1) requestAnimationFrame(step);
+                };
+                requestAnimationFrame(step);
+              }),
+            { threshold: 0.4 },
+          );
+          io.observe(n);
+        }
+      })();
     </script>
   </body>
 </html>
