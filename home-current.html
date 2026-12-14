@@ -5676,12 +5676,7 @@
             rgba(253, 240, 224, 0.55) 0%,
             rgba(253, 240, 224, 0) 58%
           ),
-          linear-gradient(
-            180deg,
-            rgba(237, 241, 252, 0.82) 0%,
-            rgba(242, 243, 249, 0.88) 54%,
-            rgba(249, 250, 252, 0.94) 100%
-          ),
+          linear-gradient(180deg, rgba(237, 241, 252, 0.82) 0%, rgba(242, 243, 249, 0.88) 54%, rgba(249, 250, 252, 0.94) 100%),
           url("assets/Your-business-your-call.png") center / cover no-repeat;
       }
       .d2f-in {
@@ -8459,62 +8454,40 @@
       }
     </style>
     <style id="responsive-section-fixes">
-      .office-desktop {
-        display: none;
-        width: 100%;
-        height: max(720px, 100svh);
-        border: 0;
-        background: #f6f7fb;
-      }
-      .architecture-embed {
-        width: 100%;
-        overflow: hidden;
-        background: #fff;
-      }
-      .architecture-embed iframe {
-        display: block;
-        width: 100%;
-        height: 900px;
-        border: 0;
-      }
-      .roi-section {
-        padding-block: clamp(48px, 6vw, 88px);
-      }
+      .office-desktop { display: none; width: 100%; height: max(720px, 100svh); border: 0; background: #f6f7fb; }
+      .architecture-embed { width: 100%; overflow: hidden; background: #fff; }
+      .architecture-embed iframe { display: block; width: 100%; height: 900px; border: 0; }
+      .cases-mobile-embed { display: none; width: 100%; height: 900px; border: 0; }
+      .roi-section { padding-block: clamp(48px, 6vw, 88px); }
       @media (min-width: 1080px) {
-        .office-desktop {
-          display: block;
-        }
-        section.svm {
-          display: none !important;
-        }
+        .office-desktop { display: block; }
+        section.svm { display: none !important; }
       }
-      @media (max-width: 1079px) {
-        .architecture-embed iframe {
-          height: 880px;
-        }
-      }
+      @media (max-width: 1079px) { .architecture-embed iframe { height: 880px; } }
       @media (max-width: 700px) {
-        .roi-section {
-          padding-block: 48px;
-        }
-        .architecture-embed iframe {
-          height: 900px;
-        }
+        .roi-section { padding-block: 48px; }
+        .architecture-embed iframe { height: 900px; }
+        .cases-mobile-embed { display: block; height: 900px; }
+        #sv-cases { display: none !important; }
+        section.svm { padding-top: 12px; padding-bottom: 8px; }
+        section.svm .svm-hd { padding-top: 8px; padding-bottom: 20px; }
+        section.svm .svm-pn { padding-top: 12px; padding-bottom: 12px; }
       }
     </style>
     <script>
       window.addEventListener("message", (event) => {
-        if (
-          event.origin !== location.origin ||
-          event.data?.type !== "architecture-height"
-        )
-          return;
+        if (event.origin !== location.origin || event.data?.type !== "architecture-height") return;
         const frame = document.getElementById("architecture-frame");
-        if (
-          frame &&
-          event.source === frame.contentWindow &&
-          Number.isFinite(event.data.height)
-        ) {
+        if (frame && event.source === frame.contentWindow && Number.isFinite(event.data.height)) {
+          frame.style.height = `${Math.ceil(event.data.height)}px`;
+        }
+      });
+    </script>
+    <script>
+      window.addEventListener("message", (event) => {
+        if (event.origin !== location.origin || event.data?.type !== "case-study-height") return;
+        const frame = document.getElementById("case-study-mobile-frame");
+        if (frame && event.source === frame.contentWindow && Number.isFinite(event.data.height)) {
           frame.style.height = `${Math.ceil(event.data.height)}px`;
         }
       });
@@ -8612,6 +8585,19 @@
         overflow: hidden;
         padding: clamp(56px, 7vw, 104px) 0 clamp(52px, 6.4vw, 92px);
         background: #eef1fb;
+      }
+      .next-cta-video {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.4;
+        pointer-events: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .next-cta-video { display: none; }
       }
       .next-cta::before {
         content: "";
@@ -8716,7 +8702,10 @@
     <div class="sv-unq-header-wrapper">
       <nav class="sv-unq-nav" aria-label="Main">
         <a class="sv-unq-logo" href="/" aria-label="Supervity home"
-          ><img class="lg-full" alt="Supervity" src="assets/logo.png"
+          ><img
+            class="lg-full"
+            alt="Supervity"
+            src="assets/logo.png"
         /></a>
         <ul class="sv-unq-links" id="svUnqLinks">
           <li class="sv-unq-item">
@@ -10908,13 +10897,8 @@
     </div>
 
     <!-- AI Offices: desktop build; compact mobile build is rendered below on smaller screens. -->
-    <iframe
-      class="office-desktop"
-      src="Supervity-AI-Offices-Section-4.html"
-      title="Explore the AI Offices building"
-      loading="lazy"
-      allow="fullscreen"
-    ></iframe>
+    <iframe class="office-desktop" src="Supervity-AI-Offices-Section-4.html"
+      title="Explore the AI Offices building" loading="lazy" allow="fullscreen"></iframe>
     <!-- SVM:START -->
     <section class="svm ovw" id="svm-ofc" aria-label="AI Offices">
       <header class="svm-hd">
@@ -10974,12 +10958,8 @@
     <!-- SVM:END -->
 
     <section class="architecture-embed" aria-label="Supervity architecture">
-      <iframe
-        id="architecture-frame"
-        src="Supervity-Architecture-Section.html"
-        title="Supervity enterprise architecture"
-        loading="lazy"
-      ></iframe>
+      <iframe id="architecture-frame" src="Supervity-Architecture-Section.html"
+        title="Supervity enterprise architecture" loading="lazy" scrolling="no"></iframe>
     </section>
 
     <!-- DESIGNED TO FIT / BUILT TO SCALE -->
@@ -11168,7 +11148,11 @@
       </div>
     </section>
 
-    <!-- PROVEN IN PRACTICE (imported from home-page-final) -->
+    <!-- Latest mobile case-study experience (sourced from the pushed mobile build). -->
+    <iframe class="cases-mobile-embed" id="case-study-mobile-frame"
+      src="Proven in Practice - Mobile casestudy.html"
+      title="Proven in Practice customer stories" loading="lazy" scrolling="no"></iframe>
+    <!-- PROVEN IN PRACTICE (desktop version) -->
     <div id="sv-cases" data-m="deck">
       <section class="sec">
         <h2>Proven in Practice</h2>
@@ -12101,34 +12085,11 @@
       </div>
     </section>
 
-    <!-- NEWSLETTER -->
-    <section class="v-nl" aria-labelledby="nl-h">
-      <div class="v-w">
-        <div>
-          <h2 id="nl-h">Make AI work for you.</h2>
-          <p>Join 3,000+ leaders putting AI to work</p>
-        </div>
-        <form
-          onsubmit="
-            event.preventDefault();
-            this.querySelector('button').textContent = 'Subscribed ✓';
-          "
-        >
-          <label for="nl-e" style="position: absolute; left: -9999px"
-            >Email</label
-          >
-          <input
-            id="nl-e"
-            type="email"
-            placeholder="Enter your email"
-            required
-          /><button class="v-btn" type="submit">Subscribe</button>
-        </form>
-      </div>
-    </section>
-
-    <!-- Closing enterprise CTA: final section before the footer. -->
+<!-- Closing enterprise CTA: final section before the footer. -->
     <section class="next-cta" id="hire" aria-labelledby="next-cta-h">
+      <video class="next-cta-video" autoplay muted loop playsinline aria-hidden="true" tabindex="-1" preload="metadata">
+        <source src="https://cdn.prod.website-files.com/683ef5350c2d0c1c11781a9a%2F6a0b196df9cb726bba2050e8_bg-crop_mp4.mp4" type="video/mp4" />
+      </video>
       <div class="next-cta-in">
         <h2 id="next-cta-h">What's Next for Your Enterprise?</h2>
         <p>
@@ -27039,41 +27000,5 @@
         }
       })();
     </script>
-    <script>
-      (function () {
-        function c() {
-          var b =
-            a.contentDocument || (a.contentWindow && a.contentWindow.document);
-          if (b) {
-            var d = b.createElement("script");
-            d.innerHTML =
-              "window.__CF$cv$params={r:'a69cd7eebafeaa33',t:'MTc5NzI0NzQ4MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a69cd7eebafeaa33',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";
-            b.getElementsByTagName("head")[0].appendChild(d);
-          }
-        }
-        if (document.body) {
-          var a = document.createElement("iframe");
-          a.height = 1;
-          a.width = 1;
-          a.style.position = "absolute";
-          a.style.top = 0;
-          a.style.left = 0;
-          a.style.border = "none";
-          a.style.visibility = "hidden";
-          document.body.appendChild(a);
-          if ("loading" !== document.readyState) c();
-          else if (window.addEventListener)
-            document.addEventListener("DOMContentLoaded", c);
-          else {
-            var e = document.onreadystatechange || function () {};
-            document.onreadystatechange = function (b) {
-              e(b);
-              "loading" !== document.readyState &&
-                ((document.onreadystatechange = e), c());
-            };
-          }
-        }
-      })();
-    </script>
-  </body>
+  <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a69cf899ba74635a',t:'MTc5NzI0ODgxOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a69cf899ba74635a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
