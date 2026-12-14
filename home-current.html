@@ -5676,7 +5676,13 @@
             rgba(253, 240, 224, 0.55) 0%,
             rgba(253, 240, 224, 0) 58%
           ),
-          linear-gradient(180deg, #edf1fc 0%, #f2f3f9 54%, #f9fafc 100%);
+          linear-gradient(
+            180deg,
+            rgba(237, 241, 252, 0.82) 0%,
+            rgba(242, 243, 249, 0.88) 54%,
+            rgba(249, 250, 252, 0.94) 100%
+          ),
+          url("assets/Your-business-your-call.png") center / cover no-repeat;
       }
       .d2f-in {
         width: min(1240px, calc(100% - 32px));
@@ -8424,9 +8430,7 @@
         inset: 0;
         z-index: 0;
         pointer-events: none;
-        background: url("assets/your-business-your-call.jpg") center/cover
-          no-repeat;
-        opacity: 0.55;
+        display: none;
       }
       section.svm > * {
         position: relative;
@@ -8454,6 +8458,67 @@
         padding-top: clamp(14px, 1.6vw, 22px);
       }
     </style>
+    <style id="responsive-section-fixes">
+      .office-desktop {
+        display: none;
+        width: 100%;
+        height: max(720px, 100svh);
+        border: 0;
+        background: #f6f7fb;
+      }
+      .architecture-embed {
+        width: 100%;
+        overflow: hidden;
+        background: #fff;
+      }
+      .architecture-embed iframe {
+        display: block;
+        width: 100%;
+        height: 900px;
+        border: 0;
+      }
+      .roi-section {
+        padding-block: clamp(48px, 6vw, 88px);
+      }
+      @media (min-width: 1080px) {
+        .office-desktop {
+          display: block;
+        }
+        section.svm {
+          display: none !important;
+        }
+      }
+      @media (max-width: 1079px) {
+        .architecture-embed iframe {
+          height: 880px;
+        }
+      }
+      @media (max-width: 700px) {
+        .roi-section {
+          padding-block: 48px;
+        }
+        .architecture-embed iframe {
+          height: 900px;
+        }
+      }
+    </style>
+    <script>
+      window.addEventListener("message", (event) => {
+        if (
+          event.origin !== location.origin ||
+          event.data?.type !== "architecture-height"
+        )
+          return;
+        const frame = document.getElementById("architecture-frame");
+        if (
+          frame &&
+          event.source === frame.contentWindow &&
+          Number.isFinite(event.data.height)
+        ) {
+          frame.style.height = `${Math.ceil(event.data.height)}px`;
+        }
+      });
+    </script>
     <style id="next-cta-css">
       /* aside accent card — copy of image-1, dropped beside the ROI chart so it gets the
    reference's light-blue panel treatment instead of another full-width band */
@@ -8651,10 +8716,7 @@
     <div class="sv-unq-header-wrapper">
       <nav class="sv-unq-nav" aria-label="Main">
         <a class="sv-unq-logo" href="/" aria-label="Supervity home"
-          ><img
-            class="lg-full"
-            alt="Supervity"
-            src="assets/navbar/supervity-logo.webp"
+          ><img class="lg-full" alt="Supervity" src="assets/logo.png"
         /></a>
         <ul class="sv-unq-links" id="svUnqLinks">
           <li class="sv-unq-item">
@@ -10845,6 +10907,14 @@
       </section>
     </div>
 
+    <!-- AI Offices: desktop build; compact mobile build is rendered below on smaller screens. -->
+    <iframe
+      class="office-desktop"
+      src="Supervity-AI-Offices-Section-4.html"
+      title="Explore the AI Offices building"
+      loading="lazy"
+      allow="fullscreen"
+    ></iframe>
     <!-- SVM:START -->
     <section class="svm ovw" id="svm-ofc" aria-label="AI Offices">
       <header class="svm-hd">
@@ -10902,6 +10972,15 @@
       </div>
     </section>
     <!-- SVM:END -->
+
+    <section class="architecture-embed" aria-label="Supervity architecture">
+      <iframe
+        id="architecture-frame"
+        src="Supervity-Architecture-Section.html"
+        title="Supervity enterprise architecture"
+        loading="lazy"
+      ></iframe>
+    </section>
 
     <!-- DESIGNED TO FIT / BUILT TO SCALE -->
     <section class="d2f" id="fit" aria-labelledby="fit-h">
@@ -11018,7 +11097,7 @@
       </div>
     </section>
     <!-- ROI -->
-    <section class="v-sec" style="padding-top: 0" aria-labelledby="roi-h">
+    <section class="v-sec roi-section" id="results" aria-labelledby="roi-h">
       <div class="v-w">
         <h2 class="v-h2 v-c rv" id="roi-h">
           Results Backed by <em>Our Commitment</em>
@@ -11086,18 +11165,6 @@
           </p>
           <a class="v-btn" href="#">Explore Our ROI Assurance →</a>
         </div>
-      </div>
-    </section>
-
-    <!-- ===== CTA band, image-1 reference (its own light-blue band above Proven in Practice) ===== -->
-    <section class="next-cta" id="hire" aria-labelledby="next-cta-h">
-      <div class="next-cta-in">
-        <h2 id="next-cta-h">What's Next for Your Enterprise?</h2>
-        <p>
-          Start with one business unit. Build on measurable results.<br />Expand
-          what's possible across your enterprise.
-        </p>
-        <a class="next-cta-btn" href="/request-a-demo">Book A Demo</a>
       </div>
     </section>
 
@@ -12057,6 +12124,18 @@
             required
           /><button class="v-btn" type="submit">Subscribe</button>
         </form>
+      </div>
+    </section>
+
+    <!-- Closing enterprise CTA: final section before the footer. -->
+    <section class="next-cta" id="hire" aria-labelledby="next-cta-h">
+      <div class="next-cta-in">
+        <h2 id="next-cta-h">What's Next for Your Enterprise?</h2>
+        <p>
+          Start with one business unit. Build on measurable results.<br />Expand
+          what's possible across your enterprise.
+        </p>
+        <a class="next-cta-btn" href="/request-a-demo">Book A Demo</a>
       </div>
     </section>
 
@@ -26933,6 +27012,42 @@
             var d = b.createElement("script");
             d.innerHTML =
               "window.__CF$cv$params={r:'a69c91a7fb87302f',t:'MTc5NzI0NDYwMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a69c91a7fb87302f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b =
+            a.contentDocument || (a.contentWindow && a.contentWindow.document);
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'a69cd7eebafeaa33',t:'MTc5NzI0NzQ4MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a69cd7eebafeaa33',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";
             b.getElementsByTagName("head")[0].appendChild(d);
           }
         }
