@@ -10161,7 +10161,7 @@ a:active,button:active,[role="button"]:active {scale:.965;}
 .roi-recognition{padding-block:56px}.roi-intro{padding-right:15px}.roi-milestones{margin-top:24px}.roi-milestones>div{min-height:58px}.roi-disclaimer{margin-top:14px}.recognition-card{min-height:0}.recognition-body{padding:24px 26px 28px}.recognition-body p{max-width:none;margin-bottom:20px}.recognition-visual{min-height:175px}
 .sw-inner h2{margin-bottom:30px}.sw-comparison{grid-template-rows:44px repeat(4,minmax(60px,auto));gap:8px 0}.sw-benefit{padding:10px 16px}.sw-approach{padding:10px 16px}.sw-cta{margin-top:30px}
 @media(max-width:600px){.sw-comparison{grid-template-columns:minmax(0,1fr) 18px minmax(0,1.35fr);grid-template-rows:auto repeat(4,minmax(0,auto))}.sw-heading{padding:10px 7px!important;overflow-wrap:anywhere}.sw-approach,.sw-benefit{padding:10px 7px;gap:6px;align-items:flex-start}.sw-approach svg{width:22px;height:22px}.sw-benefit svg{width:20px;height:20px}.sw-arrow{padding:0 2px}}
-@media(prefers-reduced-motion:no-preference){.supervity-why .sw-approach,.supervity-why .sw-benefit,.supervity-why .sw-arrow{opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s ease;transition-delay:calc((var(--row, 2) - 2)*90ms)}.supervity-why.sw-in .sw-approach,.supervity-why.sw-in .sw-benefit,.supervity-why.sw-in .sw-arrow{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){.supervity-why.sw-motion .sw-approach,.supervity-why.sw-motion .sw-benefit,.supervity-why.sw-motion .sw-arrow{opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s ease}.supervity-why.sw-motion .sw-arrow{transition-delay:.08s}.supervity-why.sw-motion .sw-benefit{transition-delay:.16s}.supervity-why.sw-motion .sw-revealed{opacity:1;transform:none}}
 /* A single continuous gradient lives on the parent; nested spans inherit its transparent text. */
 :is(.svh-copy h1,.svh-copy .h,.imp-h,#sv-cap h2,#inline-cases h2,#sv-cases h2,.sw-inner h2,.d2f h2,#inline-architecture .sx-hd h2){background:linear-gradient(90.19deg,#141A42 1.39%,#3342A8 98.95%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 :is(.svh-copy h1,.svh-copy .h,.imp-h,#sv-cap h2,#inline-cases h2,#sv-cases h2,.sw-inner h2,.d2f h2,#inline-architecture .sx-hd h2) :is(span,em,strong){background:none!important;color:inherit!important;-webkit-text-fill-color:inherit!important}
@@ -10386,6 +10386,11 @@ h1,h2,h3,h4,p{text-wrap:pretty}
  .svh .svh-pill em{white-space:normal!important;line-height:1.1;overflow-wrap:normal}
  .svh .svh-pill i{width:10px;height:10px;flex:0 0 10px}
 }
+/* Match the three capability labels to the Auto Graph label on desktop and mobile. */
+#sv-cap .small .copy .eyebrow{font-family:Geologica,"Helvetica Neue",Arial,sans-serif;font-size:16px;font-weight:600;letter-spacing:normal;line-height:normal;color:#2A2D36}
+/* Empty decorative icons must not indent the capability labels. */
+#sv-cap .small .copy .eyebrow i:empty{display:none}
+#sv-cap .small .copy .eyebrow{gap:0}
 </style>
 </head>
   <body>
@@ -17159,10 +17164,12 @@ new IntersectionObserver(es=>{for(const e of es){visible=e.isIntersecting;const 
         /* ---------- story ----------
    0 hero · 0→1 zoom into the desk, the chair swivels aside, the desk clears · from 1.05 floor 01 works · 1.5→2.4 the desk moves right and the copy comes in from the left
    then per floor: its work (scroll: three steps driven by scroll · live: a short hold while the desk works on its own) and one step to build the next floor · last 3: the Finance AI Office in its city */
-        const LIVE = R.dataset.mode === "live",
-          WS = LIVE ? 1.3 : 3,
+        // Scrolling positions the story; the work on the visible desk plays by itself.
+        // Keep the original scroll distances so the early split view and final hold remain intact.
+        const LIVE = true,
+          WS = 3,
           STEP = WS + 1;
-        const S0 = LIVE ? 2.15 : 1.05,
+        const S0 = 1.05,
           W0 = (k) => S0 + STEP * k,
           F0 = W0(4) + WS,
           END = F0 + 3;
@@ -17181,8 +17188,7 @@ new IntersectionObserver(es=>{for(const e of es){visible=e.isIntersecting;const 
           RUN = 3 * PR + 0.3,
           CYC = RUN + 2.2,
           startT = [null, null, null, null, null];
-        const arrive = (k) => (k ? W0(k) - 0.05 : 0.95);
-        const ph = (k) => (startT[k] === null ? -1 : (clock - startT[k]) % CYC);
+        const ph = (k) => (startT[k] === null ? -1 : Math.min(clock - startT[k], RUN));
         function procU(k, i, s) {
           if (!LIVE)
             return sg(
@@ -17198,7 +17204,6 @@ new IntersectionObserver(es=>{for(const e of es){visible=e.isIntersecting;const 
           const p = ph(k);
           return 1 - sg(p, CYC - 0.7, CYC - 0.15);
         };
-        const played = (k) => startT[k] !== null && clock - startT[k] >= RUN;
 
         /* ---------- camera ---------- */
         let VW = 1,
@@ -17273,10 +17278,10 @@ new IntersectionObserver(es=>{for(const e of es){visible=e.isIntersecting;const 
             ? {
                 l: 8,
                 r: VW - 22,
-                t: cS.b + hh + (phone ? 44 : 26),
+                t: cS.b + hh + (phone ? 62 : 44),
                 b: VH - ph - 22,
               }
-            : { l: cS.r + 24, r: VW - 44, t: 70 + hh + 26, b: VH - ph - 40 };
+            : { l: cS.r + 24, r: VW - 44, t: 88 + hh + 26, b: VH - ph - 40 };
           cams.copyR = cS.r - stage.getBoundingClientRect().left;
           chips.forEach((ch) => (ch._w = 0));
           cams.focus = fitC(
@@ -17284,7 +17289,7 @@ new IntersectionObserver(es=>{for(const e of es){visible=e.isIntersecting;const 
             fr,
           );
           cams.fr = fr;
-          cams.headY = phone ? cS.b + 30 : mob ? cS.b + 14 : 82;
+          cams.headY = phone ? cS.b + 48 : mob ? cS.b + 32 : 100;
           const tb = [
             P(XA, ZB)[0],
             P(XA, ZA, 5 * FSP)[1],
@@ -17493,28 +17498,13 @@ new IntersectionObserver(es=>{for(const e of es){visible=e.isIntersecting;const 
           introT0 = 0,
           intro = RM ? 1 : 0,
           panelF = -1,
+          activeWorkFloor = -1,
           lastDt = 0;
         function readScroll() {
           const r = track.getBoundingClientRect(),
             span = Math.max(1, track.offsetHeight - innerHeight - innerHeight * .7);
           const raw = cl(-r.top / span) * END;
           target = raw <= .8 ? raw * 3 : 2.4 + (raw - .8) * (END - 2.4) / (END - .8);
-          if (LIVE)
-            for (let k = 0; k < 5; k++) {
-              if (target >= arrive(k) && startT[k] === null) startT[k] = clock;
-              const lim = W0(k) + WS - 0.03;
-              if (startT[k] !== null && !played(k) && target > lim) {
-                target = lim;
-                scrollTo({
-                  top:
-                    track.getBoundingClientRect().top +
-                    scrollY +
-                    (lim / END) * span,
-                  behavior: "instant",
-                });
-                break;
-              }
-            }
         }
         const setOp = (el, v) => {
           const q = (+v).toFixed(3);
@@ -17804,6 +17794,13 @@ new IntersectionObserver(es=>{for(const e of es){visible=e.isIntersecting;const 
                 ? 0
                 : sg(s, Math.max(w0 - 0.3, 1.7), Math.max(w0 + 0.05, 2.05)) *
                   (1 - sg(s, w0 + WS + 0.02, w0 + WS + 0.18));
+          // Start this floor only after it is actually visible, not when the
+          // scroll target skips across it. Reduced motion shows its final state.
+          if (pv < 0.05) activeWorkFloor = -1;
+          if (pv > 0.6 && activeWorkFloor !== k) {
+            activeWorkFloor = k;
+            startT[k] = clock - (RM ? RUN : 0);
+          }
           setSt(panel, "opacity", pv.toFixed(3));
           setSt(head, "opacity", pv.toFixed(3));
           const cx = mob ? VW / 2 : (cams.fr.l + cams.fr.r) / 2;
@@ -17858,7 +17855,9 @@ new IntersectionObserver(es=>{for(const e of es){visible=e.isIntersecting;const 
           const raw = Math.max(0, (t - lt) / 1000),
             dt = Math.min(0.05, raw);
           lt = t;
-          clock += dt;
+          const heroRect = stage.getBoundingClientRect();
+          const heroVisible = !document.hidden && heroRect.bottom > 0 && heroRect.top < innerHeight;
+          if (heroVisible) clock += dt;
           lastDt = dt;
           if (intro < 1) {
             if (target > 0.05) introT0 -= dt * 5000;
@@ -17868,20 +17867,8 @@ new IntersectionObserver(es=>{for(const e of es){visible=e.isIntersecting;const 
           cur +=
             (target - cur) * (RM ? 1 : 1 - Math.exp(-Math.min(0.25, raw) * 7));
           if (Math.abs(target - cur) < 0.0008) cur = target;
-          if (cur !== prev || intro < 1 || LIVE || cur > F0) render();
+          if (cur !== prev || intro < 1 || (heroVisible && (LIVE || cur > F0))) render();
           requestAnimationFrame(loop);
-        }
-        if (LIVE) {
-          /* the page already runs the intro on its own: start at the finished Finance AI Office and let scrolling scrub it */
-          const _goTo = (q) => {
-            const t0 = track.getBoundingClientRect().top + scrollY,
-              sp = track.offsetHeight - innerHeight;
-            scrollTo({ top: t0 + (q / END) * sp, behavior: "instant" });
-          };
-          window.__svhTo = _goTo;
-          setTimeout(() => {
-            _goTo(END);
-          }, 400);
         }
         addEventListener("scroll", readScroll, { passive: true });
         new ResizeObserver(layout).observe(stage);
@@ -24377,7 +24364,7 @@ new IntersectionObserver(es=>{for(const e of es){visible=e.isIntersecting;const 
   <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a69cf899ba74635a',t:'MTc5NzI0ODgxOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a69cf899ba74635a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>
 (() => {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const elements = document.querySelectorAll('.roi-intro, .recognition-card, .sw-approach, .sw-benefit, .sw-heading, .sw-cta');
+  const elements = document.querySelectorAll('.roi-intro, .recognition-card, .sw-heading, .sw-cta');
   document.documentElement.classList.add('motion-ready');
   const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
     if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
@@ -24397,7 +24384,7 @@ new IntersectionObserver(es=>{for(const e of es){visible=e.isIntersecting;const 
   document.addEventListener('click', event => { if (event.detail === 0) press(event.target); });
 })();
 </script>
-<script>(()=>{const svg='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';document.querySelectorAll('.roi-light-btn,.sw-cta,.v-btn,#sv-cap .cta,#sv-cases .cta,#sv-cases .go,#inline-cases .go,.d2f-cta a,#inline-office .cta,.svm .svm-cta').forEach(a=>{const old=a.querySelector('svg,span[aria-hidden="true"],.arr');if(old && (old.tagName.toLowerCase()==='svg'||old.textContent.trim()==='→'))old.outerHTML=svg;});const section=document.querySelector('.supervity-why');if(section && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){section.classList.add('sw-in');ob.disconnect()}}),{threshold:.12});ob.observe(section);}else section?.classList.add('sw-in');})();</script>
+<script>(()=>{const svg='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';document.querySelectorAll('.roi-light-btn,.sw-cta,.v-btn,#sv-cap .cta,#sv-cases .cta,#sv-cases .go,#inline-cases .go,.d2f-cta a,#inline-office .cta,.svm .svm-cta').forEach(a=>{const old=a.querySelector('svg,span[aria-hidden="true"],.arr');if(old && (old.tagName.toLowerCase()==='svg'||old.textContent.trim()==='→'))old.outerHTML=svg;});const section=document.querySelector('.supervity-why');if(section && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){section.classList.add('sw-motion');const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('sw-revealed');ob.unobserve(e.target)}}),{threshold:.2,rootMargin:'0px 0px -10% 0px'});section.querySelectorAll('.sw-approach,.sw-arrow,.sw-benefit').forEach(el=>ob.observe(el));}})();</script>
 <script>/* Keep all readable HTML copy at a 16px minimum, including content populated by the office tabs. */
 (()=>{const roots=['body'];function fit(root){if(!root)return;root.querySelectorAll('p,a,button,li,span,h1,h2,h3,h4,h5,h6,small,label,em,strong,b,div').forEach(el=>{if(el.closest('svg,.svh-head,.svh-pills')||(matchMedia('(max-width:720px)').matches&&el.closest('#sv-cap .outcard,#inline-architecture .ac'))||(matchMedia('(max-width:360px)').matches&&el.matches('.sw-cta,.d2f-cta a'))||!Array.from(el.childNodes).some(n=>n.nodeType===3&&/[\p{L}\p{N}]/u.test(n.textContent)))return;const size=parseFloat(getComputedStyle(el).fontSize);if(size&&size<16)el.style.setProperty('font-size','16px','important')})}function all(){roots.forEach(sel=>document.querySelectorAll(sel).forEach(fit))}all();document.fonts?.ready.then(all);document.querySelectorAll('#inline-office,.svm').forEach(root=>{let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(()=>fit(root),150)}).observe(root,{childList:true,subtree:true})});})();</script>
 <script>/* If a 3D dependency cannot load, replace the spinner with a useful status. */
